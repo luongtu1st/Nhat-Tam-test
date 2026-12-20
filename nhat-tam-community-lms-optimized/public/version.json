@@ -1,17 +1,22 @@
 {
-  "version": "Ver.sw01.75",
-  "releasedAt": "2026-12-20T17:55:00.000Z",
-  "headline": "Nâng cấp Test nhanh Từ vựng N3 với trọn bộ 438 câu 練習 & 実戦問題 gốc từ giáo trình 日本語総まとめ N3 語彙!",
+  "version": "Ver.sw01.76",
+  "releasedAt": "2026-12-20T18:55:00.000Z",
+  "headline": "Gộp các dạng đề Test nhanh thành từng 問題 chuẩn, thêm hộp thoại xác nhận khi bấm Test nhanh & khử trùng lặp ふりがな toàn hệ thống trên từng giao diện!",
   "highlights": [
     {
-      "icon": "📝",
-      "title": "Test nhanh Từ vựng N3 dùng trọn bộ 練習 (288 câu) & 実戦問題 (150 câu) gốc",
-      "desc": "Tất cả 36 bài Từ vựng N3 (Tuần 1 ~ Tuần 6) đều sử dụng đúng 8 câu 練習 của ngày học kết hợp các câu 実戦問題 tương ứng từ bài tổng ôn của tuần đó."
+      "icon": "📋",
+      "title": "Gộp các câu cùng yêu cầu đề bài thành từng 問題1, 問題2, 問題3... gọn gàng",
+      "desc": "Mỗi dạng đề chỉ hiển thị 1 tiêu đề 問題 duy nhất ở đầu nhóm câu hỏi."
     },
     {
-      "icon": "💡",
-      "title": "Đầy đủ 4 dạng đề JLPT N3 kèm ふりがな chuẩn & giải thích tiếng Việt",
-      "desc": "Hỗ trợ đầy đủ 練習 I (a/b), 練習 II (1–4) và 実戦問題・問題1~4, hiển thị giải thích chi tiết ngay sau khi nộp bài."
+      "icon": "✅",
+      "title": "Thêm hộp thoại thông báo xác nhận lại khi nhấn vào “Test nhanh”",
+      "desc": "Xác nhận trước khi bắt đầu hoặc làm lại bài Test nhanh trong Học cùng Nhất Tâm."
+    },
+    {
+      "icon": "🔤",
+      "title": "Khử trùng lặp 振り仮名 toàn hệ thống trên cùng 1 giao diện / bài học",
+      "desc": "Mỗi chữ 漢字 giống nhau chỉ hiển thị 振り仮名 ở lần đầu tiên trên giao diện hiện tại."
     }
   ]
 }
