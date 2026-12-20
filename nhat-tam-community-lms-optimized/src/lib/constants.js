@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.73';
+export const APP_VERSION = 'Ver.sw01.75';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,22 +11,17 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Dọn sạch toàn bộ lỗi reading N3/N2 (1.868 từ) & nâng cấp phát âm MP3 ưu tiên + dự phòng giọng nữ mượt trên iOS, Android và PC!',
+  headline: 'Nâng cấp Test nhanh Từ vựng N3 với trọn bộ 438 câu 練習 & 実戦問題 gốc từ giáo trình 日本語総まとめ N3 語彙!',
   highlights: [
     {
-      icon: '🧹',
-      title: 'Dọn sạch lỗi reading, OCR & thêm trường audioText riêng cho 1.868 từ vựng N3 & N2',
-      desc: 'Sửa sạch 321 mục từ N2 bị mất okurigana, dính chữ OCR/tiếng Việt, lỗi biến âm (返品, 分別, 従業員, 中小企業, 店舗, 審判, 罰金, 分類, 暗算, 技術的に, 犠牲にする...) và thêm đủ する cho động từ nhóm 3 cùng 75 cách đọc phụ audioAlt cho N3.'
+      icon: '📝',
+      title: 'Test nhanh Từ vựng N3 dùng trọn bộ 練習 (288 câu) & 実戦問題 (150 câu) gốc',
+      desc: 'Tất cả 36 bài Từ vựng N3 (Tuần 1 ~ Tuần 6) đều sử dụng đúng 8 câu 練習 của ngày học kết hợp các câu 実戦問題 tương ứng từ bài tổng ôn của tuần đó.'
     },
     {
-      icon: '🔊',
-      title: 'Kiến trúc phát âm lai MP3 ưu tiên + fallback giọng nữ mượt mà trên iOS, Android & PC',
-      desc: 'Tái sử dụng 1 HTMLAudioElement duy nhất giữ mở khóa trên iOS Safari, cache lỗi 404 tự chuyển tức thì về giọng nữ Web Speech API, sửa cleanSingleSegment() giữ nguyên (お)/(アルミ)/(洗濯用)... và bỏ trễ bất đồng bộ trên iOS.'
-    },
-    {
-      icon: '🎚️',
-      title: 'Thêm nút chỉnh tốc độ 1.0× / 0.8× & nút nghe cách đọc phụ ② cho từ N3 có dấu ／',
-      desc: 'Lưu tùy chọn tốc độ đọc bền vững trên thiết bị và kèm sẵn script scripts/export-tts-manifest.mjs để xuất danh sách 1.943 clip MP3 khi cần tạo âm thanh phòng thu.'
+      icon: '💡',
+      title: 'Đầy đủ 4 dạng đề JLPT N3 kèm ふりがな chuẩn & giải thích tiếng Việt',
+      desc: 'Hỗ trợ đầy đủ 練習 I (a/b), 練習 II (1–4) và 実戦問題・問題1~4 (điền từ, định nghĩa, đồng nghĩa, cách dùng), hiển thị giải thích chi tiết ngay sau khi nộp bài.'
     }
   ]
 };

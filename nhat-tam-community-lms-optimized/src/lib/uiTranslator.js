@@ -6,6 +6,11 @@ import { useEffect } from 'react';
 // =============================================================================
 
 const EXACT_TRANSLATIONS = {
+  'Chỉnh sửa thẻ Ruby (ふりがな) toàn hệ thống': { jp: 'ふりがな（ルビ）一括編集', en: 'Edit Global Ruby (Furigana)', zh: '编辑全系统假名注音（Ruby）' },
+  'Xác nhận chỉnh sửa thẻ Ruby': { jp: 'ふりがな編集の確認', en: 'Confirm Ruby Edit', zh: '确认编辑 Ruby 注音' },
+  'Lưu thẻ Ruby': { jp: 'ふりがなを保存', en: 'Save Ruby', zh: '保存 Ruby' },
+  'Ẩn Ruby từ này': { jp: 'この語のふりがなを非表示', en: 'Hide Ruby for this word', zh: '隐藏该词注音' },
+
   'Tốc độ:': { jp: '速度:', en: 'Speed:', zh: '语速:' },
   '1.0×': { jp: '1.0×', en: '1.0×', zh: '1.0×' },
   '0.8×': { jp: '0.8×', en: '0.8×', zh: '0.8×' },
