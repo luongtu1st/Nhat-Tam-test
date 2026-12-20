@@ -154,7 +154,7 @@ export function RubyEditorModal({
             {kanjiInput.trim() && typeof renderPreview === 'function' && (
               <div className="p-2.5 rounded-xl bg-white border border-amber-200/80 flex items-center justify-between gap-2 text-xs">
                 <span className="font-bold text-slate-500">Xem trước hiển thị:</span>
-                <span className="text-base font-black text-slate-900 leading-[2.1]">
+                <span data-ruby-no-dedupe="1" className="text-base font-black text-slate-900 leading-[2.1]">
                   {readingInput.trim()
                     ? renderPreview(kanjiInput.trim(), readingInput.trim())
                     : kanjiInput.trim()}

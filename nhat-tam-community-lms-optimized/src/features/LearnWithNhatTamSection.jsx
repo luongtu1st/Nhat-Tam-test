@@ -117,6 +117,7 @@ export function LearnWithNhatTamSection({
   const [quickTestQuestions, setQuickTestQuestions] = useState([]);
   const [quickTestAnswers, setQuickTestAnswers] = useState({});
   const [quickTestSubmitted, setQuickTestSubmitted] = useState(false);
+  const [pendingQuickTestConfirm, setPendingQuickTestConfirm] = useState(null); // { lesson, isRestart }
   const [showRuby, toggleRubyMode] = useRubyEnabled(true);
   const [showViTranslation, setShowViTranslation] = useState(true);
   const [speakingWordKey, setSpeakingWordKey] = useState('');
@@ -293,6 +294,12 @@ export function LearnWithNhatTamSection({
       destinationLabel,
       onConfirm: callbackFn
     });
+  };
+
+  const requestStartQuickTestForLesson = (lessonObj, isRestart = false) => {
+    if (!lessonObj) return;
+    if (!isRestart && studyMode === 'quicktest' && quickTestQuestions.length > 0) return;
+    setPendingQuickTestConfirm({ lesson: lessonObj, isRestart: Boolean(isRestart) });
   };
 
   const startQuickTestForLesson = (lessonObj) => {
@@ -1321,7 +1328,7 @@ export function LearnWithNhatTamSection({
               </button>
               <button
                 type="button"
-                onClick={() => startQuickTestForLesson(activeLesson)}
+                onClick={() => requestStartQuickTestForLesson(activeLesson, false)}
                 className={`px-3 py-1.5 rounded-lg inline-flex items-center gap-1 transition ${
                   studyMode === 'quicktest' ? 'bg-amber-300 text-slate-950 shadow-xs' : 'text-white/95 hover:bg-white/15'
                 }`}
@@ -1592,7 +1599,7 @@ export function LearnWithNhatTamSection({
               </div>
               <button
                 type="button"
-                onClick={() => startQuickTestForLesson(activeLesson)}
+                onClick={() => requestStartQuickTestForLesson(activeLesson, true)}
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -1612,7 +1619,7 @@ export function LearnWithNhatTamSection({
                 </div>
                 <button
                   type="button"
-                  onClick={() => startQuickTestForLesson(activeLesson)}
+                  onClick={() => requestStartQuickTestForLesson(activeLesson, true)}
                   className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 transition"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -1621,58 +1628,207 @@ export function LearnWithNhatTamSection({
               </div>
             )}
 
-            <div className="space-y-3.5">
-              {quickTestQuestions.map((q, qIdx) => {
-                const chosen = quickTestAnswers[q.id];
-                const isCorrect = quickTestSubmitted && chosen === q.correctIndex;
-                return (
-                  <div
-                    key={q.id}
-                    className={`p-4 rounded-2xl border space-y-3 ${
-                      quickTestSubmitted
-                        ? isCorrect
-                          ? 'bg-emerald-50/40 border-emerald-200'
-                          : 'bg-rose-50/40 border-rose-200'
-                        : 'bg-slate-50/70 border-slate-200'
-                    }`}
-                  >
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <div className="flex items-center gap-2 flex-wrap">
+            {quickTestQuestions.some((q) => q.isPracticeBank) ? (
+              <div className="space-y-5">
+                {(() => {
+                  const sections = [];
+                  quickTestQuestions.forEach((q, globalIdx) => {
+                    const key = q.instructionJa || q.kind || 'default';
+                    let sec = sections.find((s) => s.key === key);
+                    if (!sec) {
+                      sec = {
+                        key,
+                        kind: q.kind,
+                        sectionBadge: q.sectionBadge,
+                        sectionTone: q.sectionTone,
+                        instructionJa: q.instructionJa,
+                        items: []
+                      };
+                      sections.push(sec);
+                    }
+                    sec.items.push({ q, globalIdx });
+                  });
+
+                  return sections.map((sec, secIdx) => {
+                    const headerToneCls =
+                      sec.sectionTone === 'teal'
+                        ? 'bg-teal-50/90 border-teal-200 text-teal-950'
+                        : sec.sectionTone === 'amber'
+                          ? 'bg-amber-50/90 border-amber-200 text-amber-950'
+                          : sec.sectionTone === 'rose'
+                            ? 'bg-rose-50/90 border-rose-200 text-rose-950'
+                            : 'bg-indigo-50/90 border-indigo-200 text-indigo-950';
+                    const badgeToneCls =
+                      sec.sectionTone === 'teal'
+                        ? 'bg-teal-600 text-white'
+                        : sec.sectionTone === 'amber'
+                          ? 'bg-amber-500 text-slate-950'
+                          : sec.sectionTone === 'rose'
+                            ? 'bg-rose-600 text-white'
+                            : 'bg-indigo-600 text-white';
+
+                    return (
+                      <section
+                        key={sec.key}
+                        className="rounded-2xl border border-slate-200/90 bg-slate-50/40 overflow-hidden"
+                      >
+                        <div className={`px-4 py-3 border-b flex flex-wrap items-center justify-between gap-2 ${headerToneCls}`}>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className={`text-xs font-black px-2.5 py-1 rounded-lg shadow-2xs ${badgeToneCls}`}>
+                              <RubyText text={`問題${secIdx + 1}`} level="N4" enabled={showRuby} />
+                            </span>
+                            {sec.sectionBadge && (
+                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white/80 border border-black/10 text-slate-700">
+                                <RubyText
+                                  text={sec.sectionBadge.replace(/・問題\d+$/, '')}
+                                  level="N4"
+                                  enabled={showRuby}
+                                />
+                              </span>
+                            )}
+                            {sec.instructionJa && (
+                              <p className="font-extrabold text-xs sm:text-sm leading-[1.95]">
+                                <RubyText text={sec.instructionJa} level="N4" enabled={showRuby} />
+                              </p>
+                            )}
+                          </div>
+                          <span className="text-[11px] font-bold text-slate-600 bg-white/75 px-2 py-0.5 rounded-full">
+                            {sec.items.length} câu
+                          </span>
+                        </div>
+
+                        <div className="p-3 sm:p-4 space-y-3">
+                          {sec.items.map(({ q, globalIdx }) => {
+                            const chosen = quickTestAnswers[q.id];
+                            const isCorrect = quickTestSubmitted && chosen === q.correctIndex;
+                            return (
+                              <div
+                                key={q.id}
+                                className={`p-3.5 sm:p-4 rounded-2xl border space-y-3 ${
+                                  quickTestSubmitted
+                                    ? isCorrect
+                                      ? 'bg-emerald-50/50 border-emerald-200'
+                                      : 'bg-rose-50/50 border-rose-200'
+                                    : 'bg-white border-slate-200'
+                                }`}
+                              >
+                                <div className="flex items-start justify-between gap-2">
+                                  <div className="flex items-baseline gap-2 flex-wrap min-w-0">
+                                    <span className="text-[11px] font-black px-2 py-0.5 rounded-lg bg-slate-900 text-white shrink-0">
+                                      Câu {globalIdx + 1}
+                                    </span>
+                                    <p className="font-extrabold text-sm sm:text-base text-slate-900 leading-[2.05]">
+                                      <RubyText text={q.promptJa} level="N4" enabled={showRuby} />
+                                    </p>
+                                  </div>
+                                  {quickTestSubmitted && (
+                                    <span
+                                      className={`text-xs font-extrabold shrink-0 ${
+                                        isCorrect ? 'text-emerald-700' : 'text-rose-700'
+                                      }`}
+                                    >
+                                      {isCorrect ? '✓ Chính xác' : '✕ Chưa đúng'}
+                                    </span>
+                                  )}
+                                </div>
+
+                                <div className={q.kind === 'j4' ? 'grid grid-cols-1 gap-2' : 'grid grid-cols-1 sm:grid-cols-2 gap-2'}>
+                                  {q.options.map((opt, oIdx) => {
+                                    const isPicked = chosen === oIdx;
+                                    const isRightOpt = oIdx === q.correctIndex;
+                                    let btnCls = 'bg-slate-50/70 border-slate-200 hover:border-indigo-300 hover:bg-white text-slate-800';
+                                    if (quickTestSubmitted) {
+                                      if (isRightOpt) {
+                                        btnCls = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-400';
+                                      } else if (isPicked && !isRightOpt) {
+                                        btnCls = 'bg-rose-50 border-rose-400 text-rose-900';
+                                      }
+                                    } else if (isPicked) {
+                                      btnCls = 'bg-indigo-600 border-indigo-600 text-white shadow-xs';
+                                    }
+
+                                    const optLabel = q.kind === 'r1'
+                                      ? (['a', 'b'][oIdx] || String(oIdx + 1))
+                                      : String(oIdx + 1);
+
+                                    return (
+                                      <button
+                                        key={oIdx}
+                                        type="button"
+                                        disabled={quickTestSubmitted}
+                                        onClick={() =>
+                                          setQuickTestAnswers((prev) => ({ ...prev, [q.id]: oIdx }))
+                                        }
+                                        className={`text-left p-3 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-start gap-2 ${btnCls}`}
+                                      >
+                                        <span
+                                          className={`w-5 h-5 rounded-full text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5 ${
+                                            !quickTestSubmitted && isPicked
+                                              ? 'bg-white/25 text-white'
+                                              : 'bg-slate-200/80 text-slate-800'
+                                          }`}
+                                        >
+                                          {optLabel}
+                                        </span>
+                                        <span className="leading-[1.95]">
+                                          <RubyText text={opt} level="N4" enabled={showRuby} />
+                                        </span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+
+                                {quickTestSubmitted && q.explanationVi && (
+                                  <div className="p-2.5 rounded-xl bg-white/95 border border-slate-200 text-xs text-slate-700 leading-relaxed flex items-start gap-1.5">
+                                    <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                                    <span>
+                                      <strong className="text-slate-900">Giải thích: </strong>
+                                      {q.explanationVi}
+                                    </span>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </section>
+                    );
+                  });
+                })()}
+              </div>
+            ) : (
+              <div className="space-y-3.5">
+                {quickTestQuestions.map((q, qIdx) => {
+                  const chosen = quickTestAnswers[q.id];
+                  const isCorrect = quickTestSubmitted && chosen === q.correctIndex;
+                  return (
+                    <div
+                      key={q.id}
+                      className={`p-4 rounded-2xl border space-y-3 ${
+                        quickTestSubmitted
+                          ? isCorrect
+                            ? 'bg-emerald-50/40 border-emerald-200'
+                            : 'bg-rose-50/40 border-rose-200'
+                          : 'bg-slate-50/70 border-slate-200'
+                      }`}
+                    >
+                      <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                        <div className="flex items-baseline gap-2 flex-wrap">
                           <span className="text-[11px] font-black px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-800">
                             Câu {qIdx + 1}
                           </span>
-                          {q.sectionBadge && (
-                            <span
-                              className={`text-[11px] font-extrabold px-2 py-0.5 rounded-lg border ${
-                                q.sectionTone === 'teal'
-                                  ? 'bg-teal-50 text-teal-800 border-teal-200'
-                                  : q.sectionTone === 'amber'
-                                    ? 'bg-amber-50 text-amber-900 border-amber-200'
-                                    : q.sectionTone === 'rose'
-                                      ? 'bg-rose-50 text-rose-800 border-rose-200'
-                                      : 'bg-indigo-50 text-indigo-800 border-indigo-200'
-                              }`}
-                            >
-                              {q.sectionBadge}
+                          <span className="font-black text-base sm:text-lg text-slate-900 leading-[1.9]">
+                            <RubyText text={q.word} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} />
+                          </span>
+                          {q.reading && (
+                            <span className="text-xs font-semibold text-indigo-700">
+                              ({q.reading})
                             </span>
                           )}
-                          {!q.isPracticeBank && (
-                            <>
-                              <span className="font-black text-base sm:text-lg text-slate-900 leading-[1.9]">
-                                <RubyText text={q.word} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} />
-                              </span>
-                              {q.reading && (
-                                <span className="text-xs font-semibold text-indigo-700">
-                                  ({q.reading})
-                                </span>
-                              )}
-                              {q.hanViet && (
-                                <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">
-                                  {q.hanViet}
-                                </span>
-                              )}
-                            </>
+                          {q.hanViet && (
+                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">
+                              {q.hanViet}
+                            </span>
                           )}
                         </div>
                         {quickTestSubmitted && (
@@ -1686,85 +1842,50 @@ export function LearnWithNhatTamSection({
                         )}
                       </div>
 
-                      {q.isPracticeBank && (
-                        <div className="space-y-1 pt-0.5">
-                          {q.instructionJa && (
-                            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 leading-[1.8]">
-                              <RubyText text={q.instructionJa} level="N4" enabled={showRuby} />
-                            </p>
-                          )}
-                          <p className="font-extrabold text-sm sm:text-base text-slate-900 leading-[2.05]">
-                            <RubyText text={q.promptJa} level="N4" enabled={showRuby} />
-                          </p>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className={q.kind === 'j4' ? 'grid grid-cols-1 gap-2' : 'grid grid-cols-1 sm:grid-cols-2 gap-2'}>
-                      {q.options.map((opt, oIdx) => {
-                        const isPicked = chosen === oIdx;
-                        const isRightOpt = oIdx === q.correctIndex;
-                        let btnCls = 'bg-white border-slate-200 hover:border-indigo-300 text-slate-800';
-                        if (quickTestSubmitted) {
-                          if (isRightOpt) {
-                            btnCls = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-400';
-                          } else if (isPicked && !isRightOpt) {
-                            btnCls = 'bg-rose-50 border-rose-400 text-rose-900';
-                          }
-                        } else if (isPicked) {
-                          btnCls = 'bg-indigo-600 border-indigo-600 text-white shadow-xs';
-                        }
-
-                        const optLabel = q.kind === 'r1'
-                          ? (['a', 'b'][oIdx] || String(oIdx + 1))
-                          : q.isPracticeBank
-                            ? String(oIdx + 1)
-                            : (['A', 'B', 'C', 'D'][oIdx] || String(oIdx + 1));
-
-                        return (
-                          <button
-                            key={oIdx}
-                            type="button"
-                            disabled={quickTestSubmitted}
-                            onClick={() =>
-                              setQuickTestAnswers((prev) => ({ ...prev, [q.id]: oIdx }))
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {q.options.map((opt, oIdx) => {
+                          const isPicked = chosen === oIdx;
+                          const isRightOpt = oIdx === q.correctIndex;
+                          let btnCls = 'bg-white border-slate-200 hover:border-indigo-300 text-slate-800';
+                          if (quickTestSubmitted) {
+                            if (isRightOpt) {
+                              btnCls = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-400';
+                            } else if (isPicked && !isRightOpt) {
+                              btnCls = 'bg-rose-50 border-rose-400 text-rose-900';
                             }
-                            className={`text-left p-3 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-start gap-2 ${btnCls}`}
-                          >
-                            <span
-                              className={`w-5 h-5 rounded-full text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5 ${
-                                !quickTestSubmitted && isPicked
-                                  ? 'bg-white/25 text-white'
-                                  : 'bg-slate-200/80 text-slate-800'
-                              }`}
-                            >
-                              {optLabel}
-                            </span>
-                            <span className={q.isPracticeBank ? 'leading-[1.95]' : 'leading-snug'}>
-                              {q.isPracticeBank ? (
-                                <RubyText text={opt} level="N4" enabled={showRuby} />
-                              ) : (
-                                opt
-                              )}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                          } else if (isPicked) {
+                            btnCls = 'bg-indigo-600 border-indigo-600 text-white shadow-xs';
+                          }
 
-                    {quickTestSubmitted && q.explanationVi && (
-                      <div className="p-2.5 rounded-xl bg-white/90 border border-slate-200 text-xs text-slate-700 leading-relaxed flex items-start gap-1.5">
-                        <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
-                        <span>
-                          <strong className="text-slate-900">Giải thích: </strong>
-                          {q.explanationVi}
-                        </span>
+                          return (
+                            <button
+                              key={oIdx}
+                              type="button"
+                              disabled={quickTestSubmitted}
+                              onClick={() =>
+                                setQuickTestAnswers((prev) => ({ ...prev, [q.id]: oIdx }))
+                              }
+                              className={`text-left p-3 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-start gap-2 ${btnCls}`}
+                            >
+                              <span
+                                className={`w-5 h-5 rounded-full text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5 ${
+                                  !quickTestSubmitted && isPicked
+                                    ? 'bg-white/25 text-white'
+                                    : 'bg-slate-200/80 text-slate-800'
+                                }`}
+                              >
+                                {['A', 'B', 'C', 'D'][oIdx] || oIdx + 1}
+                              </span>
+                              <span className="leading-snug">{opt}</span>
+                            </button>
+                          );
+                        })}
                       </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
 
             {!quickTestSubmitted && quickTestQuestions.length > 0 && (
               <div className="pt-2 flex justify-end">
@@ -2116,6 +2237,88 @@ export function LearnWithNhatTamSection({
         {renderShareModal()}
         {renderBackConfirmModal()}
         {renderEditLessonModals()}
+        {pendingQuickTestConfirm && (() => {
+          const targetLesson = pendingQuickTestConfirm.lesson;
+          const isRestart = pendingQuickTestConfirm.isRestart;
+          const authentic = getVocabN3QuickTest(targetLesson?.id);
+          const totalQ = Array.isArray(authentic) && authentic.length > 0
+            ? authentic.length
+            : Math.min(10, (targetLesson?.words || []).length);
+          const pracCnt = Array.isArray(authentic) ? authentic.filter((q) => q.kind === 'r1' || q.kind === 'r2').length : 0;
+          const examCnt = Array.isArray(authentic) ? authentic.filter((q) => q.kind && q.kind.startsWith('j')).length : 0;
+          const targetTitle = getLocalizedLessonField(targetLesson?.title, lang);
+
+          return (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Xác nhận bắt đầu Test nhanh"
+              className="fixed inset-0 z-[108] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+            >
+              <div className="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-amber-200 space-y-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                      <ClipboardCheck className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
+                        {isRestart ? 'Xác nhận làm lại Test nhanh' : 'Xác nhận bắt đầu Test nhanh'}
+                      </h4>
+                      <p className="text-xs font-semibold text-amber-700">
+                        {targetLesson?.level} • {totalQ} câu hỏi
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPendingQuickTestConfirm(null)}
+                    aria-label={t?.common?.close || 'Đóng'}
+                    className="p-1 text-slate-400 hover:text-slate-700 rounded-lg"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                  <p className="font-bold text-slate-900 leading-[1.8]">{targetTitle}</p>
+                  {Array.isArray(authentic) && authentic.length > 0 ? (
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Bài test gồm <strong>{pracCnt} câu 練習</strong> và <strong>{examCnt} câu 実戦問題</strong> được chia theo từng 問題. Bạn đã sẵn sàng bắt đầu làm bài chưa?
+                    </p>
+                  ) : (
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {isRestart
+                        ? 'Các đáp án hiện tại sẽ được đặt lại để bắt đầu lượt Test nhanh mới. Bạn có chắc chắn muốn tiếp tục không?'
+                        : `Bài Test nhanh gồm ${totalQ} câu trắc nghiệm kiểm tra kiến thức bài học. Bạn đã sẵn sàng bắt đầu chưa?`}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setPendingQuickTestConfirm(null)}
+                    className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition"
+                  >
+                    {t?.common?.cancel || 'Hủy'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const chosenLesson = pendingQuickTestConfirm.lesson;
+                      setPendingQuickTestConfirm(null);
+                      startQuickTestForLesson(chosenLesson);
+                    }}
+                    className="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-black shadow-xs transition"
+                  >
+                    {isRestart ? 'Xác nhận làm lại' : 'Xác nhận bắt đầu'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
       </div>
     );
   }
