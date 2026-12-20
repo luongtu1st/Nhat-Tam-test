@@ -24,6 +24,7 @@ import {
 import { buildLearnFolderPath, buildLearnLessonPath, buildLearnLevelPath, parseAppUrl, syncBrowserUrl } from '../lib/appRouter';
 import { copyTextSafely } from '../lib/deviceNotifications';
 import { RubyText, RubyToggleControl, useRubyEnabled } from '../components/RubyText';
+import { getVocabN3QuickTest } from '../data/vocabN3QuickTestData';
 import {
   getSpeechVariants,
   preloadJapaneseSpeech,
@@ -296,6 +297,17 @@ export function LearnWithNhatTamSection({
 
   const startQuickTestForLesson = (lessonObj) => {
     if (!lessonObj) return;
+
+    // Ưu tiên bộ đề 練習 + 実戦問題 gốc từ 日本語総まとめ N3 語彙 cho 36 bài Từ vựng N3
+    const vocabN3AuthenticTest = getVocabN3QuickTest(lessonObj.id);
+    if (Array.isArray(vocabN3AuthenticTest) && vocabN3AuthenticTest.length > 0) {
+      setQuickTestQuestions(vocabN3AuthenticTest);
+      setQuickTestAnswers({});
+      setQuickTestSubmitted(false);
+      setStudyMode('quicktest');
+      return;
+    }
+
     const lessonWords = Array.isArray(lessonObj.words) ? lessonObj.words : [];
     if (lessonWords.length === 0) return;
 
@@ -1357,27 +1369,7 @@ export function LearnWithNhatTamSection({
 
             <div className="flex flex-wrap items-center gap-1.5">
               {activeLesson?.category !== 'kanji' && (
-                <div className="inline-flex items-center gap-1 bg-white/15 px-2 py-1 rounded-xl text-[11px]">
-                  <span className="font-bold text-white/95">ふりがな:</span>
-                  <button
-                    type="button"
-                    onClick={() => toggleRubyMode(true)}
-                    className={`px-1.5 py-0.5 rounded-md font-extrabold transition ${
-                      showRuby ? 'bg-amber-300 text-slate-950' : 'text-white/80 hover:text-white'
-                    }`}
-                  >
-                    Bật
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => toggleRubyMode(false)}
-                    className={`px-1.5 py-0.5 rounded-md font-extrabold transition ${
-                      !showRuby ? 'bg-white text-slate-900' : 'text-white/80 hover:text-white'
-                    }`}
-                  >
-                    Tắt
-                  </button>
-                </div>
+                <RubyToggleControl enabled={showRuby} onChange={toggleRubyMode} variant="dark" />
               )}
 
               <div className="inline-flex items-center gap-1 bg-white/15 px-2 py-1 rounded-xl text-[11px]">
@@ -1592,7 +1584,9 @@ export function LearnWithNhatTamSection({
                     Test nhanh bài học ({quickTestQuestions.length} câu)
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Đã chọn: {Object.keys(quickTestAnswers).length}/{quickTestQuestions.length} câu
+                    {quickTestQuestions.some((q) => q.isPracticeBank)
+                      ? `練習 (${quickTestQuestions.filter((q) => q.kind === 'r1' || q.kind === 'r2').length} câu) • 実戦問題 (${quickTestQuestions.filter((q) => q.kind && q.kind.startsWith('j')).length} câu) — Đã chọn: ${Object.keys(quickTestAnswers).length}/${quickTestQuestions.length}`
+                      : `Đã chọn: ${Object.keys(quickTestAnswers).length}/${quickTestQuestions.length} câu`}
                   </p>
                 </div>
               </div>
@@ -1602,7 +1596,7 @@ export function LearnWithNhatTamSection({
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Đổi bộ câu hỏi</span>
+                <span>{quickTestQuestions.some((q) => q.isPracticeBank) ? 'Làm lại' : 'Đổi bộ câu hỏi'}</span>
               </button>
             </div>
 
@@ -1642,37 +1636,71 @@ export function LearnWithNhatTamSection({
                         : 'bg-slate-50/70 border-slate-200'
                     }`}
                   >
-                    <div className="flex items-baseline justify-between gap-2 flex-wrap">
-                      <div className="flex items-baseline gap-2 flex-wrap">
-                        <span className="text-[11px] font-black px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-800">
-                          Câu {qIdx + 1}
-                        </span>
-                        <span className="font-black text-base sm:text-lg text-slate-900 leading-[1.9]">
-                          <RubyText text={q.word} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} />
-                        </span>
-                        {q.reading && (
-                          <span className="text-xs font-semibold text-indigo-700">
-                            ({q.reading})
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[11px] font-black px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-800">
+                            Câu {qIdx + 1}
                           </span>
-                        )}
-                        {q.hanViet && (
-                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">
-                            {q.hanViet}
+                          {q.sectionBadge && (
+                            <span
+                              className={`text-[11px] font-extrabold px-2 py-0.5 rounded-lg border ${
+                                q.sectionTone === 'teal'
+                                  ? 'bg-teal-50 text-teal-800 border-teal-200'
+                                  : q.sectionTone === 'amber'
+                                    ? 'bg-amber-50 text-amber-900 border-amber-200'
+                                    : q.sectionTone === 'rose'
+                                      ? 'bg-rose-50 text-rose-800 border-rose-200'
+                                      : 'bg-indigo-50 text-indigo-800 border-indigo-200'
+                              }`}
+                            >
+                              {q.sectionBadge}
+                            </span>
+                          )}
+                          {!q.isPracticeBank && (
+                            <>
+                              <span className="font-black text-base sm:text-lg text-slate-900 leading-[1.9]">
+                                <RubyText text={q.word} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} />
+                              </span>
+                              {q.reading && (
+                                <span className="text-xs font-semibold text-indigo-700">
+                                  ({q.reading})
+                                </span>
+                              )}
+                              {q.hanViet && (
+                                <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">
+                                  {q.hanViet}
+                                </span>
+                              )}
+                            </>
+                          )}
+                        </div>
+                        {quickTestSubmitted && (
+                          <span
+                            className={`text-xs font-extrabold ${
+                              isCorrect ? 'text-emerald-700' : 'text-rose-700'
+                            }`}
+                          >
+                            {isCorrect ? '✓ Chính xác' : '✕ Chưa đúng'}
                           </span>
                         )}
                       </div>
-                      {quickTestSubmitted && (
-                        <span
-                          className={`text-xs font-extrabold ${
-                            isCorrect ? 'text-emerald-700' : 'text-rose-700'
-                          }`}
-                        >
-                          {isCorrect ? '✓ Chính xác' : '✕ Chưa đúng'}
-                        </span>
+
+                      {q.isPracticeBank && (
+                        <div className="space-y-1 pt-0.5">
+                          {q.instructionJa && (
+                            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 leading-[1.8]">
+                              <RubyText text={q.instructionJa} level="N4" enabled={showRuby} />
+                            </p>
+                          )}
+                          <p className="font-extrabold text-sm sm:text-base text-slate-900 leading-[2.05]">
+                            <RubyText text={q.promptJa} level="N4" enabled={showRuby} />
+                          </p>
+                        </div>
                       )}
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div className={q.kind === 'j4' ? 'grid grid-cols-1 gap-2' : 'grid grid-cols-1 sm:grid-cols-2 gap-2'}>
                       {q.options.map((opt, oIdx) => {
                         const isPicked = chosen === oIdx;
                         const isRightOpt = oIdx === q.correctIndex;
@@ -1686,6 +1714,12 @@ export function LearnWithNhatTamSection({
                         } else if (isPicked) {
                           btnCls = 'bg-indigo-600 border-indigo-600 text-white shadow-xs';
                         }
+
+                        const optLabel = q.kind === 'r1'
+                          ? (['a', 'b'][oIdx] || String(oIdx + 1))
+                          : q.isPracticeBank
+                            ? String(oIdx + 1)
+                            : (['A', 'B', 'C', 'D'][oIdx] || String(oIdx + 1));
 
                         return (
                           <button
@@ -1704,13 +1738,29 @@ export function LearnWithNhatTamSection({
                                   : 'bg-slate-200/80 text-slate-800'
                               }`}
                             >
-                              {['A', 'B', 'C', 'D'][oIdx] || oIdx + 1}
+                              {optLabel}
                             </span>
-                            <span className="leading-snug">{opt}</span>
+                            <span className={q.isPracticeBank ? 'leading-[1.95]' : 'leading-snug'}>
+                              {q.isPracticeBank ? (
+                                <RubyText text={opt} level="N4" enabled={showRuby} />
+                              ) : (
+                                opt
+                              )}
+                            </span>
                           </button>
                         );
                       })}
                     </div>
+
+                    {quickTestSubmitted && q.explanationVi && (
+                      <div className="p-2.5 rounded-xl bg-white/90 border border-slate-200 text-xs text-slate-700 leading-relaxed flex items-start gap-1.5">
+                        <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                        <span>
+                          <strong className="text-slate-900">Giải thích: </strong>
+                          {q.explanationVi}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -1856,7 +1906,7 @@ export function LearnWithNhatTamSection({
                     </p>
                   </div>
                   <div className="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-1">
-                    <p className="text-xs sm:text-sm font-bold text-slate-900 leading-[2.0]"><RubyText text={currentCard.exampleJa} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} /></p>
+                    <p className="text-xs sm:text-sm font-bold text-slate-900 leading-[2.0]"><RubyText text={currentCard.exampleJa} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} excludeKanjiText={currentCard.word} /></p>
                     {showViTranslation && currentCard.exampleVi && <p className="text-xs text-slate-600">🇻🇳 {currentCard.exampleVi}</p>}
                   </div>
                   {currentCard.note && (
@@ -2003,7 +2053,7 @@ export function LearnWithNhatTamSection({
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-0.5 text-xs">
-                    <p className="font-semibold text-slate-800 leading-[2.0]"><RubyText text={w.exampleJa} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} /></p>
+                    <p className="font-semibold text-slate-800 leading-[2.0]"><RubyText text={w.exampleJa} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} excludeKanjiText={w.word} /></p>
                     {showViTranslation && w.exampleVi && <p className="text-slate-500">🇻🇳 {w.exampleVi}</p>}
                   </div>
 
