@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.75';
+export const APP_VERSION = 'Ver.sw01.76';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,17 +11,22 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Nâng cấp Test nhanh Từ vựng N3 với trọn bộ 438 câu 練習 & 実戦問題 gốc từ giáo trình 日本語総まとめ N3 語彙!',
+  headline: 'Gộp các dạng đề Test nhanh thành từng 問題 chuẩn, thêm hộp thoại xác nhận khi bấm Test nhanh & khử trùng lặp ふりがな toàn hệ thống trên từng giao diện!',
   highlights: [
     {
-      icon: '📝',
-      title: 'Test nhanh Từ vựng N3 dùng trọn bộ 練習 (288 câu) & 実戦問題 (150 câu) gốc',
-      desc: 'Tất cả 36 bài Từ vựng N3 (Tuần 1 ~ Tuần 6) đều sử dụng đúng 8 câu 練習 của ngày học kết hợp các câu 実戦問題 tương ứng từ bài tổng ôn của tuần đó.'
+      icon: '📋',
+      title: 'Gộp các câu cùng yêu cầu đề bài thành từng 問題1, 問題2, 問題3... gọn gàng',
+      desc: 'Các dòng 正しいほうを選びなさい, （　）にはどれが入りますか…, （　）に入れるのに最もよいもの…, 説明に最もあうことば…, 【　】に意味が最も近いもの…, つぎのことばの使い方… chỉ hiển thị 1 lần ở đầu mỗi 問題.'
     },
     {
-      icon: '💡',
-      title: 'Đầy đủ 4 dạng đề JLPT N3 kèm ふりがな chuẩn & giải thích tiếng Việt',
-      desc: 'Hỗ trợ đầy đủ 練習 I (a/b), 練習 II (1–4) và 実戦問題・問題1~4 (điền từ, định nghĩa, đồng nghĩa, cách dùng), hiển thị giải thích chi tiết ngay sau khi nộp bài.'
+      icon: '✅',
+      title: 'Thêm hộp thoại thông báo xác nhận lại khi nhấn vào “Test nhanh”',
+      desc: 'Hiển thị rõ tên bài học, số câu hỏi (練習 & 実戦問題) cùng 2 nút Hủy / Xác nhận bắt đầu trước khi mở hoặc làm lại bài Test nhanh.'
+    },
+    {
+      icon: '🔤',
+      title: 'Khử trùng lặp 振り仮名 toàn hệ thống trên cùng 1 giao diện / bài học',
+      desc: 'Bổ sung RubyGlobalDeduplicator áp dụng toàn ứng dụng: mỗi chữ 漢字 giống nhau chỉ hiện 振り仮名 ở lần xuất hiện đầu tiên trong 1 giao diện, xóa sạch các 振り仮名 lặp lại phía sau.'
     }
   ]
 };

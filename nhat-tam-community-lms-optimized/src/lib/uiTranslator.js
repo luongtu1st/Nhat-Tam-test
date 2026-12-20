@@ -6,6 +6,10 @@ import { useEffect } from 'react';
 // =============================================================================
 
 const EXACT_TRANSLATIONS = {
+  'Xác nhận bắt đầu Test nhanh': { jp: 'クイックテスト開始の確認', en: 'Confirm Quick Test Start', zh: '确认开始快速测试' },
+  'Xác nhận làm lại Test nhanh': { jp: 'クイックテスト再挑戦の確認', en: 'Confirm Restart Quick Test', zh: '确认重新开始快速测试' },
+  'Xác nhận làm lại': { jp: 'やり直す', en: 'Confirm Restart', zh: '确认重做' },
+
   'Chỉnh sửa thẻ Ruby (ふりがな) toàn hệ thống': { jp: 'ふりがな（ルビ）一括編集', en: 'Edit Global Ruby (Furigana)', zh: '编辑全系统假名注音（Ruby）' },
   'Xác nhận chỉnh sửa thẻ Ruby': { jp: 'ふりがな編集の確認', en: 'Confirm Ruby Edit', zh: '确认编辑 Ruby 注音' },
   'Lưu thẻ Ruby': { jp: 'ふりがなを保存', en: 'Save Ruby', zh: '保存 Ruby' },
