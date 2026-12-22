@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.77';
+export const APP_VERSION = 'Ver.sw01.78';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,27 +11,22 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Tối ưu 300 user đồng thời, phân loại Xem kết quả theo Lớp học, tách Tab Luyện đề & Bảng xếp hạng!',
+  headline: 'Khắc phục triệt để lỗi hệ thống Ver.sw01.77 & bắt buộc đăng xuất tất cả tài khoản khi vào giờ bảo trì!',
   highlights: [
     {
-      icon: '🏫',
-      title: 'Phân loại học viên theo từng Lớp học trong mục “Xem kết quả” toàn hệ thống',
-      desc: 'Tự động nhóm và lọc học viên theo từng lớp học trong kết quả Test nhanh và Bảng xếp hạng kèm thống kê từng lớp.'
+      icon: '🛠️',
+      title: 'Fix triệt để toàn bộ lỗi màn hình trắng / ReferenceError trong Ver.sw01.77',
+      desc: 'Bổ sung import Trophy và sửa usersRef trong App.jsx, hoàn thiện bộ lọc Lớp học trên Bảng xếp hạng và làm sạch WelfareTab / LessonsTab.'
     },
     {
-      icon: '🧭',
-      title: 'Tái cấu trúc Tab: “Luyện đề”, “Bảng xếp hạng” & chuyển “Tài liệu học tập” vào “Từ vựng / Tài liệu”',
-      desc: 'Đổi tab Phúc lợi thành Luyện đề, bỏ tab Nhóm (thay bằng tab Bảng xếp hạng độc lập) và đưa toàn bộ 📒 Tài liệu học tập vào mục Từ vựng của tab Tài liệu.'
+      icon: '🔒',
+      title: 'Bắt buộc đăng xuất TẤT CẢ user khi đến giờ bảo trì (00:00 – 03:59:59 JST)',
+      desc: 'Đúng 00:00:00 JST, mọi tài khoản đang đăng nhập (kể cả phiên trước 00:00) đều tự động đăng xuất ngay lập tức; duy nhất ID luongtu1st có thể đăng nhập lại bình thường trong khung giờ bảo trì.'
     },
     {
-      icon: '💬',
-      title: 'Chuẩn hóa “Giáo án bài giảng” (Hội thoại) chỉ hiển thị trong mục N3',
-      desc: 'Đổi “Giáo án bài giảng Kaiwa” thành “Giáo án bài giảng”, đổi “KAIWA” thành “Hội thoại” và chỉ hiển thị ở cấp độ N3.'
-    },
-    {
-      icon: '🚀',
-      title: 'Tối ưu chịu tải 300 user đồng thời & sửa triệt để lỗi giật lag / hạn mức miễn phí',
-      desc: 'Bật IndexedDB cache, tách doc riêng cho từng user (deviceSessions & starBadges), dùng getCountFromServer thay listener Online N², sửa lỗi re-render Bảo trì & RubyText.'
+      icon: '🌐',
+      title: 'Hỗ trợ điều hướng URL trực tiếp đủ 4 ngôn ngữ (VI / JP / EN / ZH)',
+      desc: 'Đồng bộ AppUrlRouterBridge cho cả 4 ngôn ngữ khi tải lại trang ở /luyende, /bang-xep-hang, /lophoc, /tuvung.'
     }
   ]
 };
