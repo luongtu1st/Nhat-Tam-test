@@ -147,7 +147,7 @@ export function GuestLearnEntryGate({ children }) {
     { id: 'feed', label: t.tabs.feed, icon: Users, locked: isGuestMode },
     { id: 'classes', label: t.tabs.classes, icon: Video, locked: isGuestMode },
     { id: 'welfare', label: t.tabs.welfare, icon: GraduationCap, locked: isGuestMode },
-    { id: 'groups', label: t.tabs.groups, icon: Trophy, locked: isGuestMode },
+    { id: 'leaderboard', label: t.tabs.leaderboard || 'Bảng xếp hạng', icon: Trophy, locked: isGuestMode },
     { id: 'vocab', label: t.tabs.vocabOnly, icon: BookOpen, locked: false }
   ];
 

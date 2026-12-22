@@ -10,6 +10,7 @@ import {
 import { loadAuthSession } from '../lib/storage';
 
 const TOP_TAB_SLUGS = {
+  // VI
   'Cộng đồng': '/congdong',
   'Lớp học': '/lophoc',
   'Luyện đề': '/luyende',
@@ -19,7 +20,34 @@ const TOP_TAB_SLUGS = {
   'Tài liệu': '/tailieu',
   'Quản trị': '/quantri',
   'Giới thiệu Nhất Tâm': '/gioithieu',
-  'Thông báo': '/thongbao'
+  'Thông báo': '/thongbao',
+  // JP
+  'コミュニティ': '/congdong',
+  'クラス': '/lophoc',
+  '試験対策': '/luyende',
+  'ランキング': '/bang-xep-hang',
+  '単語帳': '/tuvung',
+  '資料': '/tailieu',
+  '管理画面': '/quantri',
+  '一心について': '/gioithieu',
+  // EN
+  'Community': '/congdong',
+  'Classes': '/lophoc',
+  'Exam Prep': '/luyende',
+  'Leaderboard': '/bang-xep-hang',
+  'Vocabulary': '/tuvung',
+  'Materials': '/tailieu',
+  'Admin': '/quantri',
+  'About Nhat Tam': '/gioithieu',
+  // ZH
+  '学习社区': '/congdong',
+  '课堂': '/lophoc',
+  '备考中心': '/luyende',
+  '排行榜': '/bang-xep-hang',
+  '生词本': '/tuvung',
+  '资料': '/tailieu',
+  '后台管理': '/quantri',
+  '关于一心': '/gioithieu'
 };
 
 const CLASSES_MAIN_SLUGS = {
@@ -76,12 +104,12 @@ function applyParsedRouteToDom(parsed) {
     }
 
     const tabMatchMap = {
-      feed: (txt) => txt === 'Cộng đồng',
-      classes: (txt) => txt === 'Lớp học',
-      welfare: (txt) => txt === 'Luyện đề' || txt === 'Phúc lợi',
-      leaderboard: (txt) => txt === 'Bảng xếp hạng',
-      lessons: (txt) => txt === 'Từ vựng' || txt === 'Tài liệu',
-      admin: (txt) => txt === 'Quản trị'
+      feed: (txt) => ['Cộng đồng', 'コミュニティ', 'Community', '学习社区'].includes(txt),
+      classes: (txt) => ['Lớp học', 'クラス', 'Classes', '课堂'].includes(txt),
+      welfare: (txt) => ['Luyện đề', 'Phúc lợi', '試験対策', 'Exam Prep', '备考中心'].includes(txt),
+      leaderboard: (txt) => ['Bảng xếp hạng', 'ランキング', 'Leaderboard', '排行榜'].includes(txt),
+      lessons: (txt) => ['Từ vựng', 'Tài liệu', '単語帳', '資料', 'Vocabulary', 'Materials', '生词本', '资料'].includes(txt),
+      admin: (txt) => ['Quản trị', '管理画面', 'Admin', '后台管理'].includes(txt)
     };
 
     const matcher = tabMatchMap[parsed.tab];

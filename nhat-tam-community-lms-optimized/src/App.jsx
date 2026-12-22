@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspens
 import {
   Users, Video, BookOpen, Shield, Lock, GraduationCap,
   Smartphone, ExternalLink, CheckCircle2, X, ShieldCheck,
-  Loader2, ArrowLeft, UsersRound
+  Loader2, ArrowLeft, Trophy
 } from 'lucide-react';
 
 import { TRANSLATIONS } from './lib/i18n';
@@ -93,13 +93,11 @@ import {
   deleteGroupFromFirestore,
   addGroupMessageToFirestore,
   recallGroupMessageInFirestore,
-  subscribeGroupsFromFirestore,
   saveNotificationToFirestore,
   markNotificationReadInFirestore,
   subscribeUserNotificationsFromFirestore,
   saveUserQuizProgressToFirestore,
   saveUserExamScoresToFirestore,
-  subscribeQuizProgressFromFirestore,
   saveSupportRequestToFirestore,
   updateSupportRequestInFirestore,
   deleteSupportRequestFromFirestore,
@@ -270,6 +268,15 @@ export default function App() {
     )
   );
   const [currentUserId, setCurrentUserId] = useState(() => loadAuthSession());
+
+  // Đồng bộ đăng xuất tức thì trong React state khi MaintenanceGate kích hoạt bảo trì lúc 00:00 JST
+  useEffect(() => {
+    const onMaintLogout = () => {
+      setCurrentUserId(null);
+    };
+    window.addEventListener('nt_maintenance_force_logout', onMaintLogout);
+    return () => window.removeEventListener('nt_maintenance_force_logout', onMaintLogout);
+  }, []);
   const [hasMoreUsers, setHasMoreUsers] = useState(false);
   const [loadingMoreUsers, setLoadingMoreUsers] = useState(false);
   const usersLastDocRef = useRef(null);
@@ -858,7 +865,7 @@ export default function App() {
   const handleRefreshUsersDirectory = useCallback(async ({ force = false } = {}) => {
     if (!isFirebaseConfigured) return;
     const nowMs = Date.now();
-    if (!force && usersDirFetchedAtRef.current > 0 && nowMs - usersDirFetchedAtRef.current < 6 * 60 * 60 * 1000 && usersRef.current.length > 1) {
+    if (!force && usersDirFetchedAtRef.current > 0 && nowMs - usersDirFetchedAtRef.current < 6 * 60 * 60 * 1000 && (latestContextRef.current.users || []).length > 1) {
       return;
     }
     setLoadingMoreUsers(true);
@@ -913,7 +920,7 @@ export default function App() {
     if (!isFirebaseConfigured || !currentUserId) return undefined;
 
     // 1. Chỉ tải danh bạ khi bộ nhớ đệm đã quá 6 giờ hoặc đang trống (tránh 300 user đọc lại 300 doc lúc đăng nhập)
-    if (usersRef.current.length <= 2) {
+    if ((latestContextRef.current.users || []).length <= 2) {
       handleRefreshUsersDirectory({ force: false });
     }
 

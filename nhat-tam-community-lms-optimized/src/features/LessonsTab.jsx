@@ -147,6 +147,7 @@ export function LessonsTab({
       setLessonsSubTab('vault');
       setSelectedLesson(null);
       setOpenLearnWithNhatTam(false);
+      setOpenStudyMaterialsFolder(false);
     }
   }, [forcedSubTab, canAccessVault]);
 

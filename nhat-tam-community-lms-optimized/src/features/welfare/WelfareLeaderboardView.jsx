@@ -124,8 +124,8 @@ export function WelfareLeaderboardView({
   );
 
   const topicLeaderboard = useMemo(
-    () => buildRankedRowsForCollection(classFilteredUsers, quizProgressByUser, selectedCollectionId, currentUser.id),
-    [users, quizProgressByUser, selectedCollectionId, currentUser.id]
+    () => buildRankedRowsForCollection(classFilteredUsers, quizProgressByUser, selectedCollectionId, currentUser?.id),
+    [classFilteredUsers, quizProgressByUser, selectedCollectionId, currentUser?.id]
   );
 
   const floatingCollection = useMemo(
@@ -136,9 +136,9 @@ export function WelfareLeaderboardView({
   const floatingTop10Rows = useMemo(
     () =>
       floatingTop10ColId
-        ? buildRankedRowsForCollection(classFilteredUsers, quizProgressByUser, floatingTop10ColId, currentUser.id).slice(0, 10)
+        ? buildRankedRowsForCollection(classFilteredUsers, quizProgressByUser, floatingTop10ColId, currentUser?.id).slice(0, 10)
         : [],
-    [users, quizProgressByUser, floatingTop10ColId, currentUser.id]
+    [classFilteredUsers, quizProgressByUser, floatingTop10ColId, currentUser?.id]
   );
 
   const myRankIndex = topicLeaderboard.findIndex((r) => r.user.id === currentUser.id);
@@ -682,6 +682,49 @@ export function WelfareLeaderboardView({
             </div>
           </div>
         </div>
+
+        {/* Bộ lọc Bảng xếp hạng tách biệt theo từng Lớp học */}
+        {(classes || []).length > 0 && (
+          <div className="bg-white rounded-2xl p-3 border border-slate-200 shadow-2xs flex flex-wrap items-center gap-1.5 text-xs font-bold">
+            <span className="text-slate-500 mr-1">🏫 Lọc theo Lớp học:</span>
+            <button
+              type="button"
+              onClick={() => setSelectedClassFilter('all')}
+              className={`px-3 py-1.5 rounded-xl border transition ${
+                selectedClassFilter === 'all'
+                  ? 'bg-slate-900 text-white border-slate-900'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              Tất cả lớp
+            </button>
+            {(classes || []).map((cls) => (
+              <button
+                key={cls.id}
+                type="button"
+                onClick={() => setSelectedClassFilter(cls.id)}
+                className={`px-3 py-1.5 rounded-xl border transition ${
+                  selectedClassFilter === cls.id
+                    ? 'bg-indigo-600 text-white border-indigo-600'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50'
+                }`}
+              >
+                {cls.code ? `${cls.code} • ` : ''}{cls.title}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => setSelectedClassFilter('unassigned')}
+              className={`px-3 py-1.5 rounded-xl border transition ${
+                selectedClassFilter === 'unassigned'
+                  ? 'bg-amber-500 text-slate-950 border-amber-500'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50'
+              }`}
+            >
+              Chưa xếp lớp
+            </button>
+          </div>
+        )}
 
         <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

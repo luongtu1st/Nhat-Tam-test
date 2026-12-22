@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import {
   BookOpen, HeartHandshake, GraduationCap, ChevronRight,
-  Loader2, ExternalLink, ArrowLeft, Download, Search, BookmarkCheck, Trash2, Shuffle, X
+  Loader2, ArrowLeft, BookmarkCheck, Trash2, Shuffle, X
 } from 'lucide-react';
 import { RubyText, RubyToggleControl, useRubyEnabled } from '../components/RubyText';
 import { ExamRunner } from './welfare/ExamRunner';
@@ -17,16 +17,6 @@ const KaigoPracticeView = lazy(() =>
 const ShakaiPracticeView = lazy(() =>
   import('./welfare/ShakaiPracticeView').then((m) => ({ default: m.ShakaiPracticeView }))
 );
-
-const FILE_TYPE_META = {
-  pdf: { label: 'PDF', badge: 'bg-rose-100 text-rose-700' },
-  word: { label: 'Word', badge: 'bg-blue-100 text-blue-700' },
-  excel: { label: 'Excel', badge: 'bg-emerald-100 text-emerald-700' },
-  slide: { label: 'Slide', badge: 'bg-amber-100 text-amber-800' },
-  image: { label: 'Ảnh', badge: 'bg-purple-100 text-purple-700' },
-  audio: { label: 'Audio', badge: 'bg-cyan-100 text-cyan-700' },
-  other: { label: 'Tệp', badge: 'bg-slate-100 text-slate-700' }
-};
 
 function ViewLoader() {
   return (
@@ -356,10 +346,10 @@ export function WelfareTab({
     );
   }
 
-  {
-    const jlptDone = Object.keys(examScores).filter((k) => k.startsWith('jlpt_')).length;
-    const kaigoDone = Object.keys(examScores).filter((k) => k.startsWith('kaigo_')).length;
-    const shakaiDone = Object.keys(examScores).filter((k) => k.startsWith('shakai_')).length;
+  const safeExamScores = examScores || {};
+  const jlptDone = Object.keys(safeExamScores).filter((k) => k.startsWith('jlpt_')).length;
+  const kaigoDone = Object.keys(safeExamScores).filter((k) => k.startsWith('kaigo_')).length;
+  const shakaiDone = Object.keys(safeExamScores).filter((k) => k.startsWith('shakai_')).length;
 
     const tracks = [
       {
@@ -487,6 +477,4 @@ export function WelfareTab({
         </button>
       </div>
     );
-  }
-
 }
