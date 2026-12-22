@@ -1,19 +1,14 @@
-# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.77`)
+# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.78`)
 
 **Chia sẻ yêu thương - nâng tầm tri thức**
 
-## Các nâng cấp & sửa lỗi chính trong phiên bản `Ver.sw01.77`
-1. **Phân loại học viên tách biệt theo từng “Lớp học” trong mục “Xem kết quả” toàn hệ thống:**
-   - Tự động nhóm kết quả Test nhanh trong *Học cùng Nhất Tâm* theo từng Lớp học kèm thanh lọc theo lớp và thống kê riêng từng lớp (số lượt nộp, điểm trung bình, tỷ lệ đạt ≥ 80%).
-   - Bổ sung bộ lọc theo Lớp học trên toàn bộ tab **Bảng xếp hạng**.
-2. **Tái cấu trúc Tab điều hướng gọn gàng:**
-   - Đổi tên tab **“Phúc lợi”** thành **“Luyện đề”** (`/luyende`), mở trực tiếp vào Trung tâm Luyện đề (JLPT, 介護福祉士, 社会福祉士 & Sổ tay ôn tập câu làm sai).
-   - Gỡ bỏ tab **“Nhóm”** và mục **“Nhóm học tập & Gia sư”**; thay bằng tab **“Bảng xếp hạng”** (`/bang-xep-hang`) chứa trọn bộ 21 Bộ sưu tập Quiz (420 câu) & Top 10 vinh danh.
-   - Chuyển toàn bộ dữ liệu mục **“📒 Tài liệu học tập”** vào mục **Từ vựng** của tab **Tài liệu** (`/tuvung/tai-lieu-hoc-tap`).
-3. **Chuẩn hóa “Giáo án bài giảng” (Hội thoại) chỉ hiển thị ở N3:**
-   - Đổi “Giáo án bài giảng Kaiwa” thành **“Giáo án bài giảng”**, đổi “KAIWA” thành **“Hội thoại”** và chỉ hiển thị trong mục `N3` (không xuất hiện ở các cấp độ khác).
-4. **Rà soát & khắc phục lỗi toàn hệ thống + Tối ưu chịu tải 300 user truy cập đồng thời:**
-   - Bật bộ nhớ đệm **IndexedDB (`persistentLocalCache`)** trong `src/lib/firebase.js`.
-   - Tách riêng mỗi user 1 document cho **`deviceSessions/{uid}`** và **`starBadges/{uid}`** để xóa bỏ hoàn toàn hot-document và xung đột ghi.
-   - Thay listener Online `N²` bằng **`getCountFromServer()`** (1 read mỗi 5 phút) + nạp danh sách theo yêu cầu; nâng nhịp tim lên 10 phút; cache danh bạ 6 giờ; chỉ tải 1 doc `quizProgress/{uid}` ở tab Luyện đề.
-   - Chấm dứt re-render mỗi giây ngoài giờ bảo trì ở `MaintenanceGate.jsx`, sửa layout thrashing & cache regex trong `RubyText.jsx`, gỡ 5 dual-listener thừa, bổ sung `orderBy('ts', 'desc')` + `firestore.indexes.json` và mở quyền xóa thông báo quá 90 ngày trong `firestore.rules`.
+## Các bản sửa lỗi & nâng cấp trong phiên bản `Ver.sw01.78`
+1. **Khắc phục triệt để các lỗi phát sinh từ `Ver.sw01.77`:**
+   - Sửa lỗi **`ReferenceError: Trophy is not defined`** (bổ sung import `Trophy` trong `src/App.jsx`).
+   - Sửa lỗi **`ReferenceError: usersRef is not defined`** (chuyển sang `latestContextRef.current.users` trong `src/App.jsx`).
+   - Hoàn thiện bộ lọc **🏫 Lọc theo Lớp học** và sửa mảng phụ thuộc `useMemo` trong `src/features/welfare/WelfareLeaderboardView.jsx`.
+   - Làm sạch cú pháp `WelfareTab.jsx`, đồng bộ `GuestLearnEntryGate.jsx` và hỗ trợ điều hướng URL trực tiếp đủ 4 ngôn ngữ (`VI / JP / EN / ZH`) trong `AppUrlRouterBridge.jsx`.
+2. **Bắt buộc đăng xuất TẤT CẢ user khi đến giờ bảo trì (`00:00:00 – 03:59:59 JST`):**
+   - Đúng `00:00:00 JST` mỗi ngày (và khi mở lại app sau `04:00` với phiên cũ từ trước `00:00`), hệ thống **bắt buộc tự động đăng xuất toàn bộ tài khoản** (bao gồm mọi phiên tạo trước `00:00:00 JST`).
+   - Trong khung giờ bảo trì (`00:00 – 03:59:59 JST`), **duy nhất tài khoản `ID: luongtu1st`** nếu muốn đăng nhập lại vẫn có thể đăng nhập và sử dụng hệ thống bình thường qua nút **Đăng nhập bảo trì**.
+3. **Kế thừa trọn vẹn toàn bộ tối ưu chịu tải 300 user đồng thời & cơ cấu Tab mới của `Ver.sw01.77`.**
