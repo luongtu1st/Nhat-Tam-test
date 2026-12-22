@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.76';
+export const APP_VERSION = 'Ver.sw01.77';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,22 +11,27 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Gộp các dạng đề Test nhanh thành từng 問題 chuẩn, thêm hộp thoại xác nhận khi bấm Test nhanh & khử trùng lặp ふりがな toàn hệ thống trên từng giao diện!',
+  headline: 'Tối ưu 300 user đồng thời, phân loại Xem kết quả theo Lớp học, tách Tab Luyện đề & Bảng xếp hạng!',
   highlights: [
     {
-      icon: '📋',
-      title: 'Gộp các câu cùng yêu cầu đề bài thành từng 問題1, 問題2, 問題3... gọn gàng',
-      desc: 'Các dòng 正しいほうを選びなさい, （　）にはどれが入りますか…, （　）に入れるのに最もよいもの…, 説明に最もあうことば…, 【　】に意味が最も近いもの…, つぎのことばの使い方… chỉ hiển thị 1 lần ở đầu mỗi 問題.'
+      icon: '🏫',
+      title: 'Phân loại học viên theo từng Lớp học trong mục “Xem kết quả” toàn hệ thống',
+      desc: 'Tự động nhóm và lọc học viên theo từng lớp học trong kết quả Test nhanh và Bảng xếp hạng kèm thống kê từng lớp.'
     },
     {
-      icon: '✅',
-      title: 'Thêm hộp thoại thông báo xác nhận lại khi nhấn vào “Test nhanh”',
-      desc: 'Hiển thị rõ tên bài học, số câu hỏi (練習 & 実戦問題) cùng 2 nút Hủy / Xác nhận bắt đầu trước khi mở hoặc làm lại bài Test nhanh.'
+      icon: '🧭',
+      title: 'Tái cấu trúc Tab: “Luyện đề”, “Bảng xếp hạng” & chuyển “Tài liệu học tập” vào “Từ vựng / Tài liệu”',
+      desc: 'Đổi tab Phúc lợi thành Luyện đề, bỏ tab Nhóm (thay bằng tab Bảng xếp hạng độc lập) và đưa toàn bộ 📒 Tài liệu học tập vào mục Từ vựng của tab Tài liệu.'
     },
     {
-      icon: '🔤',
-      title: 'Khử trùng lặp 振り仮名 toàn hệ thống trên cùng 1 giao diện / bài học',
-      desc: 'Bổ sung RubyGlobalDeduplicator áp dụng toàn ứng dụng: mỗi chữ 漢字 giống nhau chỉ hiện 振り仮名 ở lần xuất hiện đầu tiên trong 1 giao diện, xóa sạch các 振り仮名 lặp lại phía sau.'
+      icon: '💬',
+      title: 'Chuẩn hóa “Giáo án bài giảng” (Hội thoại) chỉ hiển thị trong mục N3',
+      desc: 'Đổi “Giáo án bài giảng Kaiwa” thành “Giáo án bài giảng”, đổi “KAIWA” thành “Hội thoại” và chỉ hiển thị ở cấp độ N3.'
+    },
+    {
+      icon: '🚀',
+      title: 'Tối ưu chịu tải 300 user đồng thời & sửa triệt để lỗi giật lag / hạn mức miễn phí',
+      desc: 'Bật IndexedDB cache, tách doc riêng cho từng user (deviceSessions & starBadges), dùng getCountFromServer thay listener Online N², sửa lỗi re-render Bảo trì & RubyText.'
     }
   ]
 };

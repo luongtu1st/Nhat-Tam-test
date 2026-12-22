@@ -1,4 +1,4 @@
-import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from './firebase';
 import { getEnvCollection } from './envNamespace';
 import { loadLocalState, saveLocalState } from './storage';
@@ -37,32 +37,28 @@ function setDokkaiMap(incoming, replace = false) {
 
 function ensureDokkaiSub() {
   if (!isFirebaseConfigured || !db) return;
-  if (!unsubDokkaiPrimary) {
-    unsubDokkaiPrimary = onSnapshot(
-      doc(db, getEnvCollection('systemConfigs'), DOKKAI_OVERRIDES_DOC_ID),
-      (snap) => {
-        if (!snap.exists()) return;
-        const data = snap.data() || {};
-        if (data.items && typeof data.items === 'object') {
-          setDokkaiMap(data.items, true);
+  const lastAt = Number(loadLocalState('nt_dokkai_ov_ts_v1', 0)) || 0;
+  if (lastAt > 0 && Date.now() - lastAt < 30 * 60 * 1000) return;
+  if (unsubDokkaiPrimary) return;
+  unsubDokkaiPrimary = true;
+  (async () => {
+    try {
+      const snap = await getDoc(doc(db, getEnvCollection('systemConfigs'), DOKKAI_OVERRIDES_DOC_ID));
+      if (snap.exists() && snap.data()?.items && typeof snap.data().items === 'object') {
+        setDokkaiMap(snap.data().items, true);
+      } else {
+        const fb = await getDoc(doc(db, getEnvCollection('classes'), DOKKAI_OVERRIDES_DOC_ID)).catch(() => null);
+        if (fb?.exists() && fb.data()?.items && typeof fb.data().items === 'object') {
+          setDokkaiMap(fb.data().items, true);
         }
-      },
-      (err) => console.warn('[DokkaiEdit] primary sub:', err?.code || err?.message)
-    );
-  }
-  if (!unsubDokkaiFallback) {
-    unsubDokkaiFallback = onSnapshot(
-      doc(db, getEnvCollection('classes'), DOKKAI_OVERRIDES_DOC_ID),
-      (snap) => {
-        if (!snap.exists()) return;
-        const data = snap.data() || {};
-        if (data.items && typeof data.items === 'object') {
-          setDokkaiMap(data.items, true);
-        }
-      },
-      () => {}
-    );
-  }
+      }
+      saveLocalState('nt_dokkai_ov_ts_v1', Date.now());
+    } catch (err) {
+      console.warn('[DokkaiEdit] fetch:', err?.code || err?.message);
+    } finally {
+      unsubDokkaiPrimary = null;
+    }
+  })();
 }
 
 export function getCachedDokkaiOverrides() {
@@ -76,14 +72,8 @@ export function subscribeDokkaiOverrides(callback) {
   return () => {
     dokkaiListeners.delete(callback);
     if (dokkaiListeners.size === 0) {
-      if (unsubDokkaiPrimary) {
-        unsubDokkaiPrimary();
-        unsubDokkaiPrimary = null;
-      }
-      if (unsubDokkaiFallback) {
-        unsubDokkaiFallback();
-        unsubDokkaiFallback = null;
-      }
+      
+      
     }
   };
 }
@@ -184,32 +174,28 @@ function setExamMap(incoming, replace = false) {
 
 function ensureExamSub() {
   if (!isFirebaseConfigured || !db) return;
-  if (!unsubExamPrimary) {
-    unsubExamPrimary = onSnapshot(
-      doc(db, getEnvCollection('systemConfigs'), EXAM_OVERRIDES_DOC_ID),
-      (snap) => {
-        if (!snap.exists()) return;
-        const data = snap.data() || {};
-        if (data.items && typeof data.items === 'object') {
-          setExamMap(data.items, true);
+  const lastAt = Number(loadLocalState('nt_exam_ov_ts_v1', 0)) || 0;
+  if (lastAt > 0 && Date.now() - lastAt < 30 * 60 * 1000) return;
+  if (unsubExamPrimary) return;
+  unsubExamPrimary = true;
+  (async () => {
+    try {
+      const snap = await getDoc(doc(db, getEnvCollection('systemConfigs'), EXAM_OVERRIDES_DOC_ID));
+      if (snap.exists() && snap.data()?.items && typeof snap.data().items === 'object') {
+        setExamMap(snap.data().items, true);
+      } else {
+        const fb = await getDoc(doc(db, getEnvCollection('classes'), EXAM_OVERRIDES_DOC_ID)).catch(() => null);
+        if (fb?.exists() && fb.data()?.items && typeof fb.data().items === 'object') {
+          setExamMap(fb.data().items, true);
         }
-      },
-      (err) => console.warn('[ExamEdit] primary sub:', err?.code || err?.message)
-    );
-  }
-  if (!unsubExamFallback) {
-    unsubExamFallback = onSnapshot(
-      doc(db, getEnvCollection('classes'), EXAM_OVERRIDES_DOC_ID),
-      (snap) => {
-        if (!snap.exists()) return;
-        const data = snap.data() || {};
-        if (data.items && typeof data.items === 'object') {
-          setExamMap(data.items, true);
-        }
-      },
-      () => {}
-    );
-  }
+      }
+      saveLocalState('nt_exam_ov_ts_v1', Date.now());
+    } catch (err) {
+      console.warn('[ExamEdit] fetch:', err?.code || err?.message);
+    } finally {
+      unsubExamPrimary = null;
+    }
+  })();
 }
 
 export function getCachedExamQuestionOverrides() {
@@ -223,14 +209,8 @@ export function subscribeExamQuestionOverrides(callback) {
   return () => {
     examListeners.delete(callback);
     if (examListeners.size === 0) {
-      if (unsubExamPrimary) {
-        unsubExamPrimary();
-        unsubExamPrimary = null;
-      }
-      if (unsubExamFallback) {
-        unsubExamFallback();
-        unsubExamFallback = null;
-      }
+      
+      
     }
   };
 }
@@ -338,32 +318,28 @@ function setKaiwaMap(incoming, replace = false) {
 
 function ensureKaiwaSub() {
   if (!isFirebaseConfigured || !db) return;
-  if (!unsubKaiwaPrimary) {
-    unsubKaiwaPrimary = onSnapshot(
-      doc(db, getEnvCollection('systemConfigs'), KAIWA_OVERRIDES_DOC_ID),
-      (snap) => {
-        if (!snap.exists()) return;
-        const data = snap.data() || {};
-        if (data.items && typeof data.items === 'object') {
-          setKaiwaMap(data.items, true);
+  const lastAt = Number(loadLocalState('nt_kaiwa_ov_ts_v1', 0)) || 0;
+  if (lastAt > 0 && Date.now() - lastAt < 30 * 60 * 1000) return;
+  if (unsubKaiwaPrimary) return;
+  unsubKaiwaPrimary = true;
+  (async () => {
+    try {
+      const snap = await getDoc(doc(db, getEnvCollection('systemConfigs'), KAIWA_OVERRIDES_DOC_ID));
+      if (snap.exists() && snap.data()?.items && typeof snap.data().items === 'object') {
+        setKaiwaMap(snap.data().items, true);
+      } else {
+        const fb = await getDoc(doc(db, getEnvCollection('classes'), KAIWA_OVERRIDES_DOC_ID)).catch(() => null);
+        if (fb?.exists() && fb.data()?.items && typeof fb.data().items === 'object') {
+          setKaiwaMap(fb.data().items, true);
         }
-      },
-      (err) => console.warn('[KaiwaEdit] primary sub:', err?.code || err?.message)
-    );
-  }
-  if (!unsubKaiwaFallback) {
-    unsubKaiwaFallback = onSnapshot(
-      doc(db, getEnvCollection('classes'), KAIWA_OVERRIDES_DOC_ID),
-      (snap) => {
-        if (!snap.exists()) return;
-        const data = snap.data() || {};
-        if (data.items && typeof data.items === 'object') {
-          setKaiwaMap(data.items, true);
-        }
-      },
-      () => {}
-    );
-  }
+      }
+      saveLocalState('nt_kaiwa_ov_ts_v1', Date.now());
+    } catch (err) {
+      console.warn('[KaiwaEdit] fetch:', err?.code || err?.message);
+    } finally {
+      unsubKaiwaPrimary = null;
+    }
+  })();
 }
 
 export function getCachedKaiwaOverrides() {
@@ -377,14 +353,8 @@ export function subscribeKaiwaOverrides(callback) {
   return () => {
     kaiwaListeners.delete(callback);
     if (kaiwaListeners.size === 0) {
-      if (unsubKaiwaPrimary) {
-        unsubKaiwaPrimary();
-        unsubKaiwaPrimary = null;
-      }
-      if (unsubKaiwaFallback) {
-        unsubKaiwaFallback();
-        unsubKaiwaFallback = null;
-      }
+      
+      
     }
   };
 }
