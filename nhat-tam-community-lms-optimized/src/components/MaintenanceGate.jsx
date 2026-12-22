@@ -32,16 +32,22 @@ export function MaintenanceGate({ children }) {
     saveLocalState('nt_lang_v14', lang);
   }, [lang]);
 
-  // Kiểm tra giờ Nhật Bản mỗi giây để tự động bật bảo trì lúc 00:00:00 và tự mở lại lúc 04:00:00
+  // Chỉ tick mỗi giây khi ĐANG bảo trì; ngoài giờ bảo trì chỉ kiểm tra nhẹ mỗi 15 giây
+  // và KHÔNG gọi setState nếu trạng thái chưa đổi -> chống re-render toàn App mỗi giây!
   useEffect(() => {
+    const intervalMs = maintState.isMaintenance ? 1000 : 15_000;
     const tick = () => {
       const next = getMaintenanceState(Date.now());
-      setMaintState(next);
-      setSessionUid(loadAuthSession());
+      setMaintState((prev) => {
+        if (!prev.isMaintenance && !next.isMaintenance) return prev;
+        return next;
+      });
+      const latestUid = loadAuthSession();
+      setSessionUid((prevUid) => (prevUid === latestUid ? prevUid : latestUid));
     };
-    const timer = setInterval(tick, 1000);
+    const timer = setInterval(tick, intervalMs);
     return () => clearInterval(timer);
-  }, []);
+  }, [maintState.isMaintenance]);
 
   const isExempt = isMaintenanceExemptSession(sessionUid);
 
@@ -108,7 +114,7 @@ export function MaintenanceGate({ children }) {
     adminWrongPassError: 'Mật khẩu không chính xác. Vui lòng thử lại.'
   };
 
-  // Ngoài khung giờ bảo trì (04:00:00 – 23:29:59 JST): hoạt động bình thường 100%
+  // Ngoài khung giờ bảo trì (04:00:00 – 23:59:59 JST): hoạt động bình thường 100%
   if (!maintState.isMaintenance) {
     return children;
   }

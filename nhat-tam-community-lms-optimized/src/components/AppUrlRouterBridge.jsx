@@ -12,8 +12,9 @@ import { loadAuthSession } from '../lib/storage';
 const TOP_TAB_SLUGS = {
   'Cộng đồng': '/congdong',
   'Lớp học': '/lophoc',
-  'Phúc lợi': '/phucloi',
-  'Nhóm': '/nhom',
+  'Luyện đề': '/luyende',
+  'Phúc lợi': '/luyende',
+  'Bảng xếp hạng': '/bang-xep-hang',
   'Từ vựng': '/tuvung',
   'Tài liệu': '/tailieu',
   'Quản trị': '/quantri',
@@ -77,8 +78,8 @@ function applyParsedRouteToDom(parsed) {
     const tabMatchMap = {
       feed: (txt) => txt === 'Cộng đồng',
       classes: (txt) => txt === 'Lớp học',
-      welfare: (txt) => txt === 'Phúc lợi',
-      groups: (txt) => txt === 'Nhóm',
+      welfare: (txt) => txt === 'Luyện đề' || txt === 'Phúc lợi',
+      leaderboard: (txt) => txt === 'Bảng xếp hạng',
       lessons: (txt) => txt === 'Từ vựng' || txt === 'Tài liệu',
       admin: (txt) => txt === 'Quản trị'
     };

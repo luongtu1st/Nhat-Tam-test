@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   ArrowLeft, CheckCircle2, XCircle, Play, RotateCcw,
   Award, ChevronRight, X, HelpCircle
@@ -14,6 +14,7 @@ import {
 } from '../../data/nhatTamQuizCollections';
 import { MEMBER_TYPE_LABELS, ROLE_META, isAnyAdminRole } from '../../lib/constants';
 import { RubyText, RubyToggleControl, useRubyEnabled } from '../../components/RubyText';
+import { syncBrowserUrl } from '../../lib/appRouter';
 
 function buildShuffledRunQuestions(collection) {
   const shuffledQs = shuffleQuizQuestions(collection.questions);
@@ -63,10 +64,11 @@ function buildRankedRowsForCollection(users, quizProgressByUser, collectionId, c
 
 export function WelfareLeaderboardView({
   users,
+  classes = [],
   currentUser,
   quizProgressByUser,
   onCommitQuizResult,
-  onBackToFolders,
+  onBackToFolders = null,
   onViewProfile
 }) {
   const [selectedCollectionId, setSelectedCollectionId] = useState(ALL_QUIZ_COLLECTIONS[0].id);
@@ -77,6 +79,28 @@ export function WelfareLeaderboardView({
   const [lastAttemptSummary, setLastAttemptSummary] = useState(null);
   const [resultFilter, setResultFilter] = useState('all'); // 'all' | 'wrong' | 'correct'
   const [showRuby, setShowRuby] = useRubyEnabled(true);
+  const [selectedClassFilter, setSelectedClassFilter] = useState('all'); // 'all' | classId | 'unassigned'
+
+  useEffect(() => {
+    syncBrowserUrl('/bang-xep-hang');
+  }, []);
+
+  const classFilteredUsers = useMemo(() => {
+    const base = Array.isArray(users) ? users : [];
+    if (selectedClassFilter === 'all') return base;
+    if (selectedClassFilter === 'unassigned') {
+      const assignedIds = new Set();
+      (classes || []).forEach((cls) => {
+        (cls?.studentIds || []).forEach((id) => assignedIds.add(id));
+        (cls?.teacherIds || []).forEach((id) => assignedIds.add(id));
+      });
+      return base.filter((u) => u && !assignedIds.has(u.id));
+    }
+    const targetCls = (classes || []).find((c) => c?.id === selectedClassFilter);
+    if (!targetCls) return base;
+    const memberSet = new Set([...(targetCls.studentIds || []), ...(targetCls.teacherIds || [])]);
+    return base.filter((u) => u && memberSet.has(u.id));
+  }, [users, classes, selectedClassFilter]);
 
   // Hộp thoại xác nhận chung cho:
   // 1. "Làm Quiz chủ đề này (20 câu)"
@@ -100,7 +124,7 @@ export function WelfareLeaderboardView({
   );
 
   const topicLeaderboard = useMemo(
-    () => buildRankedRowsForCollection(users, quizProgressByUser, selectedCollectionId, currentUser.id),
+    () => buildRankedRowsForCollection(classFilteredUsers, quizProgressByUser, selectedCollectionId, currentUser.id),
     [users, quizProgressByUser, selectedCollectionId, currentUser.id]
   );
 
@@ -112,7 +136,7 @@ export function WelfareLeaderboardView({
   const floatingTop10Rows = useMemo(
     () =>
       floatingTop10ColId
-        ? buildRankedRowsForCollection(users, quizProgressByUser, floatingTop10ColId, currentUser.id).slice(0, 10)
+        ? buildRankedRowsForCollection(classFilteredUsers, quizProgressByUser, floatingTop10ColId, currentUser.id).slice(0, 10)
         : [],
     [users, quizProgressByUser, floatingTop10ColId, currentUser.id]
   );
@@ -613,16 +637,18 @@ export function WelfareLeaderboardView({
     <>
       <div className="max-w-5xl mx-auto space-y-5">
         <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 text-white rounded-3xl p-5 sm:p-6 shadow-lg space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={onBackToFolders}
-              className="inline-flex items-center gap-1.5 text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl transition"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Quay lại</span>
-            </button>
-          </div>
+          {typeof onBackToFolders === 'function' && (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={onBackToFolders}
+                className="inline-flex items-center gap-1.5 text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl transition"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Quay lại</span>
+              </button>
+            </div>
+          )}
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
