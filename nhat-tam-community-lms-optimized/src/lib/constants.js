@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.83';
+export const APP_VERSION = 'Ver.sw01.84';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,17 +11,22 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Tích hợp bộ 100 câu 1問1答 科目 01: 医学概論 (社会福祉士) từ giáo trình 『社会福祉士の合格教科書 2027』!',
+  headline: 'Fix triệt để lỗi “online ảo”, chia tách Chương I–IV cho 科目 01: 医学概論 & chuẩn hóa thời gian thi 一問一答 cho 介護福祉士 / 社会福祉士!',
   highlights: [
     {
-      icon: '🩺',
-      title: 'Thay mới toàn bộ 科目 01: 医学概論 sang 100 câu 1問1答 (47 ⭕️ / 53 ❌)',
-      desc: 'Trích xuất đầy đủ Phần I–IV từ 『社会福祉士の合格教科書 2027』(p.1–26); mỗi câu chỉ hỏi đúng/sai 1 mệnh đề độc lập, câu sai chỉ rõ 「cụm sai」→「cụm đúng」 kèm kiến thức liên quan cùng chủ đề và giữ nguyên 539 câu của 科目 02〜20.'
+      icon: '🟢',
+      title: 'Fix triệt để lỗi không có user vẫn hiện nhiều người trực tuyến (“on: 6”)',
+      desc: 'Đếm số người trực tuyến kết hợp kiểm tra mốc hoạt động gần nhất (lastSeenAt trong 6 phút), đồng bộ nhịp tim 3 phút, tự động dọn phiên kẹt online và xử lý đúng khung giờ bảo trì.'
     },
     {
-      icon: '📕',
-      title: 'Giữ chuẩn giao diện ⭕️ / ❌ trong Sổ tay ôn tập câu làm sai',
-      desc: 'Lưu kèm cờ isTrueFalse và nhãn mục refCode để các câu 1問1答 làm sai luôn hiển thị đúng 2 nút ⭕️ / ❌ theo đúng thứ tự khi ôn lại.'
+      icon: '📚',
+      title: 'Chia tách thêm 4 bộ đề nhỏ theo Chương I, II, III, IV trong 科目 01: 医学概論',
+      desc: 'Cho phép chọn luyện từng chương riêng lẻ (I: 20 câu, II: 9 câu, III: 52 câu, IV: 19 câu) hoặc làm tổng hợp toàn môn 100 câu.'
+    },
+    {
+      icon: '⏱️',
+      title: 'Phân bổ lại thời gian thi bấm giờ hợp lý cho 一問一答 (介護福祉士 & 社会福祉士)',
+      desc: 'Quy đổi khoa học từ chuẩn 90 giây/câu 5 đáp án sang 20 giây/câu kiến thức 一問一答 và 35 giây/câu tình huống 事例問題.'
     }
   ]
 };
