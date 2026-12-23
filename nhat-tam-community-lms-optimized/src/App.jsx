@@ -4539,8 +4539,8 @@ export default function App() {
         onViewProfile={setProfileUser}
       />
 
-      {/* Bottom Navigation Mobile */}
-      <nav className={`md:hidden fixed bottom-0 inset-x-0 z-30 pb-safe backdrop-blur border-t flex items-center justify-around py-1.5 px-1 shadow-lg overflow-x-auto transition-colors duration-300 ${activeTheme.bottomNavClass}`}>
+      {/* Bottom Navigation Mobile — chia đều không gian, hiển thị đầy đủ 100% nhãn chữ không bị cắt "..." */}
+      <nav className={`md:hidden fixed bottom-0 inset-x-0 z-30 pb-safe backdrop-blur border-t flex items-stretch py-1 px-0.5 shadow-lg transition-colors duration-300 ${activeTheme.bottomNavClass}`}>
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;
@@ -4549,12 +4549,14 @@ export default function App() {
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`relative flex flex-col items-center justify-center py-1 px-2 rounded-xl min-w-[52px] transition ${
+              className={`relative flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl transition ${
                 active ? activeTheme.activeTabMobileClass : 'text-slate-500'
               }`}
             >
-              <Icon className="w-4 h-4" />
-              <span className="text-[10px] mt-0.5 truncate max-w-[58px]">{item.label}</span>
+              <Icon className="w-4 h-4 shrink-0" />
+              <span className="text-[9.5px] leading-[1.15] font-semibold mt-0.5 text-center w-full break-words">
+                {item.label}
+              </span>
               {item.badge > 0 && (
                 <span className="absolute top-0.5 right-1 w-2 h-2 rounded-full bg-rose-600" />
               )}
