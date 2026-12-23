@@ -5,6 +5,18 @@ import {
 } from 'lucide-react';
 import { canUserAccessDocumentVault, canUserSeeLessons, canUserSeeMaterialsTab } from '../lib/constants';
 import { detectFileCategory, formatFileSize, triggerVaultFileDownload } from '../lib/documentVaultService';
+import { DOKKAI_N3_LESSONS } from '../data/dokkaiN3Data';
+import { LESSON_LEVELS } from '../data/lessonsArchive';
+import { TOPIC_COLOR_STYLES } from '../data/vocabTopics';
+import { getLearnFolderById, getLearnFolderParamFromUrl, getLearnLessonById, getLearnLessonParamFromUrl } from '../data/learnWithNhatTamData';
+import { parseAppUrl, syncBrowserUrl } from '../lib/appRouter';
+import { loadLocalState } from '../lib/storage';
+import {
+  ReorderConfirmModals,
+  ReorderItemButtons,
+  ReorderToolbar,
+  useReorderController
+} from '../components/ReorderControls';
 
 const DocumentVaultSection = lazy(() =>
   import('./DocumentVaultSection').then((m) => ({ default: m.DocumentVaultSection }))
@@ -36,18 +48,6 @@ function SectionSpinner() {
     </div>
   );
 }
-import { DOKKAI_N3_LESSONS } from '../data/dokkaiN3Data';
-import { LESSON_LEVELS } from '../data/lessonsArchive';
-import { TOPIC_COLOR_STYLES } from '../data/vocabTopics';
-import { getLearnFolderById, getLearnFolderParamFromUrl, getLearnLessonById, getLearnLessonParamFromUrl } from '../data/learnWithNhatTamData';
-import { parseAppUrl, syncBrowserUrl } from '../lib/appRouter';
-import { loadLocalState } from '../lib/storage';
-import {
-  ReorderConfirmModals,
-  ReorderItemButtons,
-  ReorderToolbar,
-  useReorderController
-} from '../components/ReorderControls';
 
 const COLOR_OPTIONS = ['rose', 'emerald', 'indigo', 'teal', 'amber', 'purple'];
 const EMOJI_OPTIONS = ['📌', '🌸', '📘', '🩺', '⚖️', '🗣️', '🇯🇵', '⭐'];
