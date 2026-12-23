@@ -461,7 +461,7 @@ export function ExamRunner({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition"
               >
                 <Clock className="w-3.5 h-3.5" />
-                <span>Thi bấm giờ ({Math.round(totalDuration / 60)} phút)</span>
+                <span>Thi bấm giờ ({Math.max(1, Math.round(totalDuration / 60))} phút)</span>
               </button>
             )}
 

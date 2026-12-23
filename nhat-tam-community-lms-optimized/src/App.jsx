@@ -946,18 +946,23 @@ export default function App() {
       }
     );
 
-    // 3. Đếm số người đang Online bằng Aggregation Query (getCountFromServer = 1 read mỗi 5 phút!)
-    //    Loại bỏ hoàn toàn N^2 fan-out từ onSnapshot danh sách Online cho 300 user đồng thời.
+    // 3. Đếm chính xác số người đang Online thực tế (lọc theo lastSeenAt, tránh đếm phiên "online ảo")
     let onlineCountMounted = true;
     const pollOnlineCount = async () => {
       if (document.visibilityState === 'hidden') return;
       const cnt = await fetchOnlineUsersCountFromFirestore();
       if (onlineCountMounted && typeof cnt === 'number') {
-        setServerOnlineCount(Math.max(1, cnt));
+        setServerOnlineCount(Math.max(0, cnt));
       }
     };
     pollOnlineCount();
-    const onlineCountTimer = setInterval(pollOnlineCount, 5 * 60 * 1000);
+    const onlineCountTimer = setInterval(pollOnlineCount, 2 * 60 * 1000);
+    const handleOnlineCountVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        pollOnlineCount();
+      }
+    };
+    document.addEventListener('visibilitychange', handleOnlineCountVisibility);
 
     // 4. Lắng nghe lời mời kết bạn CỦA RIÊNG USER HIỆN TẠI
     const unsubFriends = subscribeUserFriendRequestsFromFirestore(currentUserId, (cloudFr) => {
@@ -1098,6 +1103,7 @@ export default function App() {
     return () => {
       onlineCountMounted = false;
       clearInterval(onlineCountTimer);
+      document.removeEventListener('visibilitychange', handleOnlineCountVisibility);
       unsubSelf();
       unsubFriends();
       unsubChats();
@@ -1626,12 +1632,12 @@ export default function App() {
 
     markOnline(false);
 
-    // Nhịp tim duy trì trạng thái Online mỗi 4 phút khi tab đang hiển thị (để tránh bị coi là phiên "online ảo")
+    // Nhịp tim duy trì trạng thái Online mỗi 3 phút khi tab đang hiển thị (khớp ngưỡng hết hạn 6 phút)
     const heartbeatTimer = setInterval(() => {
       if (document.visibilityState === 'visible' && navigator.onLine !== false) {
         markOnline(true);
       }
-    }, 10 * 60 * 1000);
+    }, 3 * 60 * 1000);
 
     const handleVisibility = () => {
       if (document.visibilityState === 'hidden') {
@@ -1692,7 +1698,7 @@ export default function App() {
 
   // Tự động dọn các tài khoản bị kẹt Online (đóng máy đột ngột hoặc còn sót khi vào giờ bảo trì) khi Quản trị viên hoạt động
   useEffect(() => {
-    if (!isFirebaseConfigured || !currentUser || !isPrimarySuperAdmin(currentUser)) {
+    if (!isFirebaseConfigured || !currentUser || !isAnyAdminRole(getEffectiveSystemRole(currentUser))) {
       return undefined;
     }
     const runSweep = async (force = false) => {
@@ -1702,20 +1708,33 @@ export default function App() {
         setUsers((prev) =>
           (prev || []).map((u) => (cleanedSet.has(u.id) ? { ...u, isOnline: false } : u))
         );
+        const freshCnt = await fetchOnlineUsersCountFromFirestore();
+        if (typeof freshCnt === 'number') {
+          setServerOnlineCount(Math.max(0, freshCnt));
+        }
       }
     };
     runSweep(true);
-    const sweepTimer = setInterval(() => runSweep(false), 10 * 60 * 1000);
+    const sweepTimer = setInterval(() => runSweep(false), 5 * 60 * 1000);
     return () => clearInterval(sweepTimer);
   }, [currentUser?.id, currentUser?.systemRole]);
 
+  useEffect(() => {
+    if (!currentUserId) {
+      setServerOnlineCount(null);
+    }
+  }, [currentUserId]);
+
   const onlineCount = useMemo(() => {
     const localCnt = users.filter((u) => isUserOnlineNow(u, presenceClockTick)).length;
-    if (typeof serverOnlineCount === 'number' && serverOnlineCount > 0) {
-      return Math.max(serverOnlineCount, localCnt > 0 ? 1 : 0);
+    if (typeof serverOnlineCount === 'number') {
+      if (currentUserId) {
+        return Math.max(serverOnlineCount, localCnt > 0 ? 1 : 0);
+      }
+      return serverOnlineCount;
     }
     return localCnt;
-  }, [users, presenceClockTick, serverOnlineCount]);
+  }, [users, presenceClockTick, serverOnlineCount, currentUserId]);
 
   const unreadByPeer = useMemo(() => {
     if (!currentUser) return {};
