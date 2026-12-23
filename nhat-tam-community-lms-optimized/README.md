@@ -1,9 +1,12 @@
-# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.80`)
+# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.82`)
 
 **Chia sẻ yêu thương - nâng tầm tri thức**
 
-## Thay đổi trong phiên bản `Ver.sw01.80`
-1. **Khử trùng lặp 振り仮名 chặt chẽ theo từng chữ 漢字 trên cùng giao diện (`src/components/RubyText.jsx`):**
-   - Trong cùng 1 màn hình/bài học, nếu một từ hoặc toàn bộ các chữ 漢字 bên trong từ đã hiển thị 振り仮名 ở vị trí trước đó (ví dụ: `介護福祉士` → `介護`, `社会福祉士` → `社会`, `科目別` → `科目別`, `日本語` → `日本`...), các lần lặp lại phía sau sẽ tự động ẩn 振り仮名 (và giữ nguyên quy tắc không bao giờ gắn 送り仮名 lên trên chữ 漢字).
-2. **Đổi mục “Yêu đời” thành “Mệt mỏi” (`😮‍💨`) (`src/lib/moodHealthService.js`, `src/lib/uiTranslator.js`):**
-   - Cập nhật đồng bộ 5 trạng thái tâm trạng trong hộp thoại *“Hôm nay tâm trạng của bạn như thế nào?”* và thống kê *Sức khỏe 💚* trong tab *Quản trị* (giữ tương thích ngược hiển thị các bản ghi cũ trước đó).
+## Các nâng cấp trong phiên bản `Ver.sw01.82`
+1. **Nâng cấp toàn bộ 1.500 câu Luyện đề JLPT (`N5–N1`, 75 bộ đề) sát chuẩn đề thi thật (`src/data/jlptExamBank.js`):**
+   - **問題1 漢字読み:** Thay thế toàn bộ đáp án nhiễu ngẫu nhiên bằng 3 đáp án nhiễu sát ngữ âm (giữ nguyên `送り仮名`, bẫy trường âm – âm ngắn, âm đục – âm bán đục, âm ngắt `っ`/`ん`) và thay các câu mẫu lỗi `例文：...を使う` bằng câu ví dụ tự nhiên.
+   - **問題2 表記:** Đồng bộ `送り仮名` giữa cả 4 đáp án và dùng chữ Hán gần nét / dễ nhầm lẫn thay cho các từ lệch loại từ.
+   - **問題3 文脈規定:** Gỡ sạch phiên âm `（...）` thừa trong đáp án và thay bằng 4 lựa chọn cùng nhóm nghĩa / cùng từ loại để học viên thực sự tư duy theo ngữ cảnh.
+   - Dọn sạch các gợi ý phiên âm lồng trong đề như `気持ち（きもち）` (đã có `<RubyText>`).
+2. **Tắt 振り仮名 trong mục giải thích cho câu hỏi chọn cách đọc Kanji (`src/features/welfare/ExamRunner.jsx`):**
+   - Các câu hỏi `問題1 漢字読み` / chọn cách đọc Kanji tự động không gắn 振り仮名 dư thừa trong khung giải thích.
