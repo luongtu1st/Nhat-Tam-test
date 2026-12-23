@@ -213,7 +213,7 @@ const EXACT_TRANSLATIONS = {
     en: 'Select one of the 3 study and leaderboard folders below to get started.',
     zh: '请选择下方三个学习与竞赛文件夹开始使用。'
   },
-  'Bảng Xếp Hạng Vinh Danh Học Tập Nhất Tâm': {
+  'Bảng xếp hạng Cộng Đồng Nhất Tâm': {
     jp: '一心 学習ランキング＆表彰ボード',
     en: 'Nhat Tam Study Honors Leaderboard',
     zh: '一心学习荣誉排行榜'

@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.80';
+export const APP_VERSION = 'Ver.sw01.82';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,17 +11,17 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Nâng cấp khử trùng lặp ふりがな theo từng chữ 漢字 & đổi mục tâm trạng sang “Mệt mỏi 😮‍💨”!',
+  headline: 'Nâng cấp toàn bộ 1.500 câu Luyện đề JLPT (N5–N1) sát đề thi thật & tắt ふりがな thừa trong giải thích câu đọc Kanji!',
   highlights: [
     {
-      icon: '🔤',
-      title: 'Khử trùng lặp 振り仮名 theo từng chữ 漢字 trên cùng một giao diện',
-      desc: 'Các chữ 漢字 đã hiển thị 振り仮名 ở phía trên (như 介護 trong 介護福祉士, 社会 trong 社会福祉士...) sẽ tự động ẩn 振り仮名 ở các lần lặp lại phía sau trong cùng giao diện.'
+      icon: '🎯',
+      title: 'Nâng cấp đáp án nhiễu chuẩn đề thi thật cho toàn bộ 75 bộ đề JLPT (N5–N1)',
+      desc: 'Thay thế toàn bộ đáp án lệch loại từ / ngẫu nhiên ở 問題1 漢字読み, 問題2 表記 và 問題3 文脈規定 bằng các đáp án nhiễu sát ngữ âm, hình tự và ngữ cảnh thực tế; bỏ các câu mẫu lỗi và gợi ý đọc dư trong đề.'
     },
     {
-      icon: '😮‍💨',
-      title: 'Đổi mục “Yêu đời” thành “Mệt mỏi 😮‍💨” trong Check-in tâm trạng',
-      desc: 'Cập nhật đồng bộ trong hộp thoại “Hôm nay tâm trạng của bạn như thế nào?” và mục Sức khỏe 💚 trong tab Quản trị.'
+      icon: '🔤',
+      title: 'Tắt 振り仮名 trong mục giải thích của câu hỏi chọn cách đọc Kanji',
+      desc: 'Các câu hỏi 問題1 漢字読み hiển thị giải thích gọn gàng, trực diện mà không gắn lặp 振り仮名 lên chữ Kanji đang giải thích.'
     }
   ]
 };
