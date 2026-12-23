@@ -1,22 +1,22 @@
 {
-  "version": "Ver.sw01.78",
-  "releasedAt": "2026-12-23T00:20:00.000Z",
-  "headline": "Khắc phục triệt để lỗi hệ thống Ver.sw01.77 & bắt buộc đăng xuất tất cả tài khoản khi vào giờ bảo trì!",
+  "version": "Ver.sw01.79",
+  "releasedAt": "2026-12-23T00:35:00.000Z",
+  "headline": "Sửa lỗi build Vercel (SyntaxError learnLessonOverridesService.js) & chuẩn hóa import LessonsTab!",
   "highlights": [
     {
-      "icon": "🛠️",
-      "title": "Fix triệt để toàn bộ lỗi màn hình trắng / ReferenceError trong Ver.sw01.77",
-      "desc": "Bổ sung import Trophy và sửa usersRef trong App.jsx, hoàn thiện bộ lọc Lớp học trên Bảng xếp hạng và làm sạch WelfareTab / LessonsTab."
+      "icon": "🔧",
+      "title": "Fix triệt để lỗi deploy Vercel trong Ver.sw01.78",
+      "desc": "Xóa dấu ngoặc đóng dư và biến thừa sharedUnsubFallback trong src/lib/learnLessonOverridesService.js từng gây lỗi cú pháp khi Vite/Rollup đóng gói."
+    },
+    {
+      "icon": "🧹",
+      "title": "Chuẩn hóa thứ tự import & dọn biến thừa",
+      "desc": "Đưa toàn bộ lệnh import trong src/features/LessonsTab.jsx lên đầu tệp, xóa biến fallback thừa trong contentTextOverridesService.js và đồng bộ câu dịch uiTranslator.js."
     },
     {
       "icon": "🔒",
-      "title": "Bắt buộc đăng xuất TẤT CẢ user khi đến giờ bảo trì (00:00 – 03:59:59 JST)",
-      "desc": "Đúng 00:00:00 JST, mọi tài khoản đang đăng nhập (kể cả phiên trước 00:00) đều tự động đăng xuất ngay lập tức; duy nhất ID luongtu1st có thể đăng nhập lại bình thường trong khung giờ bảo trì."
-    },
-    {
-      "icon": "🌐",
-      "title": "Hỗ trợ điều hướng URL trực tiếp đủ 4 ngôn ngữ (VI / JP / EN / ZH)",
-      "desc": "Đồng bộ AppUrlRouterBridge cho cả 4 ngôn ngữ khi tải lại trang ở /luyende, /bang-xep-hang, /lophoc, /tuvung."
+      "title": "Giữ trọn toàn bộ tính năng tối ưu 300 user & bảo trì bắt buộc đăng xuất",
+      "desc": "Kế thừa đầy đủ các nâng cấp của Ver.sw01.78 (bắt buộc đăng xuất tất cả user lúc 00:00 JST, chỉ ID luongtu1st đăng nhập lại trong giờ bảo trì, phân loại Xem kết quả theo Lớp học, tách Tab Luyện đề & Bảng xếp hạng)."
     }
   ]
 }
