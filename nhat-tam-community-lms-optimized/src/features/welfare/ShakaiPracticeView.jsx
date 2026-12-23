@@ -201,7 +201,11 @@ export function ShakaiPracticeView({
 
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
               <p className="font-bold text-slate-900"><RubyText text={pendingStartSet.title} level="N2" enabled={showRuby} /> ({pendingStartSet.questions.length} câu hỏi)</p>
-              <p className="text-xs text-slate-600 mt-1">Dạng câu hỏi theo dữ liệu gốc 第36回・第37回・第38回 (kèm ふりがな N2+).</p>
+              <p className="text-xs text-slate-600 mt-1">
+                {pendingStartSet.id === 'shakai_subj_01'
+                  ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(医学概論 p.1–26), kèm ふりがな N2+.'
+                  : 'Dạng câu hỏi theo dữ liệu gốc 第36回・第37回・第38回 (kèm ふりがな N2+).'}
+              </p>
             </div>
 
             <div className="flex gap-2.5 pt-1">
