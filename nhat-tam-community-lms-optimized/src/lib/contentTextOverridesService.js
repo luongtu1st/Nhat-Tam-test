@@ -15,7 +15,6 @@ const LOCAL_EXAM_OVERRIDES_KEY = 'nt_exam_question_overrides_v1';
 let cachedDokkaiMap = loadLocalState(LOCAL_DOKKAI_OVERRIDES_KEY, {});
 if (!cachedDokkaiMap || typeof cachedDokkaiMap !== 'object') cachedDokkaiMap = {};
 let unsubDokkaiPrimary = null;
-let unsubDokkaiFallback = null;
 const dokkaiListeners = new Set();
 
 function notifyDokkai() {
@@ -71,10 +70,6 @@ export function subscribeDokkaiOverrides(callback) {
   ensureDokkaiSub();
   return () => {
     dokkaiListeners.delete(callback);
-    if (dokkaiListeners.size === 0) {
-      
-      
-    }
   };
 }
 
@@ -152,7 +147,6 @@ export async function resetDokkaiOverride(lessonId, updatedBy = '') {
 let cachedExamMap = loadLocalState(LOCAL_EXAM_OVERRIDES_KEY, {});
 if (!cachedExamMap || typeof cachedExamMap !== 'object') cachedExamMap = {};
 let unsubExamPrimary = null;
-let unsubExamFallback = null;
 const examListeners = new Set();
 
 function notifyExam() {
@@ -208,10 +202,6 @@ export function subscribeExamQuestionOverrides(callback) {
   ensureExamSub();
   return () => {
     examListeners.delete(callback);
-    if (examListeners.size === 0) {
-      
-      
-    }
   };
 }
 
@@ -296,7 +286,6 @@ const LOCAL_KAIWA_OVERRIDES_KEY = 'nt_kaiwa_overrides_v1';
 let cachedKaiwaMap = loadLocalState(LOCAL_KAIWA_OVERRIDES_KEY, {});
 if (!cachedKaiwaMap || typeof cachedKaiwaMap !== 'object') cachedKaiwaMap = {};
 let unsubKaiwaPrimary = null;
-let unsubKaiwaFallback = null;
 const kaiwaListeners = new Set();
 
 function notifyKaiwa() {
@@ -352,10 +341,6 @@ export function subscribeKaiwaOverrides(callback) {
   ensureKaiwaSub();
   return () => {
     kaiwaListeners.delete(callback);
-    if (kaiwaListeners.size === 0) {
-      
-      
-    }
   };
 }
 

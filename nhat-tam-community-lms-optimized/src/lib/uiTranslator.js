@@ -370,9 +370,9 @@ const EXACT_TRANSLATIONS = {
   'Quay lại tất cả thư mục': { jp: 'すべてのフォルダへ戻る', en: 'Back to All Folders', zh: '返回所有文件夹' },
   'Chưa có tài liệu nào trong mục này': { jp: 'このフォルダにはまだ資料がありません', en: 'No documents in this folder yet', zh: '此目录暂无资料' },
   'Xác nhận chia sẻ vào Tài liệu học tập': {
-    jp: '福祉タブへの資料共有の確認',
-    en: 'Confirm Sharing Material to Welfare',
-    zh: '确认将资料分享至福祉专区'
+    jp: '学習資料への共有確認',
+    en: 'Confirm Sharing to Study Materials',
+    zh: '确认将资料分享至学习资料专区'
   },
   'Xác nhận chia sẻ': { jp: '共有を確定する', en: 'Confirm Share', zh: '确认分享' },
   'Xác nhận duyệt quyền truy cập Kho tài liệu': {

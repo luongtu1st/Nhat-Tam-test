@@ -63,12 +63,6 @@ export function subscribeLearnLessonOverrides(callback) {
   ensureSharedSubscription();
   return () => {
     listeners.delete(callback);
-
-      if (sharedUnsubFallback) {
-        sharedUnsubFallback();
-        sharedUnsubFallback = null;
-      }
-    }
   };
 }
 

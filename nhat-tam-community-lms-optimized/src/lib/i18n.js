@@ -1680,7 +1680,7 @@ export const TRANSLATIONS = {
       noUploadPermToast: 'You do not have permission to upload into this folder.',
       needApprovalToOpenToast: 'Please request access approval to open this document.',
       updatedDocToast: '✓ Document updated!',
-      unsharedWelfareToast: '✓ Removed document from Welfare Study Materials.'
+      unsharedWelfareToast: '✓ Removed document from Study Materials.'
     },
     reorder: {
       startBtn: 'Reorder',
