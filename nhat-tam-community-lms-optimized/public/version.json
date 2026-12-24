@@ -1,22 +1,22 @@
 {
-  "version": "Ver.sw01.84",
-  "releasedAt": "2026-12-24T08:00:00.000Z",
-  "headline": "Fix triệt để lỗi “online ảo”, chia tách Chương I–IV cho 科目 01: 医学概論 & chuẩn hóa thời gian thi 一問一答 cho 介護福祉士 / 社会福祉士!",
+  "version": "Ver.sw01.85",
+  "releasedAt": "2026-12-24T09:00:00.000Z",
+  "headline": "Tích hợp trọn bộ 1問1答 cho 科目 02 (心理学) & 科目 03 (社会学), đồng bộ & mở rộng từ điển 振り仮名 toàn hệ thống, và tối ưu chịu tải 300 user đồng thời!",
   "highlights": [
     {
-      "icon": "🟢",
-      "title": "Fix triệt để lỗi không có user vẫn hiện nhiều người trực tuyến (“on: 6”)",
-      "desc": "Đếm số người trực tuyến kết hợp mốc hoạt động lastSeenAt trong 6 phút, đồng bộ nhịp tim 3 phút và tự động dọn các phiên kẹt online."
+      "icon": "🧠",
+      "title": "Thêm trọn bộ 160 câu 1問1答 chia 4 chương cho 科目 02 (心理学) & 科目 03 (社会学)",
+      "desc": "Trích xuất từ 『社会福祉士の合格教科書 2027』(p.28–72): 科目 02 (80 câu, 4 chương) và 科目 03 (80 câu, 4 chương) chuẩn 1問1答."
     },
     {
-      "icon": "📚",
-      "title": "Chia tách thêm 4 bộ đề nhỏ theo Chương I, II, III, IV trong 科目 01: 医学概論",
-      "desc": "Chọn luyện riêng Chương I (20 câu), II (9 câu), III (52 câu), IV (19 câu) hoặc làm tổng hợp 100 câu."
+      "icon": "🔤",
+      "title": "Đồng bộ định dạng & mở rộng từ điển 振り仮名 toàn hệ thống (+480 từ chuyên ngành)",
+      "desc": "Hợp nhất từ điển Ruby cho mọi cấp độ và chuẩn hóa thống nhất kiểu hiển thị <rt> trên toàn ứng dụng."
     },
     {
-      "icon": "⏱️",
-      "title": "Phân bổ lại thời gian thi bấm giờ hợp lý cho 一問一答 (介護福祉士 & 社会福祉士)",
-      "desc": "Quy đổi từ chuẩn 90 giây/câu 5 đáp án sang 20 giây/câu kiến thức 一問一答 và 35 giây/câu tình huống 事例問題."
+      "icon": "⚡",
+      "title": "Tối ưu độ ổn định & chống mất dữ liệu khi 300 user truy cập đồng thời",
+      "desc": "Dùng Firestore Transaction cho Check-in tâm trạng & Test nhanh, tắt bão ghi từ client và thêm jitter cho nhịp tim Online."
     }
   ]
 }
