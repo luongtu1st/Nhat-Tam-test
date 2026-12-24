@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.94';
+export const APP_VERSION = 'Ver.sw01.95';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,17 +11,17 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Cập nhật trọn bộ 42 bài Test nhanh Hán tự N3 (652 câu gốc) chuẩn định dạng Somatome & phân nhóm N3A (Tuần 1–2), N3B (Tuần 3–4), N3C (Tuần 5–6)!',
+  headline: 'Rà soát toàn bộ 143 tệp & khắc phục 6 lỗi vận hành/hiển thị sau đợt nâng cấp Test nhanh Hán tự N3!',
   highlights: [
     {
-      icon: '🈷️',
-      title: 'Trọn bộ 42 bài Test nhanh Hán tự N3 (652 câu gốc)',
-      desc: 'Theo đúng định dạng dữ liệu gốc (a/b/c/d), đã chuẩn hóa lỗi chính tả & ngữ pháp, bỏ dòng giải thích dư thừa và không gắn ふりがな trong mục Hán tự.'
+      icon: '🧮',
+      title: 'Sửa bộ đếm nút Tất cả (N) trên thanh lọc Tuần theo N3A / N3B / N3C',
+      desc: 'Hiển thị chính xác 14 bài tương ứng từng nhóm cấp độ thay vì luôn hiện tổng 42 bài.'
     },
     {
-      icon: '🗂️',
-      title: 'Phân nhóm Hán tự N3 theo N3A (Tuần 1–2), N3B (Tuần 3–4), N3C (Tuần 5–6)',
-      desc: 'Bổ sung thanh lọc N3A / N3B / N3C và nhãn cấp độ ngay trên từng bài học giúp học viên ôn tập đúng lộ trình.'
+      icon: '🛡️',
+      title: 'Bảo vệ đề bài & đáp án Test nhanh Hán tự N3 khỏi bộ dịch DOM tự động',
+      desc: 'Gắn data-no-auto-translate, đồng bộ nhãn N3A/N3B/N3C ở hộp thoại xác nhận, xóa dấu thừa ở 2 câu gốc và bổ sung dịch 4 ngôn ngữ cho thanh lọc N3A–N3C.'
     }
   ]
 };
