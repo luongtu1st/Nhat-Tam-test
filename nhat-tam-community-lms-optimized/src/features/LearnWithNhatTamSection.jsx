@@ -2565,7 +2565,7 @@ export function LearnWithNhatTamSection({
               <Clock className="w-7 h-7" />
             </div>
             <h3 className="font-extrabold text-base sm:text-lg text-slate-900">
-              {lt.comingSoonLabel || 'Đang chờ ra mắt'}
+              {lt.comingSoonLabel || 'Đang cập nhật'}
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
               {lt.comingSoonDesc ||
@@ -2786,7 +2786,7 @@ export function LearnWithNhatTamSection({
                   ) : (
                     <span className="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
                       <Clock className="w-3 h-3" />
-                      <span>{lt.comingSoonLabel || 'Đang chờ ra mắt'}</span>
+                      <span>{lt.comingSoonLabel || 'Đang cập nhật'}</span>
                     </span>
                   )}
                 </div>
@@ -2803,7 +2803,7 @@ export function LearnWithNhatTamSection({
                     )
                   ) : (
                     <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                      {lt.comingSoonLabel || 'Đang chờ ra mắt'}
+                      {lt.comingSoonLabel || 'Đang cập nhật'}
                     </p>
                   )}
                 </div>
@@ -2831,7 +2831,7 @@ export function LearnWithNhatTamSection({
                   ) : (
                     <>
                       <Clock className="w-3.5 h-3.5" />
-                      <span>{lt.comingSoonLabel || 'Đang chờ ra mắt'}</span>
+                      <span>{lt.comingSoonLabel || 'Đang cập nhật'}</span>
                     </>
                   )}
                 </button>

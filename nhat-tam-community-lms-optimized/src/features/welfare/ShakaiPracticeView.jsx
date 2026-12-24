@@ -38,7 +38,8 @@ export function ShakaiPracticeView({
     return false;
   };
 
-  const completedCount = sets.filter(isSubjectCompleted).length;
+  const activeSets = useMemo(() => sets.filter((s) => !s.comingSoon), [sets]);
+  const completedCount = activeSets.filter(isSubjectCompleted).length;
 
   if (activeSet) {
     return (
@@ -129,7 +130,7 @@ export function ShakaiPracticeView({
           <div className="flex flex-wrap items-center gap-2">
             <RubyToggleControl enabled={showRuby} onChange={setShowRuby} />
             <span className="text-xs font-semibold text-slate-500">
-              Hoàn thành: <strong className="text-rose-700">{completedCount}/{sets.length}</strong> bộ đề
+              Hoàn thành: <strong className="text-rose-700">{completedCount}/{activeSets.length}</strong> môn đã mở
             </span>
           </div>
         </div>
@@ -234,10 +235,34 @@ export function ShakaiPracticeView({
       ) : viewMode === 'sets' ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {sets.map((s) => {
-            const hasSubSets = Array.isArray(s.subSets) && s.subSets.length > 0;
-            const record = examScores[s.id];
+            const isUpdating = Boolean(s.comingSoon);
+            const hasSubSets = !isUpdating && Array.isArray(s.subSets) && s.subSets.length > 0;
+            const record = !isUpdating ? examScores[s.id] : null;
             const doneSubCount = hasSubSets ? s.subSets.filter((sub) => examScores[sub.id]).length : 0;
             const mins = Math.max(1, Math.round((s.durationSec || 600) / 60));
+
+            if (isUpdating) {
+              return (
+                <div
+                  key={s.id}
+                  className="bg-slate-50/90 border border-dashed border-slate-300 rounded-2xl p-4 text-left flex flex-col justify-between gap-3 opacity-85"
+                >
+                  <div className="space-y-2">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-amber-100/90 text-amber-900">
+                      ⏳ Đang cập nhật
+                    </span>
+                    <h3 className="font-extrabold text-slate-700 text-sm leading-[1.85]">
+                      <RubyText text={s.title} level="N2" enabled={showRuby} />
+                    </h3>
+                    {s.subtitleVi && <p className="text-[11px] font-medium text-slate-500">{s.subtitleVi}</p>}
+                  </div>
+                  <div className="pt-2 border-t border-slate-200/80 text-[11px] font-semibold text-slate-500">
+                    Đang tổng hợp từ giáo trình gốc
+                  </div>
+                </div>
+              );
+            }
+
             return (
               <button
                 key={s.id}
@@ -267,7 +292,7 @@ export function ShakaiPracticeView({
                       </span>
                     ) : null}
                   </div>
-                  <h3 className="font-extrabold text-slate-900 text-sm group-hover:text-rose-700 transition">
+                  <h3 className="font-extrabold text-slate-900 text-sm group-hover:text-rose-700 transition leading-[1.85]">
                     <RubyText text={s.title} level="N2" enabled={showRuby} />
                   </h3>
                   {s.subtitleVi && <p className="text-[11px] font-medium text-slate-500">{s.subtitleVi}</p>}
@@ -283,6 +308,9 @@ export function ShakaiPracticeView({
         </div>
       ) : (
         <div className="space-y-3">
+          <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 font-semibold">
+            📚 Đã tổng hợp chuẩn xác <strong>科目 01〜05</strong> theo giáo trình 『社会福祉士の合格教科書 2027』. Kiến thức trọng tâm của <strong>科目 06〜20</strong> hiện đang ở trạng thái <strong>Đang cập nhật</strong>.
+          </div>
           {SHAKAI_KNOWLEDGE.map((item) => (
             <article key={item.id} className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
               <div>

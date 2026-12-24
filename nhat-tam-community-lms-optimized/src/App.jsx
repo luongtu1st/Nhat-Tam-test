@@ -1690,12 +1690,17 @@ export default function App() {
 
   const [presenceClockTick, setPresenceClockTick] = useState(() => Date.now());
 
+  const needPresenceClockTick = dockPanel === 'chat' || activeTab === 'admin';
   useEffect(() => {
+    if (!needPresenceClockTick) return undefined;
+    setPresenceClockTick(Date.now());
     const timer = setInterval(() => {
-      setPresenceClockTick(Date.now());
+      if (document.visibilityState === 'visible') {
+        setPresenceClockTick(Date.now());
+      }
     }, 60_000);
     return () => clearInterval(timer);
-  }, []);
+  }, [needPresenceClockTick]);
 
   // Tự động dọn các tài khoản bị kẹt Online (đóng máy đột ngột hoặc còn sót khi vào giờ bảo trì) khi Quản trị viên hoạt động
   useEffect(() => {
@@ -4620,9 +4625,15 @@ export default function App() {
           userName={currentUser.name}
           onSkip={() => setShowMoodCheckin(false)}
           onSubmit={async (moodId, noteText) => {
-            await submitUserMoodCheckin(currentUser, moodId, noteText);
-            setShowMoodCheckin(false);
-            showToast('✓ Cảm ơn bạn đã chia sẻ tâm trạng hôm nay!');
+            try {
+              await submitUserMoodCheckin(currentUser, moodId, noteText);
+              showToast('✓ Cảm ơn bạn đã chia sẻ tâm trạng hôm nay!');
+            } catch (err) {
+              console.warn('[MoodCheckin] submit error:', err);
+              showToast('✓ Đã lưu tâm trạng cục bộ.');
+            } finally {
+              setShowMoodCheckin(false);
+            }
           }}
         />
       )}
