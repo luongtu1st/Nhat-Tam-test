@@ -1303,7 +1303,7 @@ export function DocumentVaultSection({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[90] bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[90] bg-slate-900/65  flex items-center justify-center p-4"
         >
           <div className="bg-white rounded-2xl max-w-lg w-full max-h-[85dvh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
             <div className="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -1516,7 +1516,7 @@ export function DocumentVaultSection({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[105] bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[105] bg-slate-950/65  flex items-center justify-center p-4"
         >
           <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-amber-200 space-y-4">
             <div className="flex items-start justify-between gap-2">
@@ -1569,7 +1569,7 @@ export function DocumentVaultSection({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[105] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[105] bg-slate-950/80 flex items-center justify-center p-4"
         >
           <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-rose-200 space-y-4">
             <div className="flex items-start justify-between gap-2">
@@ -1661,7 +1661,7 @@ export function DocumentVaultSection({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[110] bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[110] bg-slate-950/75  flex items-center justify-center p-4"
         >
           <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-rose-300 space-y-4">
             <div className="flex items-start justify-between gap-2">
@@ -1722,7 +1722,7 @@ export function DocumentVaultSection({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[95] bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[95] bg-slate-900/65  flex items-center justify-center p-4"
         >
           <form
             onSubmit={handleSubmitEditDocForm}
@@ -1823,7 +1823,7 @@ export function DocumentVaultSection({
       )}
 
       {pendingConfirmShareLink && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[105] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[105] bg-slate-950/80 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-indigo-200 space-y-4">
             <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
               {vt.confirmSaveShareDocTitle || 'Xác nhận lưu tài liệu chia sẻ'}
@@ -1845,7 +1845,7 @@ export function DocumentVaultSection({
       )}
 
       {pendingConfirmEditDoc && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[105] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[105] bg-slate-950/80 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-indigo-200 space-y-4">
             <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
               {vt.confirmEditDocTitle || 'Xác nhận chỉnh sửa tài liệu'}
@@ -1867,7 +1867,7 @@ export function DocumentVaultSection({
       )}
 
       {pendingShareDoc && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[105] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[105] bg-slate-950/80 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-rose-200 space-y-4">
             <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
               {vt.confirmShareWelfareTitle || 'Xác nhận chia sẻ vào Tài liệu học tập'}
@@ -1896,7 +1896,7 @@ export function DocumentVaultSection({
       )}
 
       {pendingUnshareDoc && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[105] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[105] bg-slate-950/80 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-amber-200 space-y-4">
             <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
               {vt.confirmUnshareWelfareTitle || 'Xác nhận huỷ chia sẻ tài liệu'}
@@ -1918,7 +1918,7 @@ export function DocumentVaultSection({
       )}
 
       {pendingVaultPermConfirm && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[105] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[105] bg-slate-950/80 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
             <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
               {pendingVaultPermConfirm.action === 'revoke'
@@ -1955,7 +1955,7 @@ export function DocumentVaultSection({
       )}
 
       {pendingSubfolderAdminConfirm && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[105] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[105] bg-slate-950/80 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
             <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
               {pendingSubfolderAdminConfirm.action === 'approve'

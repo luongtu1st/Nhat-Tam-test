@@ -952,7 +952,7 @@ export function FloatingActionDock({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[98] bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[98] bg-slate-950/65  flex items-center justify-center p-4"
         >
           <div className="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-rose-200 space-y-4">
             <div className="flex items-start justify-between gap-2">

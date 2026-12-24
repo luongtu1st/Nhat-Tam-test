@@ -396,7 +396,7 @@ export function WelfareTab({
         id: 'shakai_fukushishi',
         title: t.welfare.shakaiTitle,
         badge: '20 Lĩnh vực (科目別 1〜20)',
-        desc: '20 lĩnh vực 社会 (đã mở chuẩn 科目 01〜08・12・13 • 科目 09〜11・14〜20 đang cập nhật)',
+        desc: '20 lĩnh vực 社会 (đã mở 科目 01〜15 • 科目 16〜20 đang cập nhật)',
         progress: `${shakaiDone}/20 lĩnh vực đã làm`,
         icon: GraduationCap,
         gradient: 'from-rose-600 to-red-700',

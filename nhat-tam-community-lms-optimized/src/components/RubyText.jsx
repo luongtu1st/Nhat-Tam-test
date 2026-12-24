@@ -630,7 +630,7 @@ export function RubyGlobalDeduplicator() {
           rafId = null;
           runGlobalRubyDedupe();
         });
-      }, 20);
+      }, 160);
     };
 
     runGlobalRubyDedupe();
@@ -640,9 +640,7 @@ export function RubyGlobalDeduplicator() {
     });
     observer.observe(document.body, {
       childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ['data-ruby-key', 'data-ruby-kanji']
+      subtree: true
     });
     window.addEventListener(RUBY_SYNC_EVENT, scheduleDebounced);
 

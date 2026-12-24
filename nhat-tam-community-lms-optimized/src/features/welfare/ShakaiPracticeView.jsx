@@ -23,6 +23,7 @@ export function ShakaiPracticeView({
   const [activeSet, setActiveSet] = useState(null);
   const [expandedParentSetId, setExpandedParentSetId] = useState(null);
   const [pendingStartSet, setPendingStartSet] = useState(null);
+  const [subjectFilter, setSubjectFilter] = useState('all');
 
   const sets = useMemo(() => getShakaiExamSets(), []);
   const expandedParentSet = useMemo(
@@ -156,7 +157,7 @@ export function ShakaiPracticeView({
                   key={sub.id}
                   type="button"
                   onClick={() => setPendingStartSet(sub)}
-                  className="bg-white hover:border-rose-400 hover:shadow-md border border-slate-200 rounded-2xl p-4 text-left transition flex flex-col justify-between gap-3 group"
+                  className="min-h-[172px] bg-white hover:border-rose-400 hover:shadow-md border border-slate-200 rounded-2xl p-4 text-left transition flex flex-col gap-3 group"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -182,7 +183,7 @@ export function ShakaiPracticeView({
                     {sub.subtitleVi && <p className="text-xs font-medium text-slate-500">{sub.subtitleVi}</p>}
                   </div>
 
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-rose-700">
+                  <div className="mt-auto pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-rose-700">
                     <span>{rec ? 'Luyện lại chương này' : 'Bắt đầu chương này'}</span>
                     <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                   </div>
@@ -233,8 +234,35 @@ export function ShakaiPracticeView({
           })()}
         </div>
       ) : viewMode === 'sets' ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {sets.map((s) => {
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              { id: 'all', label: `Tất cả (${sets.length})` },
+              { id: 'open', label: `Đã mở (${activeSets.length})` },
+              { id: 'updating', label: `Đang cập nhật (${sets.length - activeSets.length})` }
+            ].map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setSubjectFilter(f.id)}
+                className={`px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+                  subjectFilter === f.id
+                    ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
+                    : 'bg-white text-slate-600 border-slate-200 hover:border-rose-300'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {sets
+            .filter((s) => {
+              if (subjectFilter === 'open') return !s.comingSoon;
+              if (subjectFilter === 'updating') return Boolean(s.comingSoon);
+              return true;
+            })
+            .map((s) => {
             const isUpdating = Boolean(s.comingSoon);
             const hasSubSets = !isUpdating && Array.isArray(s.subSets) && s.subSets.length > 0;
             const record = !isUpdating ? examScores[s.id] : null;
@@ -245,7 +273,7 @@ export function ShakaiPracticeView({
               return (
                 <div
                   key={s.id}
-                  className="bg-slate-50/90 border border-dashed border-slate-300 rounded-2xl p-4 text-left flex flex-col justify-between gap-3 opacity-85"
+                  className="min-h-[172px] bg-slate-50/90 border border-dashed border-slate-300 rounded-2xl p-4 text-left flex flex-col gap-3 opacity-85"
                 >
                   <div className="space-y-2">
                     <span className="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-amber-100/90 text-amber-900">
@@ -256,7 +284,7 @@ export function ShakaiPracticeView({
                     </h3>
                     {s.subtitleVi && <p className="text-[11px] font-medium text-slate-500">{s.subtitleVi}</p>}
                   </div>
-                  <div className="pt-2 border-t border-slate-200/80 text-[11px] font-semibold text-slate-500">
+                  <div className="mt-auto pt-2 border-t border-slate-200/80 text-[11px] font-semibold text-slate-500">
                     Đang tổng hợp từ giáo trình gốc
                   </div>
                 </div>
@@ -305,11 +333,12 @@ export function ShakaiPracticeView({
               </button>
             );
           })}
+          </div>
         </div>
       ) : (
         <div className="space-y-3">
           <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 font-semibold">
-            📚 Đã tổng hợp chuẩn xác <strong>科目 01〜08・12・13</strong> (10 môn • 802 câu 1問1答) theo giáo trình 『社会福祉士の合格教科書 2027』. Kiến thức trọng tâm của <strong>科目 09〜11・14〜20</strong> hiện đang ở trạng thái <strong>Đang cập nhật</strong>.
+            📚 Đã tổng hợp chuẩn xác <strong>科目 01〜15</strong> (15 môn • 1.038 câu 1問1答) theo giáo trình 『社会福祉士の合格教科書 2027』. Kiến thức trọng tâm của <strong>科目 16〜20</strong> hiện đang ở trạng thái <strong>Đang cập nhật</strong>.
           </div>
           {SHAKAI_KNOWLEDGE.map((item) => {
             const jaLines = String(item.summaryJa || '').split('\n').map((l) => l.trim()).filter(Boolean);

@@ -962,7 +962,7 @@ export default function App() {
       }
     };
     pollOnlineCount();
-    const onlineCountIntervalMs = (2.5 * 60 * 1000) + Math.floor(Math.random() * 45_000);
+    const onlineCountIntervalMs = (10 * 60 * 1000) + Math.floor(Math.random() * 60_000);
     const onlineCountTimer = setInterval(pollOnlineCount, onlineCountIntervalMs);
     const handleOnlineCountVisibility = () => {
       if (document.visibilityState === 'visible') {
@@ -1297,7 +1297,7 @@ export default function App() {
     }
     if (activeTab === 'leaderboard' || activeTab === 'admin') {
       const nowMs = Date.now();
-      if (activeTab === 'leaderboard' && quizBoardFetchedAtRef.current > 0 && nowMs - quizBoardFetchedAtRef.current < 3 * 60 * 1000) {
+      if (activeTab === 'leaderboard' && quizBoardFetchedAtRef.current > 0 && nowMs - quizBoardFetchedAtRef.current < 10 * 60 * 1000) {
         return;
       }
       quizBoardFetchedAtRef.current = nowMs;
@@ -1730,7 +1730,7 @@ export default function App() {
       if (document.visibilityState === 'visible' && navigator.onLine !== false) {
         markOnline(true);
       }
-    }, (3 * 60 * 1000) + Math.floor(Math.random() * 30_000));
+    }, (10 * 60 * 1000) + Math.floor(Math.random() * 60_000));
 
     const handleVisibility = () => {
       if (document.visibilityState === 'hidden') {
@@ -1796,7 +1796,7 @@ export default function App() {
 
   // Tự động dọn các tài khoản bị kẹt Online (đóng máy đột ngột hoặc còn sót khi vào giờ bảo trì) khi Quản trị viên hoạt động
   useEffect(() => {
-    if (!isFirebaseConfigured || !currentUser || !isAnyAdminRole(getEffectiveSystemRole(currentUser))) {
+    if (!isFirebaseConfigured || !currentUser || !isPrimarySuperAdmin(currentUser)) {
       return undefined;
     }
     const runSweep = async (force = false) => {
@@ -1813,7 +1813,7 @@ export default function App() {
       }
     };
     runSweep(true);
-    const sweepTimer = setInterval(() => runSweep(false), 5 * 60 * 1000);
+    const sweepTimer = setInterval(() => runSweep(false), 15 * 60 * 1000);
     return () => clearInterval(sweepTimer);
   }, [currentUser?.id, currentUser?.systemRole]);
 
@@ -4945,7 +4945,7 @@ export default function App() {
       />
 
       {!isAppInstalled && showInstallModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 pb-8 sm:p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/60  flex items-center justify-center p-4 pb-8 sm:p-4">
           <div className="bg-white rounded-3xl max-w-md w-full p-5 pb-8 sm:pb-7 space-y-4 shadow-2xl border border-slate-200">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
@@ -4990,7 +4990,7 @@ export default function App() {
       )}
 
       {teamsModalClass && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/60  flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">
