@@ -321,7 +321,8 @@ export async function updateUserInFirestore(userId, patch, fullUserSnapshot = nu
           username: fullUserSnapshot.username,
           ...(fullUserSnapshot.username ? { usernameLower: String(fullUserSnapshot.username).trim().toLowerCase() } : {}),
           name: fullUserSnapshot.name,
-          systemRole: fullUserSnapshot.systemRole
+          systemRole: fullUserSnapshot.systemRole,
+          ...(fullUserSnapshot.memberType ? { memberType: fullUserSnapshot.memberType } : {})
         }
       : {};
     await setDoc(
@@ -493,6 +494,91 @@ export async function deleteUserFromFirestore(userId) {
 
 // Lắng nghe thời gian thực DUY NHẤT 1 tài liệu của chính user đang đăng nhập (chỉ 1 lượt đọc)
 // Nếu tài khoản bị xóa khỏi Firestore -> gọi onMissingCallback để tự động đăng xuất ngay lập tức
+
+// Lắng nghe thời gian thực các Giáo viên đang gửi yêu cầu "Xin cấp quyền vào phòng học" (CHỈ chạy cho Phó Super Admin & Super Admin)
+export function subscribePendingClassroomRequestsFromFirestore(callback) {
+  if (!isFirebaseConfigured || !db) return () => {};
+  const q = query(
+    collection(db, getEnvCollection('users')),
+    where('classroomAccessRequest.status', '==', 'pending'),
+    limit(50)
+  );
+  return onSnapshot(
+    q,
+    (snap) => {
+      const list = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .filter((u) => u.accessStatus !== 'deleted' && u.deleted !== true);
+      callback(list);
+    },
+    (err) => console.warn('[Sync] subscribePendingClassroomRequests:', err?.code || err?.message)
+  );
+}
+
+// Lắng nghe thời gian thực các yêu cầu "Quyền truy cập đầy đủ Kho tài liệu" (CHỈ chạy cho Admin+)
+export function subscribePendingVaultRequestsFromFirestore(callback) {
+  if (!isFirebaseConfigured || !db) return () => {};
+  const q = query(
+    collection(db, getEnvCollection('users')),
+    where('vaultAccessRequest.status', '==', 'pending'),
+    limit(50)
+  );
+  return onSnapshot(
+    q,
+    (snap) => {
+      const list = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .filter((u) => u.accessStatus !== 'deleted' && u.deleted !== true);
+      callback(list);
+    },
+    (err) => console.warn('[Sync] subscribePendingVaultRequests:', err?.code || err?.message)
+  );
+}
+
+// Tải danh sách tài khoản Quản trị trực tiếp từ Firestore khi gửi thông báo xin duyệt quyền (chống sót thông báo khi danh bạ local chưa tải đủ)
+export async function fetchAdminUsersFromFirestore({ includeRegularAdmin = false } = {}) {
+  if (!isFirebaseConfigured || !db) return [];
+  const roles = includeRegularAdmin
+    ? ['super_admin', 'deputy_super_admin', 'admin']
+    : ['super_admin', 'deputy_super_admin'];
+  try {
+    const snaps = await Promise.all(
+      roles.map((r) =>
+        getDocs(query(collection(db, getEnvCollection('users')), where('systemRole', '==', r), limit(30))).catch(() => null)
+      )
+    );
+    const byId = new Map();
+    snaps.forEach((snap) => {
+      if (!snap || snap.empty) return;
+      snap.docs.forEach((d) => {
+        const u = { id: d.id, ...d.data() };
+        if (u.accessStatus !== 'deleted' && u.accessStatus !== 'revoked' && u.deleted !== true) {
+          byId.set(u.id, u);
+        }
+      });
+    });
+    return Array.from(byId.values());
+  } catch (err) {
+    console.warn('[Sync] fetchAdminUsersFromFirestore:', err?.code || err?.message);
+    return [];
+  }
+}
+
+// Tải đúng 1 hồ sơ user từ Firestore (dùng để đồng bộ tức thì khi một yêu cầu chờ duyệt vừa được Admin khác xử lý)
+export async function fetchSingleUserFromFirestore(userId) {
+  if (!isFirebaseConfigured || !db || !userId) return null;
+  try {
+    const snap = await getDoc(doc(db, getEnvCollection('users'), userId));
+    if (!snap.exists()) return null;
+    const data = { id: snap.id, ...snap.data() };
+    if (data.accessStatus === 'deleted' || data.deleted === true) return null;
+    return data;
+  } catch (err) {
+    console.warn('[Sync] fetchSingleUserFromFirestore:', err?.code || err?.message);
+    return null;
+  }
+}
+
 export function subscribeSingleUserFromFirestore(userId, callback, onMissingCallback = null) {
   if (!isFirebaseConfigured || !db || !userId) return () => {};
   return onSnapshot(

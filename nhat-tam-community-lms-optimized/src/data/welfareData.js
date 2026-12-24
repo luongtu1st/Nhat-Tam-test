@@ -148,6 +148,42 @@ export const SHAKAI_KNOWLEDGE = [
     "summaryJa": "• 障害児支援（児童福祉法）：通所支援（児童発達支援・放課後等デイサービス等）＝市町村／入所支援＝都道府県・指定都市。\n• 障害者虐待防止法：主体は「養護者・施設従事者等・使用者」の3種類（すべて通報義務）。\n• 障害者雇用促進法：法定雇用率は民間2.5%（2024年4月）→2.7%（2026年7月）。精神障害者も雇用義務対象。\n• 就労支援機関：なかぽつ（就業＋生活一体支援）／地域障害者職業センター（ジョブコーチ・評価）／ハローワーク（紹介）。\n• 精神科入院形態：措置入院（自傷他害・知事権限・指定医2人以上）vs 医療保護入院（指定医1人＋家族等同意・2024年より期間上限6か月）。",
     "summaryVi": "• Trẻ khuyết tật (Luật Phúc lợi Trẻ em): ngoại trú do xã/TP quản lý; nội trú do tỉnh/TP chỉ định quản lý.\n• Luật Chống ngược đãi người khuyết tật: 3 chủ thể (người chăm sóc, nhân viên cơ sở, người sử dụng lao động) — đều bắt buộc tố giác.\n• Tuyển dụng người khuyết tật: tỷ lệ bắt buộc doanh nghiệp 2,5% (4/2024) → 2,7% (7/2026), tính cả người khuyết tật tâm thần.\n• Cơ quan hỗ trợ việc làm: Nakapotsu (việc làm + đời sống), Trung tâm Nghề nghiệp (Job Coach), Hello Work (giới thiệu việc).\n• Nhập viện tâm thần: 措置入院 (nguy cơ tự hại/hại người, Thống đốc ra lệnh, ≥2 bác sĩ) vs 医療保護入院 (1 bác sĩ + gia đình đồng ý, giới hạn 6 tháng/lần).",
     "examTip": "So sánh nhanh: 療育手帳 không do luật quốc gia thống nhất mà theo thông tri địa phương; 精神障害者保健福祉手帳 có hạn 2 năm."
+  },
+  {
+    "id": "sw_k12_1",
+    "subject": "科目 12: 社会福祉調査の基礎",
+    "titleJa": "統計法・倫理と個人情報保護・量的調査（抽出法と尺度）",
+    "titleVi": "Luật Thống kê, bảo mật thông tin cá nhân & điều tra định lượng (mẫu, thang đo)",
+    "summaryJa": "• 統計法：基幹統計調査（国勢調査・国民生活基礎統計等）と一般統計調査（福祉行政報告例・社会福祉施設等調査等）に大別。\n• 個人情報保護法：2015年改正で5,000人要件撤廃／2023年改正で官民一元化（個人情報保護委員会所管）。対象は生存する個人のみ。\n• 抽出法：確率抽出（単純無作為・系統・層化・二段）は代表性が高い／非確率抽出（機縁・スノーボール・割当）。\n• 4尺度（情報量順）：名義（最頻値のみ）＜順序（中央値まで）＜間隔（平均可・絶対0なし）＜比例（絶対0あり：身長・体重・収入）。\n• 信頼性＝何度測っても同じ結果（クロンバックα≧0.80）／妥当性＝調査意図をどれだけ反映しているか。",
+    "summaryVi": "• Luật Thống kê: phân thành Thống kê cơ bản (Điều tra dân số 5 năm/lần, Đời sống nhân dân...) và Thống kê phổ thông (Báo cáo hành chính phúc lợi, Điều tra cơ sở phúc lợi...).\n• Bảo vệ thông tin cá nhân: bỏ ngưỡng 5.000 người (2015), hợp nhất công–tư dưới Ủy ban Bảo vệ TT cá nhân (2023); chỉ bảo vệ người đang sống.\n• Chọn mẫu: Xác suất (ngẫu nhiên đơn, hệ thống, phân tầng, 2 giai đoạn) đại diện cao hơn Phi xác suất (hữu ý, quả cầu tuyết, phân bổ).\n• 4 thang đo: Định danh < Thứ bậc < Khoảng (nhiệt độ, giờ) < Tỷ lệ (có điểm 0 tuyệt đối: chiều cao, cân nặng, thu nhập).\n• Độ tin cậy = tính ổn định lặp lại (Cronbach α ≥ 0,80); Độ giá trị = mức độ đo đúng mục tiêu.",
+    "examTip": "Hay bẫy: 福祉行政報告例 là 一般統計調査; 身長・体重 là 比例尺度 (không phải 間隔尺度); hệ số tương quan gần −1 là tương quan nghịch mạnh (gần 0 mới là không tương quan)."
+  },
+  {
+    "id": "sw_k12_2",
+    "subject": "科目 12: 社会福祉調査の基礎",
+    "titleJa": "代表値・質問紙・質的調査（観察・面接・KJ法・GT法）と効果測定",
+    "titleVi": "Giá trị đại diện, bảng hỏi, điều tra định tính (KJ, GT) & đo lường hiệu quả",
+    "summaryJa": "• 代表値とグラフ：算術平均は外れ値の影響あり（中央値・最頻値はなし）。2変数の関係は散布図、ばらつきは箱ひげ図、クロス集計は相対度数（％）。\n• 質問紙作成：ダブルバーレル質問・キャリーオーバー効果・あいまい表現を避け、フェイスシート（属性）は最後に配置。\n• 観察法・面接法：参与観察はオーバーラポールに注意。構造化面接はライフストーリーに不向き。フォーカスグループは多様な意見収集が目的。\n• 質的分析：KJ法（川喜田二郎）＝仮説構築／GT法（グレーザー＆ストラウス）＝オープン→軸足→選択的コーディング→理論的飽和／ソシオグラム＝集団関係図。\n• 効果測定：単一事例A-Bデザイン（A＝基礎線・B＝インターベンション期）／集団比較（実験群 vs 統制群）／メタ・アナリシス＝複数研究統合。",
+    "summaryVi": "• Đại diện & biểu đồ: Trung bình chịu ảnh hưởng ngoại lai (Trung vị & Yếu vị không bị); 2 biến dùng Biểu đồ phân tán (散布図); bảng chéo đọc theo % (相対度数).\n• Bảng hỏi: tránh câu hỏi gộp 2 ý (Double-barreled) và hiệu ứng dây chuyền (Carry-over); mục thông tin cá nhân đặt cuối cùng.\n• Quan sát & Phỏng vấn: Quan sát tham dự tránh Over-rapport; Phỏng vấn có cấu trúc không hợp Life story; Focus Group thu thập ý kiến đa chiều.\n• Phân tích định tính: KJ để xây dựng giả thuyết; GT mã hóa Mở → Trục → Chọn lọc đến Bão hòa lý thuyết; Sociogram vẽ quan hệ nhóm.\n• Đo hiệu quả: A-B design (A = nền trước can thiệp, B = sau can thiệp); Nhóm thực nghiệm vs Đối chứng; Meta-analysis tổng hợp nhiều nghiên cứu.",
+    "examTip": "Phân biệt nhanh: ソシオグラム (quan hệ nhóm/tổ chức) khác ジェノグラム (gia phả nhiều thế hệ); 半構造化面接 không phải là “nửa thời gian”."
+  },
+  {
+    "id": "sw_k13_1",
+    "subject": "科目 13: 高齢者福祉",
+    "titleJa": "高齢者統計・介護保険制度（保険者・財源・要介護認定・サービス）",
+    "titleVi": "Thống kê người cao tuổi & Bảo hiểm Chăm sóc (Nguồn vốn, thẩm định, dịch vụ)",
+    "summaryJa": "• 最新統計：高齢化率29.3%（3,624万人、75歳以上が多数）。要介護認定は第1号の19.4%。介護原因1位は要介護＝認知症／要支援＝関節疾患。\n• 保険者・被保険者：保険者は市町村。第1号（65歳〜、年額18万円以上は特別徴収・標準13段階）／第2号（40〜64歳医療保険加入、16特定疾病）。\n• 財源（令和6〜8年度）：公費50%（居宅は国25%・県12.5%・市12.5%／施設は国20%・県17.5%・市12.5%）＋保険料50%（1号23%・2号27%）。\n• 要介護認定：一次（コンピュータ）→二次（介護認定審査会）→市町村が30日以内通知。更新は原則12か月（同区分なら最大48か月）。\n• 施設・給付：介護保険3施設＝特養（原則要介護3〜）・老健・介護医療院。補足給付＝食費・居住費軽減。ケアプラン作成費は自己負担0割。",
+    "summaryVi": "• Thống kê mới: Tỷ lệ già hóa 29,3% (nhóm ≥75 tuổi đông hơn 65–74); tỷ lệ nhận chứng nhận Kaigo là 19,4% nhóm 1; nguyên nhân số 1 của 要介護 là Sa sút trí tuệ, 要支援 là Bệnh khớp.\n• Cơ quan & đối tượng: Xã/phường là 保険者; Nhóm 1 (≥65t, lương hưu ≥18 vạn yên khấu trừ tự động, 13 bậc chuẩn); Nhóm 2 (40–64t có BHYT, 16 bệnh đặc định).\n• Nguồn vốn: 50% ngân sách (tại nhà: QG 25%/Tỉnh 12,5%/Xã 12,5%; cơ sở: QG 20%/Tỉnh 17,5%) + 50% phí bảo hiểm (Nhóm 1: 23%, Nhóm 2: 27%).\n• Thẩm định: Vòng 1 máy tính → Vòng 2 Hội đồng thẩm định → Xã/phường thông báo trong 30 ngày; gia hạn chuẩn 12 tháng (tối đa 48 tháng nếu giữ nguyên mức).\n• Dịch vụ & trợ cấp: 3 cơ sở bảo hiểm Kaigo (特養 từ 要介護3+, 老健, 介護医療院); 補足給付 giảm tiền ăn/ở; lập Care Plan miễn phí tự trả (0%).",
+    "examTip": "Hay bẫy: Group Home KHÔNG thuộc 住所地特例; phí bảo hiểm Kaigo của người hưởng bảo hộ sinh hoạt trả từ 生活扶助 (không phải 介護扶助); 介護報酬 có hệ số khu vực, không đồng nhất 10 yên."
+  },
+  {
+    "id": "sw_k13_2",
+    "subject": "科目 13: 高齢者福祉",
+    "titleJa": "地域支援事業・関連法（老人福祉法・虐待・サ高住）と関係機関の役割",
+    "titleVi": "Sự nghiệp hỗ trợ địa phương, các luật liên quan & vai trò cơ quan chuyên môn",
+    "summaryJa": "• 総合事業・地域包括支援センター：総合事業のみ利用は基本チェックリストで可（要支援認定不要）。地域包括支援センターは市町村設置（包括的支援事業は一括委託）。\n• 老人福祉法・認知症基本法：老健・有料老人ホームは老人福祉施設ではない。認知症基本法（2024年施行）は都道府県・市町村の計画策定を努力義務化。\n• 高齢者虐待防止法：対象65歳〜、養護者・施設従事者の2類型（使用者は対象外）。施設は常に通報義務、家庭は重大危険時が通報義務。\n• 住まい・雇用：サ高住は原則25㎡以上・安否確認と生活相談が義務（介護提供義務なし）。高年齢者雇用安定法＝定年60歳以上、65歳雇用義務、70歳就業努力義務。\n• 機関分担：国保連＝介護報酬の審査・支払、苦情処理、施設運営可（立入検査・指定取消は不可）／介護保険審査会＝都道府県設置（3か月以内に審査請求）。",
+    "summaryVi": "• Chương trình tổng hợp & Trung tâm hỗ trợ toàn diện: Dùng 総合事業 chỉ cần 基本チェックリスト; Trung tâm hỗ trợ toàn diện do Xã/phường lập (ủy thác trọn gói).\n• Luật Phúc lợi người cao tuổi & Sa sút trí tuệ: 老健 và 有料老人ホーム không phải cơ sở phúc lợi người cao tuổi; Luật Cơ bản sa sút trí tuệ (2024) đặt nghĩa vụ nỗ lực lập kế hoạch cho Tỉnh/Xã.\n• Phòng chống ngược đãi người cao tuổi (≥65t): 2 nhóm (người chăm sóc gia đình & nhân viên cơ sở; không có người sử dụng lao động). Cơ sở báo cáo bắt buộc mọi trường hợp.\n• Nhà ở & Việc làm: サ高住 ≥25m², bắt buộc xác nhận an toàn & tư vấn đời sống; Luật Việc làm người cao tuổi: nghỉ hưu ≥60t, bắt buộc đến 65t, nỗ lực đến 70t.\n• Phân công cơ quan: Quốc bảo liên thẩm định & thanh toán thù lao, xử lý khiếu nại dịch vụ; Hội đồng thẩm định bảo hiểm Kaigo (Tỉnh) giải quyết khiếu nại quyết định hành chính trong 3 tháng.",
+    "examTip": "Hay bẫy: 介護報酬 do 国保連 thẩm định (không phải 支払基金); 介護サービス相談員 không cần bằng cấp hay kinh nghiệm thực tế; 配食サービス thuộc その他の生活支援サービス."
   }
 ];
 

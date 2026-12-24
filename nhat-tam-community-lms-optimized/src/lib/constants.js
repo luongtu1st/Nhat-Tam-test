@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.88';
+export const APP_VERSION = 'Ver.sw01.90';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,22 +11,22 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Tích hợp trọn bộ 240 câu 1問1答 cho 科目 06・07・08, trình bày lại Kiến thức trọng tâm dạng gạch đầu dòng dễ học & xử lý triệt để lặp 振り仮名 theo đúng thứ tự trước-sau!',
+  headline: 'Rà soát & khắc phục 7 lỗi vận hành trên toàn hệ thống (đồng bộ điểm Luyện đề đa thiết bị, hết lặp thông báo OS & đồng bộ duyệt quyền đa Admin)!',
   highlights: [
     {
-      icon: '⚖️',
-      title: 'Mở trọn bộ 科目 06 (権利擁護), 科目 07 (地域福祉) & 科目 08 (障害者福祉) — 240 câu 1問1答',
-      desc: 'Chia theo từng chương riêng lẻ (科目 06: 6 chương, 科目 07: 5 chương, 科目 08: 5 chương) kèm tổng hợp toàn môn; nâng tổng số câu chuẩn giáo trình 2027 lên 670 câu (科目 01〜08).'
+      icon: '🔄',
+      title: 'Đồng bộ điểm Luyện đề đa thiết bị & sửa bộ đếm tiến độ 社会福祉士 / 介護福祉士',
+      desc: 'Tự động hợp nhất điểm Luyện đề từ Firestore khi đổi thiết bị và tính chính xác số lĩnh vực đã hoàn thành (không đếm nhầm số chương thành số lĩnh vực).'
     },
     {
-      icon: '📋',
-      title: 'Sắp xếp lại toàn bộ mục “Kiến thức trọng tâm” dạng gạch đầu dòng rõ ràng',
-      desc: 'Cập nhật 16 thẻ trọng tâm 社会福祉士 (科目 01〜08) và 5 thẻ 介護福祉士 tách dòng gọn gàng theo từng ý chính, không còn gom thành 1 đoạn văn dài khó nhìn.'
+      icon: '🔔',
+      title: 'Hết lặp đôi thông báo màn hình khóa & tôn trọng cài đặt Tắt thông báo',
+      desc: 'Gỡ bỏ luồng đẩy thông báo OS trùng lặp trong FloatingActionDock để người dùng không bị báo 2 lần hoặc báo khi đã tắt âm.'
     },
     {
-      icon: '🔤',
-      title: 'Khử triệt để lặp 振り仮名 theo đúng thứ tự trên-dưới toàn giao diện',
-      desc: 'Tự động tách các từ ghép dài (như 社会保障給付費 → 社会保障 + 給付費) và gắn Ruby cho tiêu đề bài thi trước để chữ 漢字 đã xuất hiện phía trước tuyệt đối không lặp 振り仮名 lần 2 ở phía sau.'
+      icon: '🛡️',
+      title: 'Đồng bộ tức thì yêu cầu phòng học & Kho tài liệu giữa nhiều Admin',
+      desc: 'Tự động làm mới trạng thái khi Admin khác duyệt yêu cầu, lưu thông tin người xin duyệt thư mục con chống sót yêu cầu và hỗ trợ lọc bản ghi tâm trạng cũ trong tab Sức khỏe.'
     }
   ]
 };
