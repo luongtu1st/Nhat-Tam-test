@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.87';
+export const APP_VERSION = 'Ver.sw01.88';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,22 +11,22 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Tối ưu chống đơ/giật lag (tăng tốc Ruby 50–100×), fix lỗi không gửi được tâm trạng, đồng bộ 振り仮名 chuẩn xác & chuẩn hóa Kiến thức trọng tâm + trạng thái “Đang cập nhật”!',
+  headline: 'Tích hợp trọn bộ 240 câu 1問1答 cho 科目 06・07・08, trình bày lại Kiến thức trọng tâm dạng gạch đầu dòng dễ học & xử lý triệt để lặp 振り仮名 theo đúng thứ tự trước-sau!',
   highlights: [
     {
-      icon: '⚡',
-      title: 'Fix triệt để các nguyên nhân gây đơ & giật lag trên toàn hệ thống',
-      desc: 'Thay thế RegExp 4.300 nhánh trong RubyText bằng chỉ mục tiền tố O(1) kết hợp React.memo & useSyncExternalStore; tắt re-render toàn App mỗi 60 giây khi không mở Chat/Quản trị; tối ưu UiDomTranslator bằng rAF batching và bỏ qua thẻ <ruby>/<rt>.'
+      icon: '⚖️',
+      title: 'Mở trọn bộ 科目 06 (権利擁護), 科目 07 (地域福祉) & 科目 08 (障害者福祉) — 240 câu 1問1答',
+      desc: 'Chia theo từng chương riêng lẻ (科目 06: 6 chương, 科目 07: 5 chương, 科目 08: 5 chương) kèm tổng hợp toàn môn; nâng tổng số câu chuẩn giáo trình 2027 lên 670 câu (科目 01〜08).'
     },
     {
-      icon: '💖',
-      title: 'Fix lỗi không thể nhấn “Gửi tâm trạng” & đồng bộ chính xác 振り仮名',
-      desc: 'Sửa lỗi biến định danh trong moodHealthService.js khiến nút Gửi tâm trạng bị treo; sửa RubyGlobalDeduplicator tự đồng bộ khi React tái sử dụng thẻ <ruby> giữa các câu hỏi và bổ sung thêm các cụm 漢字 còn thiếu.'
+      icon: '📋',
+      title: 'Sắp xếp lại toàn bộ mục “Kiến thức trọng tâm” dạng gạch đầu dòng rõ ràng',
+      desc: 'Cập nhật 16 thẻ trọng tâm 社会福祉士 (科目 01〜08) và 5 thẻ 介護福祉士 tách dòng gọn gàng theo từng ý chính, không còn gom thành 1 đoạn văn dài khó nhìn.'
     },
     {
-      icon: '📚',
-      title: 'Chuẩn hóa Kiến thức trọng tâm theo giáo trình gốc 2027 & gắn nhãn “Đang cập nhật”',
-      desc: 'Cập nhật 10 thẻ Kiến thức trọng tâm 社会福祉士 (科目 01〜05) chuẩn theo 『社会福祉士の合格教科書 2027』; chuyển 科目 06〜20 và các mục chưa có nguồn gốc sang trạng thái “Đang cập nhật”.'
+      icon: '🔤',
+      title: 'Khử triệt để lặp 振り仮名 theo đúng thứ tự trên-dưới toàn giao diện',
+      desc: 'Tự động tách các từ ghép dài (như 社会保障給付費 → 社会保障 + 給付費) và gắn Ruby cho tiêu đề bài thi trước để chữ 漢字 đã xuất hiện phía trước tuyệt đối không lặp 振り仮名 lần 2 ở phía sau.'
     }
   ]
 };

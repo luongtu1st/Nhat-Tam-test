@@ -309,27 +309,42 @@ export function ShakaiPracticeView({
       ) : (
         <div className="space-y-3">
           <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 font-semibold">
-            📚 Đã tổng hợp chuẩn xác <strong>科目 01〜05</strong> theo giáo trình 『社会福祉士の合格教科書 2027』. Kiến thức trọng tâm của <strong>科目 06〜20</strong> hiện đang ở trạng thái <strong>Đang cập nhật</strong>.
+            📚 Đã tổng hợp chuẩn xác <strong>科目 01〜08</strong> theo giáo trình 『社会福祉士の合格教科書 2027』. Kiến thức trọng tâm của <strong>科目 09〜20</strong> hiện đang ở trạng thái <strong>Đang cập nhật</strong>.
           </div>
-          {SHAKAI_KNOWLEDGE.map((item) => (
-            <article key={item.id} className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
-              <div>
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700">
-                  {item.subject}
-                </span>
-                <h3 className="font-bold text-slate-900 text-base mt-1.5 leading-[1.9]"><RubyText text={item.titleJa} level="N2" enabled={showRuby} /></h3>
-                <p className="text-xs font-semibold text-rose-700">{item.titleVi}</p>
-              </div>
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <p className="text-sm text-slate-800 whitespace-pre-line leading-[2.1]"><RubyText text={item.summaryJa} level="N2" enabled={showRuby} /></p>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-700"><strong>Tóm tắt:</strong> {item.summaryVi}</p>
-              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
-                <Award className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                <span><strong>Điểm hay bẫy:</strong> {item.examTip}</span>
-              </div>
-            </article>
-          ))}
+          {SHAKAI_KNOWLEDGE.map((item) => {
+            const jaLines = String(item.summaryJa || '').split('\n').map((l) => l.trim()).filter(Boolean);
+            const viLines = String(item.summaryVi || '').split('\n').map((l) => l.trim()).filter(Boolean);
+            return (
+              <article key={item.id} className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3.5">
+                <div>
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700">
+                    <RubyText text={item.subject} level="N2" enabled={showRuby} />
+                  </span>
+                  <h3 className="font-bold text-slate-900 text-base mt-1.5 leading-[1.9]">
+                    <RubyText text={item.titleJa} level="N2" enabled={showRuby} />
+                  </h3>
+                  <p className="text-xs font-semibold text-rose-700">{item.titleVi}</p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                  {jaLines.map((line, idx) => (
+                    <p key={idx} className="text-sm text-slate-800 leading-[2.15] pl-1">
+                      <RubyText text={line} level="N2" enabled={showRuby} />
+                    </p>
+                  ))}
+                </div>
+                <div className="space-y-1.5 text-xs sm:text-sm text-slate-700 bg-rose-50/40 border border-rose-100 rounded-xl p-3.5">
+                  <p className="font-extrabold text-rose-800 text-xs uppercase tracking-wide">Tóm tắt trọng tâm</p>
+                  {viLines.map((line, idx) => (
+                    <p key={idx} className="leading-relaxed">{line}</p>
+                  ))}
+                </div>
+                <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
+                  <Award className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <span><strong>Điểm hay bẫy:</strong> {item.examTip}</span>
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
 
@@ -379,7 +394,13 @@ export function ShakaiPracticeView({
                         ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(社会福祉の原理と政策 p.74–98), 20 giây/câu.'
                         : pendingStartSet.id === 'shakai_subj_05' || pendingStartSet.parentId === 'shakai_subj_05'
                           ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(社会保障 p.99–130), 20 giây/câu.'
-                          : 'Dạng 1問1答 theo dữ liệu gốc 第36回・第37回・第38回 (20 giây/câu kiến thức, 35 giây/câu tình huống).'}
+                          : pendingStartSet.id === 'shakai_subj_06' || pendingStartSet.parentId === 'shakai_subj_06'
+                            ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(権利擁護を支える法制度 p.131–160), 20 giây/câu.'
+                            : pendingStartSet.id === 'shakai_subj_07' || pendingStartSet.parentId === 'shakai_subj_07'
+                              ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(地域福祉と包括的支援体制 p.161–196), 20 giây/câu.'
+                              : pendingStartSet.id === 'shakai_subj_08' || pendingStartSet.parentId === 'shakai_subj_08'
+                                ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(障害者福祉 p.197–232), 20 giây/câu.'
+                                : 'Dạng 1問1答 theo dữ liệu gốc 第36回・第37回・第38回 (20 giây/câu kiến thức, 35 giây/câu tình huống).'}
               </p>
             </div>
 

@@ -1,22 +1,22 @@
 {
-  "version": "Ver.sw01.87",
-  "releasedAt": "2026-12-24T11:05:00.000Z",
-  "headline": "Tối ưu chống đơ/giật lag (tăng tốc Ruby 50–100×), fix lỗi không gửi được tâm trạng, đồng bộ 振り仮名 chuẩn xác & chuẩn hóa Kiến thức trọng tâm + trạng thái “Đang cập nhật”!",
+  "version": "Ver.sw01.88",
+  "releasedAt": "2026-12-24T14:55:00.000Z",
+  "headline": "Tích hợp trọn bộ 240 câu 1問1答 cho 科目 06・07・08, trình bày lại Kiến thức trọng tâm dạng gạch đầu dòng dễ học & xử lý triệt để lặp 振り仮名 theo đúng thứ tự trước-sau!",
   "highlights": [
     {
-      "icon": "⚡",
-      "title": "Fix triệt để các nguyên nhân gây đơ & giật lag trên toàn hệ thống",
-      "desc": "Thay RegExp 4.300 nhánh bằng chỉ mục tiền tố O(1), React.memo + useSyncExternalStore, tắt re-render App 60 giây và gom lô UiDomTranslator bằng rAF."
+      "icon": "⚖️",
+      "title": "Mở trọn bộ 科目 06 (権利擁護), 科目 07 (地域福祉) & 科目 08 (障害者福祉) — 240 câu 1問1答",
+      "desc": "Chia chương chi tiết kèm tổng hợp toàn môn; nâng tổng số câu chuẩn 2027 lên 670 câu (科目 01〜08)."
     },
     {
-      "icon": "💖",
-      "title": "Fix lỗi không thể nhấn “Gửi tâm trạng” & đồng bộ chính xác 振り仮名",
-      "desc": "Sửa lỗi MOOD_LOGS_DOC_ID trong moodHealthService.js, sửa đồng bộ data-ruby-dup khi đổi câu hỏi và bổ sung 漢字 còn thiếu."
+      "icon": "📋",
+      "title": "Sắp xếp lại toàn bộ mục “Kiến thức trọng tâm” dạng gạch đầu dòng rõ ràng",
+      "desc": "16 thẻ 社会福祉士 (科目 01〜08) và 5 thẻ 介護福祉士 trình bày tách dòng gọn gàng, dễ ôn tập."
     },
     {
-      "icon": "📚",
-      "title": "Chuẩn hóa Kiến thức trọng tâm theo giáo trình gốc 2027 & gắn nhãn “Đang cập nhật”",
-      "desc": "Tổng hợp 10 thẻ Kiến thức trọng tâm 社会福祉士 (科目 01〜05) chuẩn sách 2027; đánh dấu “Đang cập nhật” cho 科目 06〜20 và các mục chưa có nguồn gốc."
+      "icon": "🔤",
+      "title": "Khử triệt để lặp 振り仮名 theo đúng thứ tự trên-dưới toàn giao diện",
+      "desc": "Tách từ ghép dài dư thừa để chữ 漢字 đã có 振り仮名 phía trước tuyệt đối không lặp lại ở phía sau."
     }
   ]
 }
