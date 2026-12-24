@@ -6,49 +6,94 @@
 
 export const SHAKAI_KNOWLEDGE = [
   {
-    id: 'sw_k1',
-    subject: 'ソーシャルワークの基盤と専門職',
-    titleJa: 'バイスティック（Biestek）の7原則',
-    titleVi: '7 nguyên tắc quan hệ hỗ trợ của Biestek',
-    summaryJa: '援助関係を形成する基本原則：①個別化 ②意図的な感情表出 ③統制された情緒的関与 ④受容 ⑤非審判的態度 ⑥クライエントの自己決定 ⑦秘密保持。',
-    summaryVi: '7 nguyên tắc nền tảng: (1) Cá biệt hóa, (2) Biểu đạt cảm xúc có chủ đích, (3) Tham gia cảm xúc có kiểm soát, (4) Chấp nhận vô điều kiện, (5) Thái độ không phán xét, (6) Quyền tự quyết của thân chủ, (7) Bảo mật thông tin.',
-    examTip: 'Đề thi hay bẫy giữa "受容 (chấp nhận cảm xúc/con người)" và "同意 (đồng tình với hành vi sai)". Chấp nhận không có nghĩa là đồng ý với hành vi gây hại.'
+    "id": "sw_k01_1",
+    "subject": "科目 01: 医学概論",
+    "titleJa": "心身の成長・老化とICF・予防の3段階",
+    "titleVi": "Phát triển, lão hóa, mô hình ICF & 3 cấp độ dự phòng (Giáo trình 2027)",
+    "summaryJa": "スキャモンの発育曲線は神経型が出生直後に急発育、リンパ型が10〜12歳で20歳時の2倍。高齢者は収縮期血圧・脈圧・残気量が上昇し、肺活量・一秒率・流動性知能・深いノンレム睡眠は低下する。ICF（2001年WHO採択）は「活動（個人的行為）」と「参加（社会との接点）」を区別し、予防は一次（生活習慣改善・予防接種）・二次（健診・早期発見）・三次（リハビリテーション）の3段階。",
+    "summaryVi": "Đường cong Scammon: nhóm Thần kinh tăng mạnh ngay sau sinh, Bạch huyết đạt gấp đôi mức 20 tuổi lúc 10–12 tuổi. Người cao tuổi tăng huyết áp tâm thu, hiệu áp và thể tích cặn; giảm dung tích sống, trí tuệ linh hoạt và ngủ sâu NREM. ICF (WHO 2001) phân biệt Hoạt động (cá nhân) và Tham gia (xã hội). 3 cấp dự phòng: Cấp 1 (tiêm chủng/lối sống), Cấp 2 (khám sàng lọc/điều trị sớm), Cấp 3 (phục hồi chức năng).",
+    "examTip": "Hay bẫy: 残気量 và 脈圧 là các chỉ số TĂNG theo tuổi (không giảm); ICF áp dụng cho TẤT CẢ mọi người (không chỉ người khuyết tật)."
   },
   {
-    id: 'sw_k2',
-    subject: '権利擁護を支える法制度',
-    titleJa: '成年後見制度と日常生活自立支援事業の違い',
-    titleVi: 'Phân biệt Chế độ Giám hộ người trưởng thành & Hỗ trợ tự lập sinh hoạt hàng ngày',
-    summaryJa: '成年後見制度は家庭裁判所が関与し、法定後見（後見・保佐・補助）と任意後見がある。一方、日常生活自立支援事業は都道府県・指定都市社会福祉協議会が実施主体であり、利用者と契約を結ぶため最低限の契約能力が必要。',
-    summaryVi: '成年後見制度 do Tòa án Gia đình thụ lý (gồm Giám hộ pháp định 3 mức 後見・保佐・補助 và Giám hộ tự nguyện). 日常生活自立支援事業 do Hội đồng Phúc lợi Xã hội tỉnh/thành phố thực hiện, đòi hỏi người sử dụng vẫn còn năng lực hiểu nội dung hợp đồng ở mức tối thiểu.',
-    examTip: 'Cần nhớ: 日常生活自立支援事業 KHÔNG bao gồm việc đại diện ký kết bán bất động sản hay làm thủ tục thừa kế (đó là việc của 成年後見人).'
+    "id": "sw_k01_2",
+    "subject": "科目 01: 医学概論",
+    "titleJa": "循環器・脳血管・認知症・指定難病の要点",
+    "titleVi": "Tuần hoàn, mạch máu não, sa sút trí tuệ & bệnh nan y chỉ định",
+    "summaryJa": "高血圧基準は140/90mmHg以上。肺動脈には静脈血、肺静脈には動脈血が流れる。AEDが有効な不整脈は心室細動。脳塞栓は活動時に急激発症、くも膜下出血は脳動脈瘤破裂が原因。2024年死因1位は悪性新生物（男性1位：肺、女性1位：大腸）。指定難病は患者数人口0.1%程度（2026年4月時点348疾病）。アルツハイマー型は女性に多く病識なし、脳血管性は男性に多くまだら認知症・感情失禁・病識あり。",
+    "summaryVi": "Tăng huyết áp ≥140/90 mmHg; động mạch phổi chứa máu tĩnh mạch, tĩnh mạch phổi chứa máu động mạch; AED hiệu quả với rung thất. Tử vong ung thư 2024: nam số 1 là phổi, nữ số 1 là đại tràng. Bệnh nan y chỉ định: ~0,1% dân số (348 bệnh, 4/2026). Alzheimer hay gặp ở nữ và không có ý thức bệnh; mạch máu hay gặp ở nam, sa sút từng mảng và mất kiểm soát cảm xúc.",
+    "examTip": "Phân biệt kỹ: エリスロポエチン (tăng hồng cầu), インスリン (GIẢM đường huyết), ウェルニッケ中枢 (mất ngôn ngữ cảm giác) vs ブローカ中枢 (mất ngôn ngữ vận động)."
   },
   {
-    id: 'sw_k3',
-    subject: '刑事司法と福祉',
-    titleJa: '地域生活定着支援センターの役割',
-    titleVi: 'Vai trò của Trung tâm Hỗ trợ Ổn định Đời sống Cộng đồng',
-    summaryJa: '高齢または障害を有し、矯正施設（刑務所・少年院等）から退所後に福祉的支援が必要な人に対し、保護観察所と協働して退所前から地域生活への移行・定着（特別調整など）を支援する機関。都道府県ごとに設置。',
-    summaryVi: 'Được thiết lập tại từng tỉnh/thành phố, phối hợp cùng Cơ quan Quản chế (保護観察所) hỗ trợ người cao tuổi hoặc người khuyết tật chuẩn bị mãn hạn từ trại giam/trường giáo dưỡng kết nối phúc lợi (特別調整) để tái hòa nhập, giảm tái phạm.',
-    examTip: 'Mục tiêu cốt lõi của 特別調整 là chuẩn bị chỗ ở, sổ khuyết tật (療育手帳), sinh hoạt bảo hộ ngay từ TRƯỚC khi ra trại.'
+    "id": "sw_k02_1",
+    "subject": "科目 02: 心理学と心理的支援",
+    "titleJa": "神経系・欲求階層・学習・記憶・防衛機制",
+    "titleVi": "Hệ thần kinh, tháp nhu cầu Maslow, học tập, trí nhớ & cơ chế phòng vệ",
+    "summaryJa": "脳幹は中脳・橋・延髄。マズローの欲求は下位（生理→安全→社会→承認＝欠乏欲求）が充足すると上位（自己実現＝成長欲求）が生じる。パブロフはレスポンデント条件づけ、スキナーはオペラント条件づけ。長期記憶のうち自転車など「手続き記憶」は加齢の影響を受けにくい。防衛機制は合理化・退行・抑圧・投影・置き換え・昇華・反動形成などを区別する。",
+    "summaryVi": "Thân não gồm não giữa, cầu não, hành não. Tháp Maslow đi từ dưới lên (4 tầng thiếu hụt → Tự hiện thực hóa). Pavlov (điều kiện hóa cổ điển) vs Skinner (điều kiện hóa thao tác). Trí nhớ thủ tục (đạp xe) ít chịu ảnh hưởng bởi lão hóa. Phân biệt rõ các cơ chế phòng vệ: hợp lý hóa, thoái lui, dồn nén, phóng chiếu, chuyển di, thăng hoa, phản ứng ngược.",
+    "examTip": "Hay bẫy: ワーキングメモリー (trí nhớ làm việc) bị ảnh hưởng rõ bởi lão hóa; 結晶性知能 (kết tinh) được duy trì còn 流動性知能 (linh hoạt) giảm theo tuổi."
   },
   {
-    id: 'sw_k4',
-    subject: '児童・家庭福祉 / SSW',
-    titleJa: 'スクールソーシャルワーカー（SSW）と要保護児童対策地域協議会',
-    titleVi: 'School Social Worker (SSW) & Hội đồng Địa phương Bảo vệ Trẻ em',
-    summaryJa: 'SSWは児童生徒を取り巻く環境（家庭・学校・地域）に働きかけ、関係機関とのネットワークを活用して支援する。要保護児童対策地域協議会（要対協）は児童福祉法に基づき市町村が設置努力義務を持ち、守秘義務のもとで情報共有を行う。',
-    summaryVi: 'Khác với School Counselor (tâm lý cá nhân), SSW tiếp cận theo góc độ hệ sinh thái (gia đình - nhà trường - cộng đồng) và kết nối nguồn lực xã hội. Hội đồng bảo vệ trẻ em (要対協) có nghĩa vụ bảo mật pháp định để các cơ quan chia sẻ thông tin ca bạo hành/bỏ bê.',
-    examTip: 'Chú ý phân biệt: 児童相談所 (tỉnh/thành phố chỉ định quản lý, có quyền 一時保護) vs 市区町村 (tuyến đầu tư vấn gia đình gần dân nhất).'
+    "id": "sw_k02_2",
+    "subject": "科目 02: 心理学と心理的支援",
+    "titleJa": "発達段階・心理検査・主要心理療法",
+    "titleVi": "Các giai đoạn phát triển, trắc nghiệm tâm lý & liệu pháp tâm lý chính",
+    "summaryJa": "ピアジェは感覚運動期→前操作期→具体的操作期→形式的操作期。エリクソンは青年期「同一性 対 同一性混乱」、成年中期「生殖性 対 停滞」。人格検査の投影法はロールシャッハ・バウム・TAT・P-Fスタディ、質問紙法はYG・MMPI・CMI・東大式エゴグラム、作業検査法は内田クレペリン。ロジャーズの3態度は自己一致・共感的理解・無条件の肯定的関心、森田療法は「あるがまま」、ブリーフセラピーは現在・未来志向。",
+    "summaryVi": "Piaget: Cảm giác-vận động → Tiền thao tác → Thao tác cụ thể → Thao tác hình thức. Erikson: Thanh niên (Bản sắc vs Nhầm lẫn), Trung niên (Tạo sinh vs Trì trệ). Trắc nghiệm phóng chiếu (Rorschach, Baum, TAT, P-F) vs bảng câu hỏi (YG, MMPI, CMI, TEG) vs bài tập (Uchida-Kraepelin). Rogers gồm 3 thái độ cốt lõi; Morita chấp nhận 'như vốn có'; Brief Therapy hướng hiện tại/tương lai.",
+    "examTip": "Phân biệt: 自由連想法 thuộc 精神分析療法 (Freud), không phải 認知行動療法; 自律訓練法 (Schultz) khác 臨床動作法."
   },
   {
-    id: 'sw_k5',
-    subject: '社会保障・高齢者福祉',
-    titleJa: '介護保険制度の保険者と被保険者',
-    titleVi: 'Chủ thể bảo hiểm và Đối tượng tham gia Bảo hiểm Điều dưỡng',
-    summaryJa: '保険者は市町村および特別区。第1号被保険者は65歳以上（原因を問わず要介護・要支援認定で給付）、第2号被保険者は40〜64歳の医療保険加入者（16の特定疾病が原因の場合のみ給付）。',
-    summaryVi: 'Cơ quan bảo hiểm là chính quyền Thành phố/Quận/Thị trấn (市町村). Nhóm 1 (từ 65 tuổi): được hưởng bất kể nguyên nhân bệnh. Nhóm 2 (40–64 tuổi có BHYT): chỉ được hưởng nếu nguyên nhân thuộc 16 bệnh đặc định (như ung thư giai đoạn cuối, viêm khớp dạng thấp, sa sút trí tuệ khởi phát sớm...).',
-    examTip: 'Tỷ lệ tài chính chuẩn: 50% từ phí bảo hiểm + 50% từ ngân sách công (公費).'
+    "id": "sw_k03_1",
+    "subject": "科目 03: 社会学と社会システム",
+    "titleJa": "社会学の主要理論家と日本の人口統計（2024–2026）",
+    "titleVi": "Các nhà xã hội học kinh điển & thống kê dân số Nhật Bản mới nhất",
+    "summaryJa": "パーソンズはAGIL図式（経済・政治・法律・文化）とダブル・コンティンジェンシー。デュルケームは機械的連帯→有機的連帯・社会実在論・自殺論4類型。ヴェーバーは社会名目論・理解社会学・支配の3類型・官僚制。日本の高齢化率は29.3%（過去最高）、合計特殊出生率は1.15（2024年、15〜49歳女性対象）、当初所得ジニ係数0.5855→再分配後0.3825、全世帯平均所得536万円（国民生活基礎調査）。",
+    "summaryVi": "Parsons (AGIL, tính phụ thuộc kép), Durkheim (đoàn kết cơ học → hữu cơ, thuyết hiện thực xã hội, 4 loại tự sát), Weber (duy danh, xã hội học thấu hiểu, 3 loại thống trị, bộ máy quan liêu). Nhật Bản: tỷ lệ già hóa 29,3% (kỷ lục), tổng tỷ suất sinh 1,15 (2024, nữ 15–49 tuổi), Gini 0,5855 → 0,3825 sau tái phân phối, thu nhập bình quân hộ 5,36 triệu yên.",
+    "examTip": "Chú ý công thức: 老年人口指数 và 従属人口指数 đều chia cho 生産年齢人口 (15–64 tuổi), KHÔNG chia cho tổng dân số."
+  },
+  {
+    "id": "sw_k03_2",
+    "subject": "科目 03: 社会学と社会システム",
+    "titleJa": "社会集団・役割概念・社会的ジレンマ・逸脱理論",
+    "titleVi": "Nhóm xã hội, vai trò xã hội, nghịch lý xã hội & lý thuyết lệch chuẩn",
+    "summaryJa": "テンニース（ゲマインシャフト→ゲゼルシャフト）、マッキーヴァー（家族はアソシエーション）、クーリー（一次・二次集団）、サムナー（内集団・外集団）。ゴッフマンは役割距離、パットナムはソーシャルキャピタル（信頼・互酬性・水平関係）。オルソンはフリーライダー・選択的誘因、ハーディンは共有地の悲劇。サザーランドは分化的接触理論、ベッカーはラベリング論、ハーシは社会的絆理論（愛着・投資・巻き込み・信念）。",
+    "summaryVi": "Tönnies (Gemeinschaft → Gesellschaft), MacIver (gia đình là Association), Cooley (nhóm sơ cấp/thứ cấp), Sumner (nhóm trong/ngoài). Goffman (khoảng cách vai trò), Putnam (vốn xã hội). Olson (Free Rider, khích lệ chọn lọc), Hardin (Bi kịch tài sản chung). Sutherland (tiếp xúc phân hóa), Becker (gán nhãn), Hirschi (4 sợi dây liên kết xã hội).",
+    "examTip": "Hay bẫy: ソーシャルキャピタル là mạng lưới lòng tin cộng đồng (KHÔNG phải hạ tầng đường sá 社会資本); SDGs đo nghèo cực đoan bằng 国際貧困線 (2,15 USD/ngày)."
+  },
+  {
+    "id": "sw_k04_1",
+    "subject": "科目 04: 社会福祉の原理と政策",
+    "titleJa": "社会福祉法の歩み・福祉レジーム・ニード分類",
+    "titleVi": "Luật Phúc lợi xã hội, mô hình nhà nước phúc lợi & phân loại nhu cầu",
+    "summaryJa": "1950年勧告が社会保障の4部門を定義。2000年社会福祉法改正で措置から契約へ転換し、2020年改正で市町村の「重層的支援体制整備事業」が創設された。エスピン＝アンデルセンは自由主義・保守主義・社会民主主義の3レジーム、ティトマスは残余的・産業的業績達成・制度的再分配の3モデルを分類。ブラッドショーのニード4分類は規範的・感得・表明・比較。三浦文夫は貨幣的ニードと非貨幣的ニードに区分。",
+    "summaryVi": "Khuyến nghị 1950 định nghĩa 4 trụ cột an sinh; sửa đổi Luật Phúc lợi XH năm 2000 chuyển từ chỉ định (措置) sang hợp đồng (契約), năm 2020 lập Sự nghiệp hỗ trợ đa tầng (重層的支援体制整備事業). Esping-Andersen (3 mô hình), Titmuss (3 mô hình), Bradshaw (4 loại nhu cầu: chuẩn mực, tự cảm nhận, bày tỏ, so sánh), Miura Fumio (nhu cầu tiền tệ vs phi tiền tệ).",
+    "examTip": "Hay bẫy: 普遍主義 không kiểm tra tài sản, ít kỳ thị (スティグマ); 選別主義 kiểm tra tài sản (ミーンズテスト) và dễ gây kỳ thị."
+  },
+  {
+    "id": "sw_k04_2",
+    "subject": "科目 04: 社会福祉の原理と政策",
+    "titleJa": "福祉供給（準市場・NPM）・地域包括ケア・就労政策",
+    "titleVi": "Cung ứng phúc lợi (bán thị trường, NPM), chăm sóc cộng đồng & chính sách việc làm",
+    "summaryJa": "ウルフェンデンは福祉多元主義、ルグランは営利事業者も参入する準市場（介護保険等）を提唱。割当（ラショニング）は市場を通さない資源配分。地域包括ケアシステムは住まい・医療・介護・予防・生活支援を日常生活圏域（おおむね30分以内）で一体提供し、高齢者だけでなく障害者や子どもも対象。関連用語：ワークフェア（就労義務と給付）、ベーシックインカム（無条件・個人単位の現金支給）、アクティベーション。",
+    "summaryVi": "Wolfenden (đa nguyên phúc lợi), Le Grand (bán thị trường cho phép cả doanh nghiệp tham gia như Bảo hiểm điều dưỡng). Phân bổ định mức (Rationing) không đi qua thị trường. Hệ thống chăm sóc cộng đồng toàn diện tích hợp nhà ở-y tế-điều dưỡng-phòng ngừa-hỗ trợ sinh hoạt trong phạm vi ~30 phút, hướng tới cả người cao tuổi, khuyết tật và trẻ em.",
+    "examTip": "Trong 4 hình thức hỗ trợ (自助・互助・共助・公助), các chế độ bảo hiểm xã hội (y tế, điều dưỡng) thuộc 共助, KHÔNG phải 公助."
+  },
+  {
+    "id": "sw_k05_1",
+    "subject": "科目 05: 社会保障",
+    "titleJa": "社会保障給付費（135.5兆円）と公的年金制度（2026年最新）",
+    "titleVi": "Chi trả an sinh xã hội & Hệ thống Lương hưu công lập (cập nhật 2026)",
+    "summaryJa": "2023年度社会保障給付費は135.5兆円（部門別1位：年金41.6%→医療33.6%→福祉その他24.7%）。国民負担率は45.7%（2026年度見通し）。公的年金は賦課方式の2階建て：第1号（20〜60歳未満、定額17,920円/月）、第2号（厚生年金18.3%労使折半）、第3号（被扶養配偶者）。老齢基礎年金の受給資格期間は10年以上、国庫負担1/2、繰上げ60歳〜・繰下げ〜75歳。2026年4月より離婚時年金分割の請求期限が2年から5年へ延長。",
+    "summaryVi": "Chi trả an sinh 2023: 135,5 nghìn tỷ yên (Lương hưu 41,6% > Y tế 33,6% > Phúc lợi khác 24,7%). Tỷ lệ gánh nặng quốc dân 45,7% (dự kiến 2026). Lương hưu công 2 tầng vận hành theo phân bổ (賦課方式): Loại 1 đóng 17.920 yên/tháng, Loại 2 đóng 18,3% chia đôi chủ-thợ, thời gian đủ điều kiện 10 năm, ngân sách gánh 1/2. Từ 4/2026, hạn yêu cầu chia lương hưu khi ly hôn tăng lên 5 năm.",
+    "examTip": "Phân biệt: 障害基礎年金 chỉ có bậc 1–2; bậc 3 và 障害手当金 chỉ có ở 障害厚生年金. 遺族基礎年金 yêu cầu phải có con (từ 2014 mở cho cả hộ đơn thân cha)."
+  },
+  {
+    "id": "sw_k05_2",
+    "subject": "科目 05: 社会保障",
+    "titleJa": "労働保険（労災・雇用）・児童手当改正・諸外国比較",
+    "titleVi": "Bảo hiểm lao động, sửa đổi Trợ cấp trẻ em & so sánh quốc tế",
+    "summaryJa": "労災保険は全額事業主負担・労働基準監督署が窓口・自己負担なし（パート・昼間学生・外国人も適用）。雇用保険は週20時間以上・31日以上見込み（昼間学生は原則除外）・ハローワークが窓口・年齢上限なし。介護休業給付は通算93日（最大3回、67%）。2024年10月改正後の児童手当は高校修了まで延長・所得制限撤廃・第3子以降月3万円。諸外国：イギリスNHS（税・原則無料）、スウェーデン（コミューン福祉・レギオン医療）、ドイツ（5種の社会保険）、アメリカ（メディケア高齢者・メディケイド低所得者）。",
+    "summaryVi": "Bảo hiểm Tai nạn lao động: chủ đóng 100%, miễn phí khám chữa, áp dụng cả sinh viên làm thêm/người nước ngoài (cơ quan: Thanh tra lao động). Bảo hiểm Thất nghiệp: ≥20h/tuần, không giới hạn tuổi trên, trừ sinh viên chính quy (cơ quan: Hello Work). Trợ cấp trẻ em từ 10/2024 mở tới hết THPT, bỏ giới hạn thu nhập, con thứ 3 nhận 30.000 yên/tháng.",
+    "examTip": "Hay bẫy: 昼間学生 được hưởng 労災保険 nhưng KHÔNG thuộc 雇用保険; 育児休業給付金 tối đa đến 2 tuổi (không phải 3 tuổi)."
   }
 ];
 
@@ -147,49 +192,49 @@ export const SHAKAI_QUESTIONS = [
 
 export const KAIGO_KNOWLEDGE = [
   {
-    id: 'kg_k1',
-    subject: '生活支援技術',
-    titleJa: '脱健着患（だっけんちゃっかん）と移乗の基本',
-    titleVi: 'Nguyên tắc cởi bên lành - mặc bên liệt & Hỗ trợ di chuyển',
-    summaryJa: '片麻痺のある利用者の更衣介護は「脱ぐときは健側から、着るときは患側から（脱健着患）」。移乗時は利用者の健側に車いすを斜め20〜30度に配置し、介護職は患側を支えて安全を確保する。',
-    summaryVi: 'Khi thay đồ cho người liệt nửa người: Cởi tay/chân bên LÀNH trước, mặc tay/chân bên LIỆT trước (脱健着患). Khi chuyển sang xe lăn: đặt xe lăn nghiêng 20–30 độ về phía bên LÀNH để người bệnh dùng bên lành làm trụ, nhân viên đỡ phía bên LIỆT.',
-    reviewCheck: 'Nhớ mẹo: Khi đi cầu thang, "Lên lành - Xuống liệt" (上りは健側から、下りは患側から).'
+    "id": "kg_k1",
+    "subject": "生活支援技術",
+    "titleJa": "脱健着患と移乗の基本",
+    "titleVi": "Nguyên tắc cởi bên lành - mặc bên liệt & Hỗ trợ di chuyển",
+    "summaryJa": "片麻痺のある利用者の更衣介護は「脱ぐときは健側から、着るときは患側から（脱健着患）」。移乗時は利用者の健側に車いすを斜め20〜30度に配置し、介護職は患側を支えて安全を確保する。",
+    "summaryVi": "Khi thay đồ cho người liệt nửa người: Cởi tay/chân bên LÀNH trước, mặc tay/chân bên LIỆT trước. Khi chuyển sang xe lăn: đặt xe lăn nghiêng 20–30 độ về phía bên LÀNH để người bệnh làm trụ, nhân viên đỡ phía bên LIỆT.",
+    "reviewCheck": "Mẹo ghi nhớ cầu thang: Lên bằng chân lành — Xuống bằng chân liệt (上りは健側から、下りは患側から)."
   },
   {
-    id: 'kg_k2',
-    subject: 'こころとからだのしくみ',
-    titleJa: 'ボディメカニクスの8原則と褥瘡（じょくそう）予防',
-    titleVi: '8 nguyên tắc Cơ học cơ thể & Phòng ngừa loét tỳ đè',
-    summaryJa: 'ボディメカニクスでは支持基底面を広くし、重心を低く、利用者に近づき、てこの原理・水平移動を活用して腰痛を予防する。褥瘡予防には2時間ごとの体位変換、除圧・体圧分散マットレスの活用、栄養・清潔管理が重要。',
-    summaryVi: 'Mở rộng mặt chân đế, hạ thấp trọng tâm, đứng sát người sử dụng, dùng lực kéo/xoay ngang thay vì nhấc bổng để bảo vệ cột sống. Phòng loét tỳ đè (褥瘡): xoay trở tư thế mỗi 2 giờ, tránh lực ma sát/trượt (ずれ), chú ý vùng xương cùng (仙骨部) và gót chân.',
-    reviewCheck: 'Tuyệt đối không dùng đệm hình vòng (円座) cho vùng có nguy cơ loét vì làm cản trở tuần hoàn máu xung quanh!'
+    "id": "kg_k2",
+    "subject": "こころとからだのしくみ",
+    "titleJa": "ボディメカニクスの原則と褥瘡予防",
+    "titleVi": "Nguyên tắc Cơ học cơ thể & Phòng ngừa loét tỳ đè",
+    "summaryJa": "ボディメカニクスでは支持基底面を広くし、重心を低く、利用者に近づき、てこの原理・水平移動を活用して腰痛を予防する。褥瘡予防には定期的な体位変換、除圧・体圧分散、栄養管理・皮膚の清潔保湿が基本となる。",
+    "summaryVi": "Mở rộng diện tích chân đế, hạ thấp trọng tâm, tiến sát người bệnh và tận dụng đòn bẩy/di chuyển ngang để phòng đau lưng. Phòng loét tỳ đè bằng xoay trở định kỳ, giảm áp lực, dinh dưỡng đầy đủ và giữ da sạch ẩm.",
+    "reviewCheck": "Vị trí dễ loét: nằm ngửa (xương cùng 仙骨部, gót chân 踵骨部); nằm nghiêng (mấu chuyển lớn 大転子部)."
   },
   {
-    id: 'kg_k3',
-    subject: '認知症の理解',
-    titleJa: '4大認知症の特徴と中核症状・BPSD',
-    titleVi: '4 loại Sa sút trí tuệ chính & Triệu chứng cốt lõi vs BPSD',
-    summaryJa: '①アルツハイマー型（記憶障害・もの盗られ妄想）②血管性（まだら認知症・感情失禁）③レビー小体型（生々しい幻視・パーキンソン症状）④前頭側頭型（人格変化・常同行動）。中核症状に環境や心理要因が加わってBPSD（行動・心理症状）が生じる。',
-    summaryVi: '(1) Alzheimer: giảm trí nhớ gần, hoang tưởng bị mất cắp. (2) Mạch máu não: suy giảm lốm đốm theo nấc thang, dễ xúc động. (3) Thể Lewy: ảo giác thị giác sống động, triệu chứng Parkinson. (4) Thùy trán-thái dương: thay đổi nhân cách, hành vi lặp lại theo khuôn mẫu.',
-    reviewCheck: 'Phương pháp Tom Kitwood (パーソン・センタード・ケア): tôn trọng giá trị cá nhân và cảm xúc của người bệnh, không phủ nhận gay gắt ảo giác/hoang tưởng.'
+    "id": "kg_k3",
+    "subject": "認知症の理解",
+    "titleJa": "4大認知症の特徴と中核症状・BPSD",
+    "titleVi": "Đặc điểm 4 dạng sa sút trí tuệ chính & Triệu chứng cốt lõi / BPSD",
+    "summaryJa": "アルツハイマー型は記憶障害・見当識障害が緩やかに進行。血管性認知症は脳卒中後にまだら認知症・感情失禁がみられる。レビー小体型は生々しい幻視とパーキンソン症状、前頭側頭型は人格変化・常同行動が特徴。",
+    "summaryVi": "Alzheimer suy giảm trí nhớ/định hướng từ từ; Mạch máu xuất hiện sa sút từng mảng và mất kiểm soát cảm xúc; Thể Lewy nổi bật ảo thị sống động và triệu chứng Parkinson; Thùy trán-thái dương thay đổi nhân cách và hành vi lặp lại.",
+    "reviewCheck": "Triệu chứng cốt lõi (中核症状) do tổn thương tế bào não; BPSD chịu ảnh hưởng mạnh của môi trường và cách giao tiếp."
   },
   {
-    id: 'kg_k4',
-    subject: '医療的ケア',
-    titleJa: '喀痰吸引（かくたんきゅういん）と経管栄養の安全管理',
-    titleVi: 'Hút đờm & Nuôi ăn qua ống thông an toàn',
-    summaryJa: '介護福祉士（実地研修修了者）が実施可能な喀痰吸引は、口腔内・鼻腔内（咽頭の手前まで）および気管カニューレ内部。吸引時間は1回10〜15秒以内が目安。経管栄養は半座位（ファウラー位：30〜60度）を保ち、食後も逆流防止のため30分〜1時間程度姿勢を維持する。',
-    summaryVi: 'Hút đờm chỉ thực hiện tối đa trong 10–15 giây/lần để tránh thiếu oxy và tổn thương niêm mạc. Khi nuôi ăn qua ống (胃ろう/経鼻), giữ tư thế nửa ngồi (Fowler 30–60 độ) trong lúc bơm và duy trì 30–60 phút sau khi kết thúc để tránh trào ngược gây viêm phổi do sặc.',
-    reviewCheck: 'Trước khi thực hiện luôn kiểm tra dấu hiệu sinh tồn (バイタルサイン) và xác nhận chỉ thị của bác sĩ.'
+    "id": "kg_k4",
+    "subject": "医療的ケア",
+    "titleJa": "喀痰吸引と経管栄養の安全管理",
+    "titleVi": "Quản lý an toàn hút đờm & nuôi ăn qua ống thông",
+    "summaryJa": "介護福祉士等が実施できる喀痰吸引は口腔内・鼻腔内・気管カニューレ内部、経管栄養は胃ろう・腸ろう・経鼻経管栄養（医師の指示と看護師との連携が必須）。吸引時間は1回10〜15秒以内を目安とし、経管栄養時は半座位（ファウラー位）を保つ。",
+    "summaryVi": "Nhân viên điều dưỡng đủ điều kiện được hút đờm miệng/mũi/ống mở khí quản và nuôi ăn qua mở thông dạ dày/ruột/ống mũi-dạ dày (bắt buộc có chỉ định bác sĩ và phối hợp điều dưỡng). Hút mỗi lần không quá 10–15 giây; giữ tư thế nửa ngồi khi cho ăn.",
+    "reviewCheck": "Tuyệt đối không tự ý rút hoặc đặt lại ống thông dạ dày khi bị tuột — phải dừng và báo ngay cho điều dưỡng/bác sĩ."
   },
   {
-    id: 'kg_k5',
-    subject: '介護過程',
-    titleJa: '介護過程の4ステップ（PDCAサイクル）',
-    titleVi: '4 bước Quy trình Chăm sóc (Care Process)',
-    summaryJa: '①アセスメント（情報収集・分析・生活課題の明確化）→ ②介護計画の立案（長期目標・短期目標・具体策）→ ③実施 → ④評価（目標の達成度確認と見直し）。',
-    summaryVi: '(1) Assessment: thu thập thông tin, phân tích và xác định vấn đề/nhu cầu thực sự → (2) Lập kế hoạch (mục tiêu dài hạn, ngắn hạn, phương pháp cụ thể) → (3) Thực hiện → (4) Đánh giá & điều chỉnh liên tục.',
-    reviewCheck: 'Mục tiêu ngắn hạn phải cụ thể, đo lường được và xuất phát từ mong muốn sống của chính người sử dụng (利用者主体).'
+    "id": "kg_k5",
+    "subject": "介護過程",
+    "titleJa": "介護過程の4ステップ（PDCAサイクル）",
+    "titleVi": "4 bước Quy trình Điều dưỡng (Chu trình PDCA)",
+    "summaryJa": "介護過程は①アセスメント（情報収集・課題分析）→②計画立案（長期目標・短期目標・具体的内容）→③実施→④評価（再評価・見直し）の循環プロセスである。",
+    "summaryVi": "Quy trình điều dưỡng xoay vòng 4 bước: (1) Đánh giá nhu cầu, (2) Lập kế hoạch mục tiêu dài/ngắn hạn, (3) Thực hiện, (4) Đánh giá & điều chỉnh lại.",
+    "reviewCheck": "Luôn lấy mong muốn và khả năng còn lại của người sử dụng làm trung tâm (自立支援)."
   }
 ];
 

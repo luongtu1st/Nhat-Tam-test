@@ -620,7 +620,8 @@ export function UiDomTranslator({ lang }) {
     const isInsideProtectedContent = (node) => {
       const el = node.nodeType === 1 ? node : node.parentElement;
       if (!el || typeof el.closest !== 'function') return false;
-      return Boolean(el.closest('[data-no-auto-translate="true"]'));
+      if (el.tagName === 'RUBY' || el.tagName === 'RT') return true;
+      return Boolean(el.closest('[data-no-auto-translate="true"], ruby.nt-ruby-clean'));
     };
 
     const restoreTextNodeToVi = (textNode) => {
@@ -755,13 +756,39 @@ export function UiDomTranslator({ lang }) {
 
     walkTree(document.body, false);
 
-    const observer = new MutationObserver((mutations) => {
-      for (const m of mutations) {
-        if (m.type === 'characterData') {
-          translateTextNode(m.target);
-        } else if (m.type === 'childList') {
-          m.addedNodes.forEach((node) => walkTree(node, false));
+    const pendingNodes = new Set();
+    let rafId = null;
+    const flushPending = () => {
+      rafId = null;
+      if (pendingNodes.size === 0) return;
+      const batch = Array.from(pendingNodes);
+      pendingNodes.clear();
+      for (let i = 0; i < batch.length; i += 1) {
+        const node = batch[i];
+        if (!node || !node.isConnected) continue;
+        if (node.nodeType === 3) {
+          translateTextNode(node);
+        } else {
+          walkTree(node, false);
         }
+      }
+    };
+
+    const observer = new MutationObserver((mutations) => {
+      for (let i = 0; i < mutations.length; i += 1) {
+        const m = mutations[i];
+        if (m.type === 'characterData') {
+          pendingNodes.add(m.target);
+        } else if (m.type === 'childList') {
+          for (let j = 0; j < m.addedNodes.length; j += 1) {
+            const node = m.addedNodes[j];
+            if (node.nodeType === 1 && (node.tagName === 'RUBY' || node.tagName === 'RT')) continue;
+            pendingNodes.add(node);
+          }
+        }
+      }
+      if (pendingNodes.size > 0 && rafId === null) {
+        rafId = window.requestAnimationFrame(flushPending);
       }
     });
 
@@ -771,7 +798,11 @@ export function UiDomTranslator({ lang }) {
       characterData: true
     });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      pendingNodes.clear();
+    };
   }, [lang]);
 
   return null;
