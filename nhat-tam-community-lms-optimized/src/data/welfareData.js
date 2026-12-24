@@ -150,6 +150,60 @@ export const SHAKAI_KNOWLEDGE = [
     "examTip": "So sánh nhanh: 療育手帳 không do luật quốc gia thống nhất mà theo thông tri địa phương; 精神障害者保健福祉手帳 có hạn 2 năm."
   },
   {
+    "id": "sw_k09_1",
+    "subject": "科目 09: 刑事司法と福祉",
+    "titleJa": "犯罪白書（令和7年版）・刑罰・刑事手続・少年法の要点",
+    "titleVi": "Sách trắng Tội phạm R7, Hệ thống hình phạt, Thủ tục hình sự & Luật Vị thành niên",
+    "summaryJa": "• 令和7年版犯罪白書：2024年認知件数約74万件（窃盗約7割）、検挙人員約19万人、少年約4万人（3年連続増）、高齢者約4万人（減少傾向）、再犯者率46.2%。\n• 刑罰と成立要件：構成要件該当性・違法性（正当行為・正当防衛・緊急避難で阻却）・有責性。主刑＝死刑・拘禁刑（有期1か月〜20年）・拘留（1日〜30日未満）・罰金（1万円〜）・科料（1,000円〜1万円未満）／付加刑＝没収のみ（過料は行政罰）。\n• 少年法：対象20歳未満（18〜19歳＝特定少年、虞犯保護処分なし）。14歳未満の触法少年は児童福祉法措置優先。家庭裁判所の保護処分＝①少年院送致 ②保護観察 ③児童自立支援施設等送致（検察官送致は保護処分ではない）。",
+    "summaryVi": "• Sách trắng R7: 2024 khoảng 74 vạn vụ (trộm cắp ~70%), bắt giữ ~19 vạn, vị thành niên ~4 vạn (tăng 3 năm liên tiếp), người cao tuổi ~4 vạn (giảm), tái phạm 46,2%.\n• Hình phạt: Chính gồm tử hình, 拘禁刑 (1 tháng–20 năm), 拘留 (<30 ngày), 罰金 (≥1 vạn yên), 科料 (1.000–<1 vạn yên); Phụ CHỈ CÓ 没収 (過料 là phạt hành chính).\n• Luật Vị thành niên: <20 tuổi (18–19t = 特定少年); trẻ <14t ưu tiên Luật Phúc lợi trẻ em; 3 biện pháp bảo hộ của Tòa gia đình (không gồm 検察官送致).",
+    "examTip": "Hay bẫy: 有期拘禁刑 là từ 1 THÁNG (không phải 1 năm); 正当防衛 làm mất 違法性 (không phải 有責性); 検察官送致 KHÔNG phải 保護処分."
+  },
+  {
+    "id": "sw_k09_2",
+    "subject": "科目 09: 刑事司法と福祉",
+    "titleJa": "更生保護（保護司2025年改正・特別調整・更生緊急保護）・医療観察・被害者支援",
+    "titleVi": "Bảo hộ tái hòa nhập (Luật Hogoshi 2025, 特別調整), Quan sát y tế & Hỗ trợ nạn nhân",
+    "summaryJa": "• 担い手：保護観察官（国家公務員）＋保護司（非常勤国家公務員・法務大臣委嘱・2025年12月改正で任期2年→3年＆サポートセンター法定化、全国882保護区ごとに設置）。地方更生保護委員会は全国9か所。\n• 保護観察・仮釈放：指導監督（生活行動指針）と補導援護（生活指導）。転居・7日以上旅行は事前許可。良好措置の仮解除は保護観察付執行猶予者のみ。仮釈放は地方更生保護委員会（3人合議体）が決定、期間中は必ず保護観察。\n• 特別調整・更生緊急保護：特別調整は「釈放後の住居がないこと」等6要件すべて必須。更生緊急保護は本人申出・6か月（最長2年）、保護観察中の者は対象外。\n• 医療観察法・被害者支援：社会復帰調整官は保護観察所に配置（通院は原則3年＋2年、入院は国公立のみ）。被害者参加制度（公判）と意見等聴取・通知制度を区別。2026年1月より犯罪被害者等支援弁護士制度開始。",
+    "summaryVi": "• Nhân sự: Cán bộ quản chế + Hogoshi (sửa đổi 12/2025 tăng nhiệm kỳ 2→3 năm, lập Trung tâm hỗ trợ theo 882 khu bảo hộ). Ủy ban vùng đặt tại 9 khu vực.\n• Quản chế & Tha tù: Chuyển nhà/đi ≥7 ngày phải xin phép; 仮解除 chỉ dành cho án treo có quản chế; Tha tù trước hạn do hội đồng 3 người của Ủy ban vùng quyết định.\n• 特別調整 & Khẩn cấp: 特別調整 bắt buộc KHÔNG có chỗ ở sau ra tù; 更生緊急保護 tối đa 6 tháng (gia hạn tối đa 2 năm), không áp dụng cho người đang quản chế.\n• Quan sát y tế & Nạn nhân: 社会復帰調整官 thuộc Văn phòng quản chế (nội trú chỉ bệnh viện công, ngoại trú chuẩn 3+2 năm); Luật sư hỗ trợ nạn nhân bắt đầu 01/2026.",
+    "examTip": "Hay bẫy: 社会復帰調整官 thuộc 保護観察所 (không phải 地方更生保護委員会); người đã có nhà con trai đón KHÔNG thuộc diện 特別調整; ストーカー規制法 tách riêng khỏi 犯罪被害者等基本法."
+  },
+  {
+    "id": "sw_k10_1",
+    "subject": "科目 10: ソーシャルワークの基盤と専門職（共通）",
+    "titleJa": "社会福祉士・精神保健福祉士の法的義務・罰則と職域",
+    "titleVi": "Nghĩa vụ pháp lý, chế tài xử phạt Shakai Fukushishi / PSW & Cơ cấu nghề nghiệp",
+    "summaryJa": "• 社会福祉士及び介護福祉士法（1987年）：名称独占資格・更新なし・主治医規定なし・地域包括支援センター必置。認定社会福祉士の有効期間は5年度間。\n• 義務と罰則：行政処分あり＝「信用失墜行為の禁止」「秘密保持義務（1年以下の拘禁刑または30万円以下の罰金）」。誠実義務・連携・資質向上の責務（努力義務）は罰則・処分なし。欠格事由の年数はすべて「2年」。\n• 精神保健福祉士法（1997年）：「主治医の指導に従う」義務違反に行政処分あり。2022年改正（2024年4月施行）で精神保健に課題を抱える者も対象化。\n• 就労状況調査（令和2年度）：①高齢者福祉関係39.3% ②障害者福祉関係17.6% ③医療関係15.1% ④地域福祉8.4% ⑤児童・母子8.2% ⑥行政6.7%。",
+    "summaryVi": "• Luật 1987: Độc quyền danh xưng, không gia hạn, không có quy định bác sĩ điều trị; 認定社会福祉士 có hiệu lực 5 năm tài chính.\n• Chế tài: Xử lý hành chính với “Cấm làm mất uy tín” và “Bảo mật” (tù ≤1 năm hoặc phạt ≤30 vạn yên); 誠実義務・連携・資質向上 không có chế tài. Mốc 欠格事由 đều là 2 năm.\n• Luật PSW 1997: Vi phạm nghĩa vụ tuân theo hướng dẫn bác sĩ điều trị bị xử lý hành chính; từ 04/2024 mở rộng sang người có vấn đề sức khỏe tâm thần.\n• Tỷ lệ việc làm: Người cao tuổi 39,3% → Khuyết tật 17,6% → Y tế 15,1% → Địa phương 8,4%.",
+    "examTip": "Hay bẫy: 精神保健福祉士 có chế tài hành chính cho 主治医の指導 (dùng từ 指導, không phải 指示); 認定社会福祉士 gia hạn mỗi 5 năm (không phải 10 năm)."
+  },
+  {
+    "id": "sw_k10_2",
+    "subject": "科目 10: ソーシャルワークの基盤と専門職（共通）",
+    "titleJa": "グローバル定義・専門職論・アドボカシー・倫理綱領（2020年改定）とEPS",
+    "titleVi": "Định nghĩa toàn cầu 2014, Học giả nền tảng, Advocacy, Quy tắc đạo đức 2020 & Dolgoff",
+    "summaryJa": "• 2014年グローバル定義：社会変革と社会開発、社会的結束、エンパワメントと解放。4原理＝社会正義・人権・集団的責任・多様性の尊重。\n• 専門職論の主要人物：フレックスナー（専門職未成熟）→グリーンウッド（5条件・すでに専門職）、リッチモンド（1917社会診断）、バートレット（価値・知識・介入方法は分離不可）、ホリス（状況の中の人）、ブトゥリム（3価値前提）。\n• 機能と倫理綱領（2020年6月改定）：アドボカシー（ケース／コーズ／セルフ／リーガル）は本人の意向を代弁。倫理綱領は6原理（人間の尊重・社会正義・人権・集団的責任・多様性の尊重・全人的存在）。\n• ドルゴフのEPS優先順位：①生命の保護 ②平等と不平等 ③自律と自由 ④最小限の害 ⑤生活の質 ⑥プライバシーと守秘義務 ⑦誠実と情報。",
+    "summaryVi": "• Định nghĩa 2014: Biến đổi XH, Phát triển XH, Gắn kết XH, Trao quyền & Giải phóng; 4 nguyên lý cốt lõi.\n• Học giả: Flexner → Greenwood (5 tiêu chí), Richmond (1917), Bartlett (3 yếu tố không thể tách rời), Hollis (“Con người trong hoàn cảnh”), Butrym.\n• Quy tắc đạo đức 2020: mở rộng lên 6 nguyên lý (bổ sung Nhân quyền, Trách nhiệm tập thể, Tôn trọng đa dạng, Tồn tại toàn diện); Advocacy đại diện theo ý nguyện của chính thân chủ.\n• Thang ưu tiên Dolgoff (EPS): 1. Tính mạng → 2. Bình đẳng → 3. Tự chủ → 4. Hại tối thiểu → 5. Chất lượng sống → 6. Riêng tư → 7. Sự thật.",
+    "examTip": "Hay bẫy: バートレット khẳng định Giá trị–Tri thức–Can thiệp KHÔNG THỂ tách rời; ドルゴフ tách riêng 自律と自由 (số 3) với 生活の質 (số 5)."
+  },
+  {
+    "id": "sw_k11_1",
+    "subject": "科目 11: ソーシャルワークの理論と方法（共通）",
+    "titleJa": "システム理論・実践モデル（医学vs生活）・展開過程と記録ツール",
+    "titleVi": "Lý thuyết hệ thống, Mô hình Y học vs Đời sống, Quy trình 6 bước & Ghi chép",
+    "summaryJa": "• 4システム（ピンカス＆ミナハン）：クライエント／ワーカー／ターゲット（変化が必要な対象）／アクション（協働する人々・資源）。ブロンフェンブレンナー＝ミクロ・メゾ・エクソ・マクロ・クロノ。エンゲル＝BPSモデル。\n• モデル・アプローチ：診断主義（フロイト）vs機能主義（ランク：タフト・ロビンソン・スモーリー）→問題解決（パールマン6P・MCO）→心理社会的（ホリス）→課題中心（リード＆エプスタイン・本人が優先順位決定）→エコロジカル（ジャーメイン＆ギッターマン）→エンパワメント（ソロモンら）→ストレングス（サリービー）→ナラティブ（ホワイト＆エプストン）→解決志向（シェザー＆バーグ）。\n• 展開過程と記録：受理面接→事前評価→計画→実施→経過観察（過程の遡及性）→事後評価・終結（アフターケア）。叙述体（時系列）・説明体・SOAP・DAP。エコマップは実線＝強い／破線＝弱い。",
+    "summaryVi": "• Hệ thống: Pincus & Minahan (Target = cần thay đổi, Action = cùng hợp tác); Bronfenbrenner (5 tầng); Engel (BPS).\n• Các mô hình: Chẩn đoán vs Chức năng → Giải quyết vấn đề (Perlman 6P) → Tâm lý-XH (Hollis) → Tập trung nhiệm vụ (thân chủ tự chọn ưu tiên) → Sinh thái (Germain) → Empowerment (Solomon) → Thế mạnh (Saleebey) → Tự sự (White) → Giải pháp (de Shazer).\n• Quy trình & Ghi chép: 6 bước + tính hồi tố (過程の遡及性) + Aftercare; Văn tường thuật theo thời gian là 叙述体; Eco-map nét liền = mạnh, nét đứt = yếu.",
+    "examTip": "Hay bẫy: Place của Perlman là cơ sở làm việc của SW; 叙述体 mới là ghi theo trình tự thời gian (không phải 説明体); エコマップ không phân loại kiểu mẫu."
+  },
+  {
+    "id": "sw_k11_2",
+    "subject": "科目 11: ソーシャルワークの理論と方法（共通）",
+    "titleJa": "面接技術・ケアマネジメント（ACT）・グループワーク・SV・ネットワーキング",
+    "titleVi": "Kỹ năng phỏng vấn, Care Management (ACT), Group Work, Supervision & Networking",
+    "summaryJa": "• 援助関係と面接：転移（クライエント→援助者）vs逆転移（援助者側）。開かれた質問で自由度向上、感情の反射は非言語的感情を言葉で返す。バイステック7原則（感情表出＝本人／情緒関与＝ワーカー）。\n• ケアマネジメントとGW：ACT（重度精神障害者へ24時間365日多職種アウトリーチ）。GW4期＝準備期（波長合わせ・顔合わせ前）→開始期（契約）→作業期→終結期。コノプカ7原則、シュワルツ（波長合わせ・媒介）、コイル（GWの母）、ヘルパー・セラピー原則。\n• SVと社会資源・ネットワーキング：SV＝教育的・管理的・支持的（ピアSVはSV同席なし）vsコンサルテーション（対等・異職種可）。ネットワーキング（p.288）＝フォーマル＋インフォーマル統合、ラウンドテーブル＝自由な意見交換、多職種会議は相互理解（SVではない）。",
+    "summaryVi": "• Phỏng vấn: 転移 (thân chủ hướng về SW) vs 逆転移 (SW bị ảnh hưởng); câu hỏi mở tăng tự do; 7 nguyên tắc Biestek.\n• Care Management & Group Work: ACT hỗ trợ 24/7; GW gồm Chuẩn bị (波長合わせ, chưa gặp mặt) → Bắt đầu (hợp đồng) → Làm việc → Kết thúc; Konopka 7 nguyên tắc; Coyle là “Mẹ đẻ GW”.\n• SV & Networking (tr.288): 3 chức năng SV (Giáo dục – Quản lý – Hỗ trợ); Peer SV không có Supervisor; Networking kết nối cả formal + informal; họp đa ngành đề cao thấu hiểu lẫn nhau.",
+    "examTip": "Hay bẫy: 波長合わせ ở 準備期, 契約 ở 開始期; 支持的機能 hỗ trợ tâm lý & tự nhận thức (管理的機能 mới quản lý môi trường); ヘルパー・セラピー là hiệu quả tích cực."
+  },
+  {
     "id": "sw_k12_1",
     "subject": "科目 12: 社会福祉調査の基礎",
     "titleJa": "統計法・倫理と個人情報保護・量的調査（抽出法と尺度）",
@@ -184,6 +238,42 @@ export const SHAKAI_KNOWLEDGE = [
     "summaryJa": "• 総合事業・地域包括支援センター：総合事業のみ利用は基本チェックリストで可（要支援認定不要）。地域包括支援センターは市町村設置（包括的支援事業は一括委託）。\n• 老人福祉法・認知症基本法：老健・有料老人ホームは老人福祉施設ではない。認知症基本法（2024年施行）は都道府県・市町村の計画策定を努力義務化。\n• 高齢者虐待防止法：対象65歳〜、養護者・施設従事者の2類型（使用者は対象外）。施設は常に通報義務、家庭は重大危険時が通報義務。\n• 住まい・雇用：サ高住は原則25㎡以上・安否確認と生活相談が義務（介護提供義務なし）。高年齢者雇用安定法＝定年60歳以上、65歳雇用義務、70歳就業努力義務。\n• 機関分担：国保連＝介護報酬の審査・支払、苦情処理、施設運営可（立入検査・指定取消は不可）／介護保険審査会＝都道府県設置（3か月以内に審査請求）。",
     "summaryVi": "• Chương trình tổng hợp & Trung tâm hỗ trợ toàn diện: Dùng 総合事業 chỉ cần 基本チェックリスト; Trung tâm hỗ trợ toàn diện do Xã/phường lập (ủy thác trọn gói).\n• Luật Phúc lợi người cao tuổi & Sa sút trí tuệ: 老健 và 有料老人ホーム không phải cơ sở phúc lợi người cao tuổi; Luật Cơ bản sa sút trí tuệ (2024) đặt nghĩa vụ nỗ lực lập kế hoạch cho Tỉnh/Xã.\n• Phòng chống ngược đãi người cao tuổi (≥65t): 2 nhóm (người chăm sóc gia đình & nhân viên cơ sở; không có người sử dụng lao động). Cơ sở báo cáo bắt buộc mọi trường hợp.\n• Nhà ở & Việc làm: サ高住 ≥25m², bắt buộc xác nhận an toàn & tư vấn đời sống; Luật Việc làm người cao tuổi: nghỉ hưu ≥60t, bắt buộc đến 65t, nỗ lực đến 70t.\n• Phân công cơ quan: Quốc bảo liên thẩm định & thanh toán thù lao, xử lý khiếu nại dịch vụ; Hội đồng thẩm định bảo hiểm Kaigo (Tỉnh) giải quyết khiếu nại quyết định hành chính trong 3 tháng.",
     "examTip": "Hay bẫy: 介護報酬 do 国保連 thẩm định (không phải 支払基金); 介護サービス相談員 không cần bằng cấp hay kinh nghiệm thực tế; 配食サービス thuộc その他の生活支援サービス."
+  },
+  {
+    "id": "sw_k14_1",
+    "subject": "科目 14: 児童・家庭福祉",
+    "titleJa": "子どもの貧困・権利条約・こども基本法・児童福祉法と社会的養護",
+    "titleVi": "Nghèo đói ở trẻ em, Công ước Quyền trẻ em, Luật Phúc lợi trẻ em & Chăm sóc thay thế",
+    "summaryJa": "• 児童の定義：児童福祉法・児童虐待防止法＝18歳未満（乳児＜1歳、幼児＜就学）／母子父子寡婦福祉法＝20歳未満／少年法＝20歳未満。\n• 権利と計画：子どもの権利条約（1989採択・1994日本批准・4原則）、こども基本法（2023年4月施行・こども大綱＝義務、自治体こども計画＝努力義務）、こどもの貧困解消法（2024改正）。\n• 社会的養護：家庭養育優先原則。里親4類型（養育・専門・養子縁組・親族）は法律上の親子関係なし。ファミリーホームは5〜6人。\n• 児童福祉施設と2022改正：保育所・母子生活支援施設・助産施設は契約利用（養護施設・乳児院等は措置）。こども家庭センター（市町村努力義務）、児童発達支援センター一元化、施設退所年齢の弾力化（最大22歳年度末）。",
+    "summaryVi": "• Định nghĩa trẻ em: Luật Phúc lợi trẻ em & Chống bạo hành <18 tuổi; Luật Hộ đơn thân & Luật Vị thành niên <20 tuổi.\n• Quyền & kế hoạch: Công ước Quyền trẻ em (Nhật phê chuẩn 1994); Luật Cơ bản trẻ em (04/2023) bắt buộc Chính phủ lập Đại cương, địa phương nỗ lực lập kế hoạch.\n• Chăm sóc thay thế: ưu tiên gia đình; 里親 (4 loại) KHÔNG tạo quan hệ cha mẹ–con pháp lý; Family Home nuôi 5–6 trẻ.\n• Cơ sở & sửa đổi 2022: Nhà trẻ/Hỗ trợ mẹ-con/Hộ sinh theo lựa chọn, còn 児童養護施設/乳児院 theo chỉ định (措置); thành lập こども家庭センター và hỗ trợ linh hoạt đến 22 tuổi.",
+    "examTip": "Hay bẫy: 母子父子寡婦福祉法 định nghĩa trẻ em <20 tuổi (khác 18 tuổi); 児童憲章 (1951) không có chế tài pháp lý; 児童心理治療施設 khác 児童自立支援施設."
+  },
+  {
+    "id": "sw_k14_2",
+    "subject": "科目 14: 児童・家庭福祉",
+    "titleJa": "児童虐待防止法・困難女性支援法・児童手当拡充（2024年）・児童相談所",
+    "titleVi": "Chống bạo hành trẻ em, Luật Hỗ trợ phụ nữ 2024, Trợ cấp trẻ em mới & Trung tâm tư vấn trẻ em",
+    "summaryJa": "• 児童虐待防止法：4類型（身体的・性的・ネグレクト・心理的＝面前DV含む、相談最多は心理的虐待）。状況に関わらず通告義務（守秘義務より優先）。2019年体罰禁止、2022年民法で懲戒権削除。要対協＝市町村等の努力義務。\n• 関連法最新改正：困難女性支援法（2024年4月施行→女性相談支援センターへ改称）、児童手当（2024年10月〜所得制限撤廃・高校生まで延長・第3子以降月3万円・年6回支給）、子ども・若者育成支援推進法（2024年ヤングケアラー明記）。\n• 母子保健・ひとり親：養育医療・1歳6か月/3歳児健診・母子健康手帳は市町村。児童扶養手当は所得制限あり。\n• 児童相談所：都道府県・指定都市に設置義務（189ダイヤル）。一時保護は原則2か月以内（2025年6月〜一時保護状の司法審査導入）。親権喪失・停止は家庭裁判所が決定。",
+    "summaryVi": "• Chống bạo hành: 4 loại (tâm lý nhiều nhất ~60%), BẮT BUỘC báo cáo mọi tình huống (189 miễn phí 24/7); cấm nhục hình (2019) và xóa quyền trừng phạt (2022).\n• Cải cách mới 2024: Luật Hỗ trợ phụ nữ (đổi tên thành 女性相談支援センター); Trợ cấp trẻ em 児童手当 bỏ giới hạn thu nhập, đến hết cấp 3, con thứ 3 nhận 3 vạn yên/tháng; luật hóa Young Carer.\n• Mẹ-bé & đơn thân: 養育医療 và khám 1,5t/3t thuộc cấp xã; 児童扶養手当 có giới hạn thu nhập.\n• 児童相談所: Tỉnh & TP chỉ định bắt buộc lập; tạm bảo hộ ≤2 tháng (từ 06/2025 có thẩm định tư pháp 一時保護状); chỉ Tòa gia đình mới tuyên tước/đình chỉ quyền cha mẹ.",
+    "examTip": "Hay bẫy: 養育医療 thuộc 母子保健法 (cấp xã), khác 育成医療 của Luật Khuyết tật; 児童相談所長 chỉ có quyền đề nghị tước quyền cha mẹ, Tòa gia đình mới quyết định."
+  },
+  {
+    "id": "sw_k15_1",
+    "subject": "科目 15: 貧困に対する支援",
+    "titleJa": "貧困統計・生活保護法の4原理4原則・8つの扶助・保護施設と不服申立て",
+    "titleVi": "Thống kê nghèo đói, 4 nguyên lý–4 nguyên tắc, 8 loại trợ cấp, 5 cơ sở bảo hộ & Khiếu nại",
+    "summaryJa": "• 貧困統計：相対的貧困率＝等価可処分所得が中央値の半分未満の割合。ジニ係数は0（完全平等）〜1（不平等大）。被保護世帯は高齢者世帯が過半数、扶助費は医療扶助が最多。\n• 4原理・4原則：国家責任・無差別平等・最低生活保障・補足性／申請保護（急迫時は職権可）・基準及び程度・必要即応・世帯単位。保護決定は申請から原則14日以内（最長30日）。\n• 8つの扶助：現物給付＝医療扶助・介護扶助の2種／金銭給付＝生活・教育（義務教育のみ）・住宅・出産・生業（高校就学費を含む）・葬祭の6種。\n• 事務・施設・不服：第一号法定受託事務（国3/4・自治体1/4）。保護施設5種（救護・更生・医療保護・授産・宿所提供）。審査請求＝都道府県知事（50日以内裁決）→再審査請求＝厚生労働大臣（70日以内裁決）。",
+    "summaryVi": "• Thống kê: Nghèo tương đối dưới 50% trung vị; Gini gần 1 càng bất bình đẳng; hộ người cao tuổi chiếm >50% hộ bảo hộ; Trợ cấp y tế chiếm ~50% ngân sách.\n• 4 nguyên lý – 4 nguyên tắc: Trách nhiệm QG, Bình đẳng, Mức sống tối thiểu, Bổ sung; Theo đơn (14 ngày, tối đa 30 ngày), Theo chuẩn, Đúng nhu cầu, Đơn vị hộ.\n• 8 trợ cấp: 2 hiện vật (Y tế, Chăm sóc) + 6 tiền mặt (Sinh hoạt, Giáo dục [chỉ tiểu học–THCS], Nhà ở, Sinh sản, Sinh kế [gồm học phí cấp 3], Tang lễ).\n• Hành chính & Khiếu nại: Ủy thác pháp định loại 1 (QG 3/4, địa phương 1/4); 5 cơ sở bảo hộ; Khiếu nại lên Thống đốc tỉnh (50 ngày) → Bộ trưởng Y tế-LĐ-PL (70 ngày).",
+    "examTip": "Siêu hay bẫy: Học phí cấp 3 lấy từ 生業扶助 (KHÔNG phải 教育扶助); 2 trợ cấp hiện vật là 医療・介護扶助; khiếu nại gửi Thống đốc tỉnh (không phải Thị trưởng)."
+  },
+  {
+    "id": "sw_k15_2",
+    "subject": "科目 15: 貧困に対する支援",
+    "titleJa": "生活困窮者自立支援制度（2024改正）・生活福祉資金貸付・福祉事務所と専門職",
+    "titleVi": "Hỗ trợ tự lập người khó khăn (2024), Quỹ cho vay phúc lợi & Vai trò Văn phòng phúc lợi",
+    "summaryJa": "• 生活困窮者自立支援法（第2のセーフティネット）：必須事業＝①自立相談支援事業 ②住居確保給付金（原則3か月・最長9か月・代理納付）。国庫負担は必須事業3/4。\n• 任意事業と2024改正：就労準備支援・家計改善支援（一体推進強化）・一時生活支援・子どもの学習生活支援・居住支援等。支援調整会議の構成員には守秘義務あり。\n• 生活福祉資金貸付制度：実施主体は「都道府県社会福祉協議会」（市町村社協は窓口）。4種＝総合支援・福祉・教育支援（無利子）・不動産担保型生活資金。\n• 機関と専門職：福祉事務所は市・特別区に設置義務（町村は任意）。現業員・査察指導員は社会福祉主事（標準数：市80世帯／県65世帯につき1人）。民生委員は現行生活保護法で「協力機関」。",
+    "summaryVi": "• Luật Hỗ trợ tự lập người khó khăn: 2 chương trình BẮT BUỘC (Tư vấn tự lập & Trợ cấp nhà ở 3–9 tháng trả thẳng chủ nhà), Nhà nước gánh 3/4.\n• Tự chọn & sửa đổi 2024: Chuẩn bị việc làm, Cải thiện tài chính hộ, Hỗ trợ tạm thời, Học tập trẻ em; Hội nghị điều phối có nghĩa vụ bảo mật.\n• Quỹ cho vay phúc lợi sinh hoạt: Chủ thể là Hội đồng phúc lợi XH TỈNH (4 gói vay, gói giáo dục 0% lãi suất); cấp xã chỉ nhận hồ sơ.\n• Văn phòng phúc lợi & chuyên môn: Thành phố/Quận đặc biệt bắt buộc lập; Hiện trường & Giám sát phải là 社会福祉主事; Minsei-iin là Cơ quan hợp tác (協力機関).",
+    "examTip": "Hay bẫy: Chủ thể 生活福祉資金 là 都道府県社協 (không phải 市町村社協); ngân sách quốc gia cho 必須事業 của Luật người khó khăn là 3/4 (không phải 1/2)."
   }
 ];
 

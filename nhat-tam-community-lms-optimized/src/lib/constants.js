@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.90';
+export const APP_VERSION = 'Ver.sw01.93';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,22 +11,22 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Rà soát & khắc phục 7 lỗi vận hành trên toàn hệ thống (đồng bộ điểm Luyện đề đa thiết bị, hết lặp thông báo OS & đồng bộ duyệt quyền đa Admin)!',
+  headline: 'Rà soát toàn bộ 142 tệp & sửa triệt để 4 lỗi ẩn (fallback Chat 1-1 không cần index, đồng bộ 振り仮名 trong modal/sau đăng nhập & đủ 7 mẫu dịch động 4 ngôn ngữ)!',
   highlights: [
     {
-      icon: '🔄',
-      title: 'Đồng bộ điểm Luyện đề đa thiết bị & sửa bộ đếm tiến độ 社会福祉士 / 介護福祉士',
-      desc: 'Tự động hợp nhất điểm Luyện đề từ Firestore khi đổi thiết bị và tính chính xác số lĩnh vực đã hoàn thành (không đếm nhầm số chương thành số lĩnh vực).'
+      icon: '💬',
+      title: 'Bổ sung fallback tự động cho Chat 1-1 khi chưa deploy composite index',
+      desc: 'Đảm bảo nhắn tin 1-1 luôn hoạt động ổn định 100% dù Firebase Console chưa bật index (fromId+ts / toId+ts).'
     },
     {
-      icon: '🔔',
-      title: 'Hết lặp đôi thông báo màn hình khóa & tôn trọng cài đặt Tắt thông báo',
-      desc: 'Gỡ bỏ luồng đẩy thông báo OS trùng lặp trong FloatingActionDock để người dùng không bị báo 2 lần hoặc báo khi đã tắt âm.'
+      icon: '🔤',
+      title: 'Sửa phạm vi theo dõi RubyGlobalDeduplicator trong modal & sau khi đăng nhập lại',
+      desc: 'Khử lặp 振り仮名 chính xác trên cả hộp thoại [role="dialog"] và sau khi chuyển đổi tài khoản mà vẫn giữ debounce 160ms nhẹ mượt.'
     },
     {
-      icon: '🛡️',
-      title: 'Đồng bộ tức thì yêu cầu phòng học & Kho tài liệu giữa nhiều Admin',
-      desc: 'Tự động làm mới trạng thái khi Admin khác duyệt yêu cầu, lưu thông tin người xin duyệt thư mục con chống sót yêu cầu và hỗ trợ lọc bản ghi tâm trạng cũ trong tab Sức khỏe.'
+      icon: '🌐',
+      title: 'Kích hoạt đủ 7 mẫu dịch động & đồng bộ thuộc tính React khi đổi ngôn ngữ',
+      desc: 'Hoàn thiện dịch động cho Chọn chương (N), X câu • Yp, N/M chương, bộ lọc Đã mở/Đang cập nhật và cập nhật placeholder/title động.'
     }
   ]
 };
