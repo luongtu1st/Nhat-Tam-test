@@ -956,7 +956,8 @@ export default function App() {
       }
     };
     pollOnlineCount();
-    const onlineCountTimer = setInterval(pollOnlineCount, 2 * 60 * 1000);
+    const onlineCountIntervalMs = (2.5 * 60 * 1000) + Math.floor(Math.random() * 45_000);
+    const onlineCountTimer = setInterval(pollOnlineCount, onlineCountIntervalMs);
     const handleOnlineCountVisibility = () => {
       if (document.visibilityState === 'visible') {
         pollOnlineCount();
@@ -1637,7 +1638,7 @@ export default function App() {
       if (document.visibilityState === 'visible' && navigator.onLine !== false) {
         markOnline(true);
       }
-    }, 3 * 60 * 1000);
+    }, (3 * 60 * 1000) + Math.floor(Math.random() * 30_000));
 
     const handleVisibility = () => {
       if (document.visibilityState === 'hidden') {
@@ -1708,7 +1709,7 @@ export default function App() {
         setUsers((prev) =>
           (prev || []).map((u) => (cleanedSet.has(u.id) ? { ...u, isOnline: false } : u))
         );
-        const freshCnt = await fetchOnlineUsersCountFromFirestore();
+        const freshCnt = await fetchOnlineUsersCountFromFirestore({ force: true });
         if (typeof freshCnt === 'number') {
           setServerOnlineCount(Math.max(0, freshCnt));
         }

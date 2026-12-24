@@ -342,8 +342,12 @@ export function ShakaiPracticeView({
               </p>
               <p className="text-xs text-slate-600 mt-1">
                 {pendingStartSet.id === 'shakai_subj_01' || pendingStartSet.parentId === 'shakai_subj_01'
-                  ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(医学概論 p.1–26), 20 giây/câu (kèm ふりがな N2+).'
-                  : 'Dạng 1問1答 theo dữ liệu gốc 第36回・第37回・第38回 (20 giây/câu kiến thức, 35 giây/câu tình huống, kèm ふりがな N2+).'}
+                  ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(医学概論 p.1–26), 20 giây/câu.'
+                  : pendingStartSet.id === 'shakai_subj_02' || pendingStartSet.parentId === 'shakai_subj_02'
+                    ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(心理学と心理的支援 p.28–46), 20 giây/câu.'
+                    : pendingStartSet.id === 'shakai_subj_03' || pendingStartSet.parentId === 'shakai_subj_03'
+                      ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(社会学と社会システム p.48–72), 20 giây/câu.'
+                      : 'Dạng 1問1答 theo dữ liệu gốc 第36回・第37回・第38回 (20 giây/câu kiến thức, 35 giây/câu tình huống).'}
               </p>
             </div>
 
