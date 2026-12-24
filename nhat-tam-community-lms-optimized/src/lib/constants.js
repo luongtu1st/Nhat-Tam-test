@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.84';
+export const APP_VERSION = 'Ver.sw01.85';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,22 +11,22 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Fix triệt để lỗi “online ảo”, chia tách Chương I–IV cho 科目 01: 医学概論 & chuẩn hóa thời gian thi 一問一答 cho 介護福祉士 / 社会福祉士!',
+  headline: 'Tích hợp trọn bộ 1問1答 cho 科目 02 (心理学) & 科目 03 (社会学), đồng bộ & mở rộng từ điển 振り仮名 toàn hệ thống, và tối ưu chịu tải 300 user đồng thời!',
   highlights: [
     {
-      icon: '🟢',
-      title: 'Fix triệt để lỗi không có user vẫn hiện nhiều người trực tuyến (“on: 6”)',
-      desc: 'Đếm số người trực tuyến kết hợp kiểm tra mốc hoạt động gần nhất (lastSeenAt trong 6 phút), đồng bộ nhịp tim 3 phút, tự động dọn phiên kẹt online và xử lý đúng khung giờ bảo trì.'
+      icon: '🧠',
+      title: 'Thêm trọn bộ 160 câu 1問1答 chia 4 chương cho 科目 02 (心理学) & 科目 03 (社会学)',
+      desc: 'Trích xuất trực tiếp từ 『社会福祉士の合格教科書 2027』(p.28–72): 科目 02 (80 câu, 4 chương) và 科目 03 (80 câu, 4 chương) chuẩn định dạng 1問1答 ⭕️ / ❌ giống 医学概論.'
     },
     {
-      icon: '📚',
-      title: 'Chia tách thêm 4 bộ đề nhỏ theo Chương I, II, III, IV trong 科目 01: 医学概論',
-      desc: 'Cho phép chọn luyện từng chương riêng lẻ (I: 20 câu, II: 9 câu, III: 52 câu, IV: 19 câu) hoặc làm tổng hợp toàn môn 100 câu.'
+      icon: '🔤',
+      title: 'Đồng bộ định dạng & mở rộng từ điển 振り仮名 toàn hệ thống (+480 từ chuyên ngành)',
+      desc: 'Hợp nhất toàn bộ từ điển Ruby cho mọi cấp độ (không còn bỏ sót chữ 漢字 y học/tâm lý/xã hội/phúc lợi khi bật ふりがな) và chuẩn hóa thống nhất kiểu hiển thị <rt> trên nền sáng & nền tối.'
     },
     {
-      icon: '⏱️',
-      title: 'Phân bổ lại thời gian thi bấm giờ hợp lý cho 一問一答 (介護福祉士 & 社会福祉士)',
-      desc: 'Quy đổi khoa học từ chuẩn 90 giây/câu 5 đáp án sang 20 giây/câu kiến thức 一問一答 và 35 giây/câu tình huống 事例問題.'
+      icon: '⚡',
+      title: 'Tối ưu độ ổn định & chống mất dữ liệu khi 300 user truy cập đồng thời',
+      desc: 'Chuyển lưu Check-in tâm trạng & Kết quả Test nhanh sang Firestore Transaction chống ghi đè, tắt bão ghi tự động từ các client, thêm bộ nhớ đệm 45 giây & độ trễ ngẫu nhiên (jitter) cho nhịp tim Online.'
     }
   ]
 };

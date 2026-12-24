@@ -516,9 +516,15 @@ export function subscribeSingleUserFromFirestore(userId, callback, onMissingCall
 // Đếm chính xác số user thực sự đang Online (isOnline === true VÀ lastSeenAt trong ngưỡng ONLINE_STALE_TIMEOUT_MS).
 // - Ưu tiên Aggregation Query có composite index (isOnline + lastSeenAt) = 1 lượt đọc.
 // - Nếu Firestore chưa deploy composite index, tự động fallback sang lọc bằng isUserOnlineNow() và dọn ngầm các phiên "online ảo".
-export async function fetchOnlineUsersCountFromFirestore() {
+let cachedOnlineCountVal = null;
+let cachedOnlineCountAt = 0;
+
+export async function fetchOnlineUsersCountFromFirestore({ force = false } = {}) {
   if (!isFirebaseConfigured || !db) return null;
   const nowMs = Date.now();
+  if (!force && typeof cachedOnlineCountVal === 'number' && nowMs - cachedOnlineCountAt < 45_000) {
+    return cachedOnlineCountVal;
+  }
   const maint = getMaintenanceState(nowMs);
   const usersRef = collection(db, getEnvCollection('users'));
 
@@ -543,32 +549,23 @@ export async function fetchOnlineUsersCountFromFirestore() {
       where('lastSeenAt', '>=', cutoffMs)
     );
     const snap = await getCountFromServer(q);
-    return Number(snap.data()?.count) || 0;
+    const cnt = Number(snap.data()?.count) || 0;
+    cachedOnlineCountVal = cnt;
+    cachedOnlineCountAt = nowMs;
+    return cnt;
   } catch {
-    // Fallback an toàn nếu composite index chưa sẵn sàng trên Firebase Console
+    // Fallback chỉ đọc (tránh 300 client ghi đè đồng loạt — việc dọn phiên kẹt để Admin sweep đảm nhiệm)
     try {
       const snap = await getDocs(query(usersRef, where('isOnline', '==', true), limit(250)));
       let activeCnt = 0;
-      const staleIds = [];
       snap.docs.forEach((d) => {
         const u = { id: d.id, ...d.data() };
         if (isUserOnlineNow(u, nowMs)) {
           activeCnt += 1;
-        } else {
-          staleIds.push(d.id);
         }
       });
-      // Dọn ngầm các tài khoản bị kẹt isOnline: true quá hạn (tối đa 20 bản ghi/lần)
-      if (staleIds.length > 0) {
-        Promise.allSettled(
-          staleIds.slice(0, 20).map((uid) =>
-            updateDoc(doc(db, getEnvCollection('users'), uid), {
-              isOnline: false,
-              updatedAt: serverTimestamp()
-            })
-          )
-        ).catch(() => {});
-      }
+      cachedOnlineCountVal = activeCnt;
+      cachedOnlineCountAt = nowMs;
       return activeCnt;
     } catch (fallbackErr) {
       console.warn('[Sync] fetchOnlineUsersCount fallback:', fallbackErr?.code || fallbackErr?.message);
