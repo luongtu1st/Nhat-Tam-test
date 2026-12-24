@@ -112,6 +112,8 @@ export function ContactAdminDock({
   onResolveSupportRequest,
   onDeleteSupportRequest,
   onViewProfile
+,
+  showToast
 }) {
   const textareaRef = useRef(null);
   const starHubRef = useRef(null);
@@ -826,6 +828,7 @@ export function ContactAdminDock({
         onClose={() => setShowAdsModal(false)}
         t={t}
         currentUser={currentUser}
+        showToast={showToast}
       />
     </>
   );

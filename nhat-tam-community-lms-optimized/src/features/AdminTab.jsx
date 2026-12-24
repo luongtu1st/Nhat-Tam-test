@@ -2543,6 +2543,28 @@ export function AdminTab({
                 </button>
               );
             })}
+            {(() => {
+              const legacyJoyfulCnt = moodHealthLogs.filter((item) => item.moodId === 'joyful').length;
+              if (legacyJoyfulCnt === 0) return null;
+              const active = healthMoodFilter === 'joyful';
+              return (
+                <button
+                  type="button"
+                  onClick={() => setHealthMoodFilter(active ? 'all' : 'joyful')}
+                  className={`p-2.5 rounded-xl border text-left transition ${
+                    active
+                      ? 'bg-rose-600 text-white border-rose-600 ring-4 ring-rose-200'
+                      : 'bg-rose-50 text-rose-800 border-rose-200 hover:opacity-90'
+                  }`}
+                >
+                  <p className="text-[11px] font-extrabold flex items-center gap-1">
+                    <span>🥰</span>
+                    <span className="truncate">Yêu đời (cũ)</span>
+                  </p>
+                  <p className="font-black text-lg leading-tight mt-0.5">{legacyJoyfulCnt}</p>
+                </button>
+              );
+            })()}
           </div>
 
           {/* Thanh tìm kiếm gọn */}

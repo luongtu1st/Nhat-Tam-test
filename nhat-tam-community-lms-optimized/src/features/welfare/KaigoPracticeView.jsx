@@ -12,7 +12,7 @@ export function KaigoPracticeView({
   t,
   currentUser = null,
   showToast,
-  examScores,
+  examScores = {},
   onSaveScore,
   onBackToHub,
   onAskAiExplain,

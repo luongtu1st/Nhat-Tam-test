@@ -299,11 +299,17 @@ export function DocumentVaultSection({
   const pendingSubfolderAdminEntries = useMemo(() => {
     const list = [];
     Object.entries(folderPermsMap || {}).forEach(([uid]) => {
-      const userObj = (users || []).find((u) => u.id === uid);
-      if (!userObj || userObj.accessStatus === 'revoked') return;
+      const matchedUser = (users || []).find((u) => u.id === uid) || null;
+      if (matchedUser && matchedUser.accessStatus === 'revoked') return;
       const norm = getUserSubfolderPermissions(folderPermsMap, uid);
       norm.pendingRequests.forEach((req) => {
         const fObj = allFolders.find((f) => f.id === req.folderId);
+        const userObj = matchedUser || {
+          id: uid,
+          name: req.userName || 'Giáo viên thiện nguyện',
+          username: req.username || uid,
+          memberType: 'teacher'
+        };
         list.push({
           key: `${uid}_${req.folderId}`,
           user: userObj,
@@ -377,7 +383,7 @@ export function DocumentVaultSection({
     if (!pendingSubfolderReqConfirm) return;
     const targetFolder = pendingSubfolderReqConfirm;
     setPendingSubfolderReqConfirm(null);
-    await requestSubfolderAccessInFirestore(currentUser.id, targetFolder.id, targetFolder.name);
+    await requestSubfolderAccessInFirestore(currentUser.id, targetFolder.id, targetFolder.name, null, { name: currentUser.name, username: currentUser.username });
     if (showToast) {
       showToast(vt.subfolderReqSentToast || `✓ Đã gửi yêu cầu duyệt quyền truy cập thư mục "${targetFolder.name}"!`);
     }
@@ -402,7 +408,8 @@ export function DocumentVaultSection({
       currentUser.id,
       newFolder.id,
       newFolder.name,
-      oldSlot.folderId
+      oldSlot.folderId,
+      { name: currentUser.name, username: currentUser.username }
     );
     if (showToast) {
       showToast(

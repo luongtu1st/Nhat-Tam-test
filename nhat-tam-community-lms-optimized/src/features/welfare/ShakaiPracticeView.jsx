@@ -12,7 +12,7 @@ export function ShakaiPracticeView({
   t,
   currentUser = null,
   showToast,
-  examScores,
+  examScores = {},
   onSaveScore,
   onBackToHub,
   onAskAiExplain,
@@ -309,7 +309,7 @@ export function ShakaiPracticeView({
       ) : (
         <div className="space-y-3">
           <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 font-semibold">
-            📚 Đã tổng hợp chuẩn xác <strong>科目 01〜08</strong> theo giáo trình 『社会福祉士の合格教科書 2027』. Kiến thức trọng tâm của <strong>科目 09〜20</strong> hiện đang ở trạng thái <strong>Đang cập nhật</strong>.
+            📚 Đã tổng hợp chuẩn xác <strong>科目 01〜08・12・13</strong> (10 môn • 802 câu 1問1答) theo giáo trình 『社会福祉士の合格教科書 2027』. Kiến thức trọng tâm của <strong>科目 09〜11・14〜20</strong> hiện đang ở trạng thái <strong>Đang cập nhật</strong>.
           </div>
           {SHAKAI_KNOWLEDGE.map((item) => {
             const jaLines = String(item.summaryJa || '').split('\n').map((l) => l.trim()).filter(Boolean);

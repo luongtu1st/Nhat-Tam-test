@@ -1369,6 +1369,64 @@ export function ClassesTab({
         </div>
       </button>
 
+      {/* Danh sách tổng hợp tất cả yêu cầu xin vào phòng học đang chờ duyệt (Phó Super Admin & Super Admin) */}
+      {canEditClasses && onToggleClassroomAccess && (() => {
+        const allPendingClassroomReqs = (users || []).filter(
+          (u) =>
+            u &&
+            !u.classroomAccessApproved &&
+            u.classroomAccessRequest?.status === 'pending'
+        );
+        if (allPendingClassroomReqs.length === 0) return null;
+        return (
+          <div className="bg-rose-50/95 border-2 border-rose-300 rounded-2xl p-4 shadow-sm space-y-2.5">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <p className="text-xs sm:text-sm font-extrabold text-rose-900 flex items-center gap-1.5">
+                <span>📩</span>
+                <span>Yêu cầu xin vào phòng học đang chờ duyệt ({allPendingClassroomReqs.length})</span>
+              </p>
+            </div>
+            <div className="space-y-2">
+              {allPendingClassroomReqs.map((reqUser) => {
+                const reqCls =
+                  visibleClasses.find((c) => c.id === reqUser.classroomAccessRequest?.classId) || {
+                    id: reqUser.classroomAccessRequest?.classId || '',
+                    code: reqUser.classroomAccessRequest?.classCode || '',
+                    title: reqUser.classroomAccessRequest?.classTitle || 'Phòng học'
+                  };
+                return (
+                  <div
+                    key={reqUser.id}
+                    className="bg-white rounded-xl p-3 border border-rose-200 flex flex-wrap items-center justify-between gap-2 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-extrabold text-slate-900 truncate">
+                        {reqUser.name} <span className="font-semibold text-slate-500">(@{reqUser.username})</span>
+                      </p>
+                      <p className="text-[11px] text-rose-700 font-semibold mt-0.5">
+                        Xin vào lớp: {reqCls.code ? `${reqCls.code} — ` : ''}{reqCls.title}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPendingApproveTeacher({
+                          teacher: reqUser,
+                          targetClass: reqCls
+                        })
+                      }
+                      className="shrink-0 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-2xs transition"
+                    >
+                      Cấp quyền vào phòng học
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })()}
+
       {/* 3 MỤC CHÍNH: LỚP TIẾNG NHẬT | LỚP 介護 | LỚP TỰ HỌC */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {mainSections.map((sec) => {
@@ -1553,7 +1611,7 @@ export function ClassesTab({
                 const pendingTeachersForClass = canEditClasses
                   ? (users || []).filter(
                       (u) =>
-                        u.memberType === 'teacher' &&
+                        u &&
                         !u.classroomAccessApproved &&
                         u.classroomAccessRequest?.status === 'pending' &&
                         u.classroomAccessRequest?.classId === cls.id
@@ -2093,8 +2151,9 @@ export function ClassesTab({
                 type="button"
                 onClick={() => {
                   const teacherId = pendingApproveTeacher.teacher.id;
+                  const targetClassId = pendingApproveTeacher.targetClass?.id || '';
                   setPendingApproveTeacher(null);
-                  onToggleClassroomAccess(teacherId);
+                  onToggleClassroomAccess(teacherId, targetClassId);
                 }}
                 className="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition"
               >
