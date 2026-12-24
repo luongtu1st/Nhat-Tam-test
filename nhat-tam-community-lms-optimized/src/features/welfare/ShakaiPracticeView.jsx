@@ -217,10 +217,10 @@ export function ShakaiPracticeView({
                     )}
                   </div>
                   <h3 className="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-rose-700 transition">
-                    Làm toàn bộ <RubyText text={expandedParentSet.title} level="N2" enabled={showRuby} /> (Chương I–IV)
+                    Làm toàn bộ <RubyText text={expandedParentSet.title} level="N2" enabled={showRuby} /> ({expandedParentSet.subSets?.length || 0} chương)
                   </h3>
                   <p className="text-xs text-slate-600">
-                    Ôn tập liền mạch tất cả {expandedParentSet.questions.length} câu 1問1答 từ Chương I đến Chương IV.
+                    Ôn tập liền mạch tất cả {expandedParentSet.questions.length} câu 1問1答 xuyên suốt toàn bộ {expandedParentSet.subSets?.length || 0} chương.
                   </p>
                 </div>
                 <div className="shrink-0 inline-flex items-center gap-1 text-xs font-extrabold text-rose-700">
@@ -347,7 +347,11 @@ export function ShakaiPracticeView({
                     ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(心理学と心理的支援 p.28–46), 20 giây/câu.'
                     : pendingStartSet.id === 'shakai_subj_03' || pendingStartSet.parentId === 'shakai_subj_03'
                       ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(社会学と社会システム p.48–72), 20 giây/câu.'
-                      : 'Dạng 1問1答 theo dữ liệu gốc 第36回・第37回・第38回 (20 giây/câu kiến thức, 35 giây/câu tình huống).'}
+                      : pendingStartSet.id === 'shakai_subj_04' || pendingStartSet.parentId === 'shakai_subj_04'
+                        ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(社会福祉の原理と政策 p.74–98), 20 giây/câu.'
+                        : pendingStartSet.id === 'shakai_subj_05' || pendingStartSet.parentId === 'shakai_subj_05'
+                          ? 'Dạng 1問1答 ⭕️ / ❌ trích từ 『社会福祉士の合格教科書 2027』(社会保障 p.99–130), 20 giây/câu.'
+                          : 'Dạng 1問1答 theo dữ liệu gốc 第36回・第37回・第38回 (20 giây/câu kiến thức, 35 giây/câu tình huống).'}
               </p>
             </div>
 
