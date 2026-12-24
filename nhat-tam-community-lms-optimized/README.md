@@ -1,15 +1,12 @@
-# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.88`)
+# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.90`)
 
 **Chia sẻ yêu thương - nâng tầm tri thức**
 
-## Các nâng cấp & sửa lỗi trong phiên bản `Ver.sw01.88`
-1. **Tích hợp trọn bộ 240 câu `1問1答` cho `科目 06`, `科目 07`, `科目 08` (`shakaiKenri1Mon1To.js`, `shakaiChiiki1Mon1To.js`, `shakaiShogai1Mon1To.js`, `shakaiExamBank.js`):**
-   - **科目 06: 権利擁護を支える法制度** — **80 câu** chia 6 chương (27 phút).
-   - **科目 07: 地域福祉と包括的支援体制** — **80 câu** chia 5 chương (27 phút).
-   - **科目 08: 障害者福祉** — **80 câu** chia 5 chương (27 phút).
-   - Tổng đã mở chuẩn theo *『社会福祉士の合格教科書 2027』*: **科目 01〜08 (670 câu `1問1答`)**; `科目 09〜20` giữ trạng thái **Đang cập nhật**.
-2. **Sắp xếp lại “Kiến thức trọng tâm” dạng gạch đầu dòng dễ học (`welfareData.js`, `ShakaiPracticeView.jsx`, `KaigoPracticeView.jsx`):**
-   - Tách toàn bộ 16 thẻ trọng tâm `社会福祉士` (`科目 01〜08`) và 5 thẻ `介護福祉士` thành từng gạch đầu dòng ngắn gọn, rõ ý (cả tiếng Nhật và tiếng Việt), loại bỏ khối văn bản dài.
-3. **Khử triệt để lặp 振り仮名 theo đúng thứ tự trước-sau (`RubyText.jsx`, `ExamRunner.jsx`):**
-   - Loại bỏ tự động các từ ghép siêu dài dư thừa có thể tách khớp 100% thành các từ cấu thành (ví dụ `社会保障給付費` → `社会保障` + `給付費`) để chữ 漢字 đã có 振り仮名 phía trước không bao giờ hiện lại lần 2 trong cùng 1 giao diện.
-   - Bọc tiêu đề bài thi `examSet.title` trong `ExamRunner.jsx` bằng `<RubyText>` và bổ sung toàn bộ từ vựng chuyên ngành mới của `科目 06〜08`.
+## 7 Lỗi vận hành đã được rà soát & khắc phục triệt để trong `Ver.sw01.90`
+1. **Đồng bộ điểm Luyện đề đa thiết bị (`src/App.jsx`):** Hợp nhất điểm `selfRes.examScores` từ Firestore vào state `examScores` (giữ điểm `best` cao nhất) để tiến độ Luyện đề đồng bộ đầy đủ giữa điện thoại và máy tính.
+2. **Sửa bộ đếm tiến độ Luyện đề (`src/features/WelfareTab.jsx`):** Đếm chính xác số lĩnh vực hoàn thành cho `社会福祉士` (20 lĩnh vực), `介護福祉士` (13 lĩnh vực) và `JLPT` (75 bộ đề), khắc phục lỗi đếm từng chương làm vượt quá `/20`.
+3. **Chấm dứt lặp đôi thông báo màn hình khóa (`src/components/FloatingActionDock.jsx`):** Gỡ luồng gọi `showOsScreenNotification` trùng lặp vốn bỏ qua tùy chọn tắt âm / tắt thông báo OS của người dùng.
+4. **Đồng bộ duyệt yêu cầu phòng học & Kho tài liệu giữa nhiều Admin (`src/App.jsx`, `src/lib/realtimeSyncService.js`):** Tự động gọi `fetchSingleUserFromFirestore` cho tài khoản vừa rời danh sách chờ duyệt để máy các Admin khác cập nhật trạng thái ngay lập tức.
+5. **Chống mất hiển thị yêu cầu Thư mục con Kho tài liệu (`src/lib/documentVaultService.js`, `src/features/DocumentVaultSection.jsx`):** Lưu kèm họ tên/ID người xin duyệt trong bản ghi yêu cầu và dùng thông tin dự phòng khi user chưa nằm trong cache danh bạ cục bộ.
+6. **Hỗ trợ lọc bản ghi tâm trạng cũ (`src/features/AdminTab.jsx`):** Hiển thị thêm thẻ lọc `🥰 Yêu đời (cũ)` trong mục *Sức khỏe 💚* nếu dữ liệu lịch sử còn bản ghi `joyful`, giúp tổng thống kê luôn khớp 100%.
+7. **Hoàn thiện toast thưởng quảng cáo & điều hướng (`src/components/ContactAdminDock.jsx`, `src/App.jsx`):** Truyền `showToast` vào `SponsorAdsModal` (hiển thị `⭐ +1` khi xem xong QC) và sửa `handleAskAiExplain` không điều hướng nhầm sang tab Bảng xếp hạng.
