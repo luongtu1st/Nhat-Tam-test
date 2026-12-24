@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.85';
+export const APP_VERSION = 'Ver.sw01.86';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,22 +11,17 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Tích hợp trọn bộ 1問1答 cho 科目 02 (心理学) & 科目 03 (社会学), đồng bộ & mở rộng từ điển 振り仮名 toàn hệ thống, và tối ưu chịu tải 300 user đồng thời!',
+  headline: 'Tích hợp trọn bộ 170 câu 1問1答 cho 科目 04 (社会福祉の原理と政策) & 科目 05 (社会保障) kèm mở rộng từ điển 振り仮名 toàn hệ thống!',
   highlights: [
     {
-      icon: '🧠',
-      title: 'Thêm trọn bộ 160 câu 1問1答 chia 4 chương cho 科目 02 (心理学) & 科目 03 (社会学)',
-      desc: 'Trích xuất trực tiếp từ 『社会福祉士の合格教科書 2027』(p.28–72): 科目 02 (80 câu, 4 chương) và 科目 03 (80 câu, 4 chương) chuẩn định dạng 1問1答 ⭕️ / ❌ giống 医学概論.'
+      icon: '⚖️',
+      title: 'Thêm bộ 1問1答 cho 科目 04 (80 câu • 6 chương) & 科目 05 (90 câu • 4 chương)',
+      desc: 'Trích xuất từ 『社会福祉士の合格教科書 2027』(p.74–130), hỗ trợ chọn từng chương hoặc làm tổng hợp toàn môn với thời gian thi bấm giờ chuẩn 20 giây/câu.'
     },
     {
       icon: '🔤',
-      title: 'Đồng bộ định dạng & mở rộng từ điển 振り仮名 toàn hệ thống (+480 từ chuyên ngành)',
-      desc: 'Hợp nhất toàn bộ từ điển Ruby cho mọi cấp độ (không còn bỏ sót chữ 漢字 y học/tâm lý/xã hội/phúc lợi khi bật ふりがな) và chuẩn hóa thống nhất kiểu hiển thị <rt> trên nền sáng & nền tối.'
-    },
-    {
-      icon: '⚡',
-      title: 'Tối ưu độ ổn định & chống mất dữ liệu khi 300 user truy cập đồng thời',
-      desc: 'Chuyển lưu Check-in tâm trạng & Kết quả Test nhanh sang Firestore Transaction chống ghi đè, tắt bão ghi tự động từ các client, thêm bộ nhớ đệm 45 giây & độ trễ ngẫu nhiên (jitter) cho nhịp tim Online.'
+      title: 'Bổ sung hơn 250 thuật ngữ 振り仮名 mới về Chính sách phúc lợi & An sinh xã hội',
+      desc: 'Mở rộng từ điển Ruby thống nhất lên hơn 4.100 cụm từ, giữ nguyên quy tắc chỉ gắn 振り仮名 trên phần 漢字 và không lặp lại chữ 漢字 đã xuất hiện trong cùng 1 giao diện.'
     }
   ]
 };
